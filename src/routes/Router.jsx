@@ -8,6 +8,8 @@ import Services from '../pages/Services'
 import Cars from '../pages/Cars'
 import Bikes from '../pages/Bikes'
 import CarDetails from '../pages/CarDetails'
+import FAQ from '../pages/FAQ'
+
 
 
 const Router = createBrowserRouter([
@@ -22,6 +24,8 @@ const Router = createBrowserRouter([
             { path: '/cars/:id', element: <CarDetails /> },
             { path: '/bike', element: <Bikes /> },
             { path: '/services', element: <Services /> },
+            { path: '/faq', element: <FAQ /> },
+            
             { path: '/*', element: <PageNotFound /> },
         ]
     }

@@ -1,42 +1,31 @@
 import React, { useState, useRef, useEffect } from "react";
 import SEO from "../components/SEO";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Facebook,
-  Twitter,
-  Linkedin,
-  Instagram,
-  ChevronDown,
-} from "lucide-react";
-
-import LocationMap from "../components/Contact/LocationMap";
+import { Phone, MapPin, MessageCircle, Clock, ChevronDown, Send } from "lucide-react";
+import { motion } from "framer-motion";
 import { carModels } from "../components/Contact/carData";
-import Bghero from "../helpers/BgHero";
 
-const SOCIALS = [
+const CONTACT_INFO = [
   {
-    Icon: Facebook,
-    href: "https://facebook.com",
-    label: "Facebook",
+    icon: <Phone size={16} />,
+    label: "Phone / WhatsApp",
+    value: "+91 9658041110",
+    href: "tel:+919658041110",
   },
   {
-    Icon: Twitter,
-    href: "https://twitter.com",
-    label: "Twitter",
+    icon: <MapPin size={16} />,
+    label: "Location",
+    value: "KIIT Square, KIIT Rd, Patia, Bhubaneswar, Odisha 751024",
+    href: "https://maps.google.com/?q=KIIT+Square+Bhubaneswar",
   },
   {
-    Icon: Linkedin,
-    href: "https://linkedin.com",
-    label: "LinkedIn",
-  },
-  {
-    Icon: Instagram,
-    href: "https://www.instagram.com/rentridebbsr?utm_source=qr&igsh=MXFmeXZjZmVidWY2aQ==",
-    label: "Instagram",
+    icon: <Clock size={16} />,
+    label: "Operating Hours",
+    value: "Monday – Sunday, 7:00 AM – 9:00 PM",
+    href: null,
   },
 ];
+
+const DURATIONS = ["12 Hours", "24 Hours", "Weekend (48h)", "Custom — I'll explain below"];
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -46,315 +35,348 @@ const ContactPage = () => {
     rentalDuration: "",
     message: "",
   });
-
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const [isCarOpen, setIsCarOpen] = useState(false);
+  const [isDurOpen, setIsDurOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const carRef = useRef(null);
+  const durRef = useRef(null);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
+    const handleOutside = (e) => {
+      if (carRef.current && !carRef.current.contains(e.target)) setIsCarOpen(false);
+      if (durRef.current && !durRef.current.contains(e.target)) setIsDurOpen(false);
     };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    if (name === "selectedCar") {
-      setFormData({
-        ...formData,
-        selectedCar: value,
-        rentalDuration: "",
-      });
-    } else {
-      setFormData({
-        ...formData,
-        [name]: value,
-      });
-    }
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "selectedCar" ? { rentalDuration: "" } : {}),
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const selectedCarDetails = carModels.find(
-      (car) => car.name === formData.selectedCar
-    );
-
-    const message = `
-*NEW CAR RENTAL BOOKING REQUEST*
-================================
-
-*CUSTOMER INFORMATION:*
-Name: ${formData.fullname}
-Phone: ${formData.phone}
-
-*RENTAL DETAILS:*
-Selected Car: ${formData.selectedCar}
-Duration: ${formData.rentalDuration}
-
-${selectedCarDetails && formData.rentalDuration === "12 Hours"
+    const selectedCarDetails = carModels?.find((c) => c.name === formData.selectedCar);
+    const priceInfo = selectedCarDetails
+      ? formData.rentalDuration === "12 Hours"
         ? `Price: ${selectedCarDetails.price12}`
-        : ""
-      }
-${selectedCarDetails && formData.rentalDuration === "24 Hours"
+        : formData.rentalDuration === "24 Hours"
         ? `Price: ${selectedCarDetails.price24}`
         : ""
-      }
+      : "";
 
-*ADDITIONAL REQUIREMENTS:*
-${formData.message || "No additional requirements"}
+    const message = `*NEW BOOKING INQUIRY — Apna Drive*
 
-================================
-Booking inquiry from website
-Please confirm availability
-    `.trim();
+*Customer:* ${formData.fullname}
+*Phone:* ${formData.phone}
 
-    const phoneNumber = "919658041110";
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+*Vehicle:* ${formData.selectedCar || "Not specified"}
+*Duration:* ${formData.rentalDuration || "Not specified"}
+${priceInfo ? `*${priceInfo}*` : ""}
 
-    window.open(whatsappURL, "_blank");
+*Notes:* ${formData.message || "None"}
 
-    setFormData({
-      fullname: "",
-      phone: "",
-      selectedCar: "",
-      rentalDuration: "",
-      message: "",
-    });
+— Sent from apnadrive.com`.trim();
+
+    window.open(
+      `https://wa.me/919658041110?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+
+    setSubmitted(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      setFormData({ fullname: "", phone: "", selectedCar: "", rentalDuration: "", message: "" });
+    }, 3000);
   };
+
+  const inputClass =
+    "w-full bg-ash border border-bone/10 focus:border-gold/40 outline-none px-4 py-3 text-sm text-bone placeholder:text-bone/20 transition-colors duration-200";
 
   return (
     <>
       <SEO
-        title="Contact Us"
-        description="Contact Rent Ride Car to book your self-drive vehicle in Bhubaneswar. Get quick support for hatchback, sedan, SUV and bike rentals."
+        title="Contact Us — Apna Drive Self-Drive Rentals Bhubaneswar"
+        description="Contact Apna Drive to book your self-drive vehicle in Bhubaneswar. Quick WhatsApp booking, call support, and a simple inquiry form."
         url="https://rentridecar.com/contact"
         canonical="https://rentridecar.com/contact"
-        keywords="contact rent ride car, car rental support bhubaneswar, book car rental, self drive rental contact"
+        keywords="contact apna drive, car rental support bhubaneswar, book car rental, self drive rental contact"
       />
 
-      <Bghero
-        imgSrc="/SedanCars/car.webp"
-        imgAlt=""
-        heading="Book Your Dream Ride"
-        Home="Home"
-        service="Contact us"
-      />
+      <div className="bg-ink text-bone min-h-screen pt-[var(--nav-height,72px)]">
 
-      <div className="bg-black text-white py-8 sm:py-10 md:py-12 px-4 sm:px-6 md:px-8 lg:px-10">
-        <div className="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-          {/* LEFT SECTION */}
-          <div className="bg-black p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between relative">
-            <div>
-              <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4">
-                Contact information
+        {/* ── HERO ── */}
+        <div className="border-b border-bone/5 py-14 sm:py-20">
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+            <span className="section-eyebrow block mb-4">◈ Get In Touch</span>
+            <h1
+              className="text-bone leading-none mb-4"
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(3rem, 7vw, 6rem)",
+                letterSpacing: "0.01em",
+              }}
+            >
+              Book Your Rental
+              <br />
+              <span style={{ color: "var(--gold)" }}>In Minutes</span>
+            </h1>
+            <p className="text-bone/40 text-sm max-w-lg">
+              Fill in the form below and we'll send you straight to WhatsApp with
+              your booking details pre-filled. No emails, no hold music.
+            </p>
+          </div>
+        </div>
+
+        {/* ── BENTO LAYOUT ── */}
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-5">
+
+          {/* ── LEFT: Contact Info ── */}
+          <div className="space-y-3">
+            {/* WhatsApp CTA */}
+            <div className="bg-ash border border-bone/5 p-6">
+              <h2
+                className="text-bone text-2xl mb-3"
+                style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
+              >
+                Fastest Way to Book
+              </h2>
+              <p className="text-bone/40 text-sm mb-5 leading-relaxed">
+                Message us on WhatsApp — we respond in under 5 minutes.
               </p>
-              <p className="text-white/70 mb-8 sm:mb-10 md:mb-12 text-sm sm:text-base">
-                Say something to start a live chat!
-              </p>
-
-              <div className="space-y-6 sm:space-y-8">
-                <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                  <Phone className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-1 sm:mt-0" />
-                  <p className="text-sm sm:text-base break-all text-white/70">+91 9658041110</p>
-                </div>
-
-                {/* <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                  <Mail className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-1 sm:mt-0" />
-                  <p className="text-sm sm:text-base break-all text-white/70 ">info@domain.com</p>
-                </div> */}
-
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <MapPin className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-1" />
-                  <p className="text-sm sm:text-base leading-relaxed text-white/70">
-                    KIIT SQUARE, KIIT Rd, Patia,
-                    <br /> Bhubaneswar, Odisha 751024
-                  </p>
-                </div>
-              </div>
+              <a
+                href="https://wa.me/919658041110?text=Hi%2C%20I'd%20like%20to%20rent%20a%20vehicle."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp text-sm py-3.5"
+                style={{ borderRadius: 0 }}
+              >
+                <MessageCircle size={15} />
+                Open WhatsApp Chat
+              </a>
             </div>
 
-            {/* Social Links */}
-            <div className="flex flex-wrap gap-3 sm:gap-4 mt-8 sm:mt-10 lg:mt-12">
-              {SOCIALS.map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full border border-[#eccb2b] flex items-center justify-center bg-[#eccb2b] hover:text-black transition"
-                >
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                </a>
+            {/* Contact details */}
+            <div className="bg-ash border border-bone/5 divide-y divide-bone/5">
+              {CONTACT_INFO.map((item, i) => (
+                <div key={i} className="p-5">
+                  <div className="flex items-center gap-2 text-gold mb-2">
+                    {item.icon}
+                    <span className="text-[10px] font-mono text-bone/30 uppercase tracking-widest">
+                      {item.label}
+                    </span>
+                  </div>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="text-bone/70 text-sm hover:text-bone transition-colors"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="text-bone/50 text-sm">{item.value}</p>
+                  )}
+                </div>
               ))}
+            </div>
+
+            {/* Map placeholder */}
+            <div className="bg-ash border border-bone/5 overflow-hidden">
+              <iframe
+                title="Apna Drive location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.3488893407393!2d85.81618!3d20.35222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19092da5c3c9c9%3A0x1a4d5e4c9e9e9e9e!2sKIIT%20Square%2C%20Bhubaneswar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                width="100%"
+                height="220"
+                style={{ border: 0, display: "block", filter: "grayscale(1) invert(0.85) contrast(1.1)" }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
           </div>
 
-          {/* RIGHT SECTION */}
-          <div className="bg-gradient-to-br from-[#141414] via-[#1a1a1a] to-[#0f0f0f] px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-12 lg:py-12">
-            <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7 md:space-y-8">
-              {/* Row 1 - Full Name & Phone */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
+          {/* ── RIGHT: BOOKING FORM ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="bg-ash border border-bone/5 p-7 sm:p-10"
+          >
+            <h2
+              className="text-bone text-3xl mb-1"
+              style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
+            >
+              Booking Inquiry
+            </h2>
+            <p className="text-bone/30 text-xs font-mono mb-8">
+              Submitting this form opens WhatsApp with your details pre-filled.
+            </p>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Row 1 */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs sm:text-sm mb-2">
-                    Full Name
-                    <span className="w-1 h-1 bg-[#eccb2b] rounded-full inline-block ml-1"></span>
+                  <label className="text-[10px] font-mono text-bone/30 uppercase tracking-widest block mb-1.5">
+                    Full Name *
                   </label>
                   <input
-                    type="text"
                     name="fullname"
-                    placeholder="Enter Full Name"
+                    type="text"
+                    required
+                    placeholder="Your name"
                     value={formData.fullname}
                     onChange={handleChange}
-                    className="w-full bg-transparent border-b border-gray-600 py-2 sm:py-2.5 text-sm sm:text-base text-white placeholder-gray-400 focus:border-[#eccb2b] focus:outline-none transition"
-                    required
+                    className={inputClass}
+                    style={{ fontFamily: "'DM Sans', sans-serif", borderRadius: 0 }}
                   />
                 </div>
-
                 <div>
-                  <label className="block text-xs sm:text-sm mb-2">
-                    Phone
-                    <span className="w-1 h-1 bg-[#eccb2b] rounded-full inline-block ml-1"></span>
+                  <label className="text-[10px] font-mono text-bone/30 uppercase tracking-widest block mb-1.5">
+                    Phone Number *
                   </label>
                   <input
-                    type="tel"
                     name="phone"
-                    placeholder="Enter Your Phone Number"
+                    type="tel"
+                    required
+                    placeholder="+91 XXXXX XXXXX"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full bg-transparent border-b border-gray-600 py-2 sm:py-2.5 text-sm sm:text-base text-white placeholder-gray-400 focus:border-[#eccb2b] focus:outline-none transition"
-                    required
+                    className={inputClass}
+                    style={{ fontFamily: "'JetBrains Mono', monospace", borderRadius: 0 }}
                   />
                 </div>
               </div>
 
-              {/* Row 2 - Car Selection & Duration */}
-              <div className="grid grid-cols-1 gap-4 sm:gap-5 md:gap-6">
-                {/* Custom Dropdown */}
-                <div className="relative" ref={dropdownRef}>
-                  <label className="block text-xs sm:text-sm mb-2">
-                    Select Car
-                    <span className="w-1 h-1 bg-[#eccb2b] rounded-full inline-block ml-1"></span>
-                  </label>
-
+              {/* Car dropdown */}
+              <div ref={carRef} className="relative">
+                <label className="text-[10px] font-mono text-bone/30 uppercase tracking-widest block mb-1.5">
+                  Select Vehicle
+                </label>
+                <button
+                  type="button"
+                  onClick={() => { setIsCarOpen(!isCarOpen); setIsDurOpen(false); }}
+                  className="w-full flex items-center justify-between bg-ash border border-bone/10 hover:border-bone/20 px-4 py-3 text-sm transition-colors duration-200 text-left"
+                  style={{ fontFamily: "'DM Sans', sans-serif", borderRadius: 0 }}
+                >
+                  <span className={formData.selectedCar ? "text-bone" : "text-bone/20"}>
+                    {formData.selectedCar || "Choose a vehicle…"}
+                  </span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-bone/30 transition-transform duration-200 ${isCarOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {isCarOpen && (
                   <div
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="w-full min-h-[40px] sm:min-h-[44px] px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between rounded-md bg-[#1a1a1a] border border-gray-600 text-white cursor-pointer"
+                    className="absolute top-full left-0 right-0 z-20 bg-carbon border border-bone/10 border-t-0 max-h-56 overflow-y-auto"
+                    style={{ borderRadius: 0 }}
                   >
-                    <span
-                      className={`text-sm sm:text-base ${formData.selectedCar ? "text-white" : "text-gray-400"}`}
-                    >
-                      {formData.selectedCar || "Choose Vehicle"}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}
-                    />
-                  </div>
-
-                  {isOpen && (
-                    <div className="absolute z-50 mt-2 w-full max-h-48 sm:max-h-60 overflow-y-auto bg-[#1a1a1a] border border-gray-600 rounded-md shadow-lg">
-                      {carModels.map((car, index) => (
-                        <div
-                          key={index}
-                          onClick={() => {
-                            setFormData({
-                              ...formData,
-                              selectedCar: car.name + car.specs,
-                              rentalDuration: "",
-                            });
-                            setIsOpen(false);
-                          }}
-                          className="px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base hover:bg-[#eccb2b] hover:text-white cursor-pointer transition"
-                        >
-                          {car.name + car.specs}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Duration */}
-                <div>
-                  <label className="block text-xs sm:text-sm mb-2 sm:mb-3">
-                    Duration
-                    <span className="w-1 h-1 bg-[#eccb2b] rounded-full inline-block ml-1"></span>
-                  </label>
-
-                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4">
-                    {["12 Hours", "24 Hours"].map((time) => (
+                    {carModels?.map((car, i) => (
                       <button
-                        key={time}
+                        key={i}
                         type="button"
-                        onClick={() =>
-                          setFormData({ ...formData, rentalDuration: time })
-                        }
-                        className={`px-4 py-2 sm:py-2.5 text-sm sm:text-base rounded-full border transition ${formData.rentalDuration === time
-                            ? "bg-[#eccb2b] border-[#eccb2b] text-white"
-                            : "border-gray-600 text-gray-300 hover:border-[#eccb2b]"
-                          }`}
+                        onClick={() => {
+                          setFormData((p) => ({ ...p, selectedCar: car.name, rentalDuration: "" }));
+                          setIsCarOpen(false);
+                        }}
+                        className={`w-full text-left px-4 py-3 text-sm hover:bg-ash transition-colors ${
+                          formData.selectedCar === car.name ? "text-gold" : "text-bone/60"
+                        }`}
                       >
-                        {time}
+                        {car.name}
                       </button>
                     ))}
                   </div>
-                </div>
+                )}
+              </div>
+
+              {/* Duration dropdown */}
+              <div ref={durRef} className="relative">
+                <label className="text-[10px] font-mono text-bone/30 uppercase tracking-widest block mb-1.5">
+                  Rental Duration
+                </label>
+                <button
+                  type="button"
+                  onClick={() => { setIsDurOpen(!isDurOpen); setIsCarOpen(false); }}
+                  className="w-full flex items-center justify-between bg-ash border border-bone/10 hover:border-bone/20 px-4 py-3 text-sm transition-colors duration-200 text-left"
+                  style={{ fontFamily: "'DM Sans', sans-serif", borderRadius: 0 }}
+                >
+                  <span className={formData.rentalDuration ? "text-bone" : "text-bone/20"}>
+                    {formData.rentalDuration || "Select duration…"}
+                  </span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-bone/30 transition-transform duration-200 ${isDurOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {isDurOpen && (
+                  <div className="absolute top-full left-0 right-0 z-20 bg-carbon border border-bone/10 border-t-0">
+                    {DURATIONS.map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => {
+                          setFormData((p) => ({ ...p, rentalDuration: d }));
+                          setIsDurOpen(false);
+                        }}
+                        className={`w-full text-left px-4 py-3 text-sm hover:bg-ash transition-colors ${
+                          formData.rentalDuration === d ? "text-gold" : "text-bone/60"
+                        }`}
+                      >
+                        {d}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-xs sm:text-sm mb-2">
-                  Message
-                  <span className="w-1 h-1 bg-[#eccb2b] rounded-full inline-block ml-1"></span>
+                <label className="text-[10px] font-mono text-bone/30 uppercase tracking-widest block mb-1.5">
+                  Additional Notes
                 </label>
-
                 <textarea
                   name="message"
-                  placeholder="Enter your query...."
+                  rows={4}
+                  placeholder="Pickup address, date, specific requirements…"
                   value={formData.message}
                   onChange={handleChange}
-                  rows="3"
-                  className="w-full bg-transparent border-b border-gray-600 py-2 sm:py-2.5 text-sm sm:text-base text-white placeholder-gray-400 focus:border-[#eccb2b] focus:outline-none transition resize-none"
+                  className={inputClass + " resize-none"}
+                  style={{ fontFamily: "'DM Sans', sans-serif", borderRadius: 0 }}
                 />
               </div>
 
               {/* Submit */}
-              <div className="flex justify-center sm:justify-end pt-2">
-                <button
-                  type="submit"
-                  disabled={
-                    !formData.fullname ||
-                    !formData.phone ||
-                    !formData.selectedCar ||
-                    !formData.rentalDuration
-                  }
-                  className={`w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base rounded-full font-semibold transition ${formData.fullname &&
-                      formData.phone &&
-                      formData.selectedCar &&
-                      formData.rentalDuration
-                      ? "bg-[#eccb2b] text-white hover:bg-[#cc0000]"
-                      : "bg-gray-600 text-gray-300 cursor-not-allowed"
-                    }`}
-                >
-                  Book Now
-                </button>
-              </div>
+              <motion.button
+                type="submit"
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                className="btn-whatsapp w-full text-sm py-4 flex items-center gap-2 justify-center"
+                style={{ borderRadius: 0 }}
+                id="contact-submit-btn"
+              >
+                {submitted ? (
+                  <>
+                    <span>✓</span> Sent! Opening WhatsApp…
+                  </>
+                ) : (
+                  <>
+                    <Send size={14} />
+                    Send Booking Request via WhatsApp
+                  </>
+                )}
+              </motion.button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
-
-      <section className="bg-black w-full py-12 sm:py-14 md:py-16 px-4 sm:px-6 md:px-8">
-        <div className="max-w-7xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10">
-          <LocationMap />
-        </div>
-      </section>
     </>
   );
 };

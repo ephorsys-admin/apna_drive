@@ -1,143 +1,122 @@
-import { Sparkles, Car, Briefcase, Plane, User } from "lucide-react";
-import React, {  memo, useEffect, useState } from "react";
-import ServiceCard from "../../shared/ui/Home/ServiceCard";
-import { motion } from "framer-motion";
-import TypingText from "../../shared/helpers/TypingText";
-// Data for the card mapping
-const servicesData = [
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+const FEATURES = [
   {
-    id: 1,
-    title: "Car Rental With Driver",
-    desc: "Enhance your rental experience with additional options.",
+    num: "01",
+    title: "Doorstep Pickup & Drop",
+    desc: "We deliver the vehicle to your location in KIIT, Patia, Infocity, or Chandrasekharpur — no travel required.",
   },
   {
-    id: 2,
-    title: "Business Car Rental",
-    desc: "Enhance your rental experience with additional options.",
+    num: "02",
+    title: "Transparent Pricing",
+    desc: "No hidden fees. What you see is what you pay. Fuel is on you, everything else is included.",
   },
   {
-    id: 3,
-    title: "Airport Transfer",
-    desc: "Enhance your rental experience with additional options.",
+    num: "03",
+    title: "Fully Insured Fleet",
+    desc: "Every vehicle in our fleet is comprehensively insured and regularly serviced for your safety.",
   },
   {
-    id: 4,
-    title: "Chauffeur Services",
-    desc: "Enhance your rental experience with additional options.",
+    num: "04",
+    title: "Flexible Plans",
+    desc: "Choose from 12-hour or 24-hour rental slots. Extend anytime — just send us a WhatsApp.",
+  },
+  {
+    num: "05",
+    title: "Instant WhatsApp Booking",
+    desc: "No apps. No forms. Message us, confirm your slot, and we handle the rest.",
+  },
+  {
+    num: "06",
+    title: "24/7 Support",
+    desc: "Something off? We're always reachable — day or night — to resolve any concern quickly.",
   },
 ];
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.15, // Delay between each card
-    },
-  },
-};
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-// Icon Mapping used in the cards
-const serviceIcons = {
-  1: Car,
-  2: Briefcase,
-  3: Plane,
-  4: User,
-};
-const MemoTypingText = memo(TypingText);
 const Features = () => {
-    const [isVisible, setIsVisible] = useState(false);
-    useEffect(() => {
-      const timer = setTimeout(() => setIsVisible(true), 150);
-      return () => clearTimeout(timer);
-    }, []);
-  return (
-    <div className="min-h-screen bg-[#000000] py-8 sm:py-12 md:py-16 px-4 sm:px-8 md:px-12 lg:px-20">
-      <div className="min-h-screen bg-gradient-to-br from-[#141414] via-[#1a1a1a] to-[#0f0f0f] text-white px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-8 sm:py-10 md:py-12 lg:py-16 rounded-2xl sm:rounded-3xl shadow-xl">
-        {/* Heading */}
-        <div className="flex flex-col items-center text-center">
-             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}> 
-          <div className="inline-flex items-center gap-2 sm:gap-3 mt-3 sm:mt-5">
-            {/* Premium Animated Icon */}
-           
-            <div className="relative">
-              <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" viewBox="0 0 100 100">
-                <defs>
-                  <linearGradient
-                    id="redGradient"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop
-                      offset="0%"
-                      style={{ stopColor: "#eccb2b", stopOpacity: 1 }}
-                    />
-                    <stop
-                      offset="100%"
-                      style={{ stopColor: "#eccb2b", stopOpacity: 1 }}
-                    />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M50,15 L55,45 L85,50 L55,55 L50,85 L45,55 L15,50 L45,45 Z"
-                  fill="url(#redGradient)"
-                />
-              </svg>
-            </div>
-            
-            <span className="text-[#eccb2b] text-xs sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase animate-fade-in">
-              Our Services
-            </span>
-          </div>
-          </motion.div>
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
-    <h2 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold leading-tight transition-all duration-700">
-              <MemoTypingText
-                text=" Explore our wide range of rental services"
-                show={isVisible}
-                speed={30}
-                color="#ffffff"
-              />
+  return (
+    <section
+      ref={ref}
+      className="bg-ink py-20 sm:py-28"
+      aria-labelledby="features-heading"
+    >
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-bone/5 pb-8 gap-4">
+          <div>
+            <span className="section-eyebrow block mb-3">◈ Why Apna Drive</span>
+            <h2
+              className="text-bone leading-none"
+              id="features-heading"
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+                letterSpacing: "0.01em",
+              }}
+            >
+              What Sets Us Apart
             </h2>
-        
+          </div>
+          <p
+            className="text-bone/40 text-sm max-w-xs leading-relaxed"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Six reasons why hundreds of Bhubaneswar residents choose Apna Drive
+            for every trip.
+          </p>
         </div>
 
-        {/* Cards */}
-      <motion.div
-  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-12 md:mt-16"
-  variants={containerVariants}
-  initial="hidden"
-  whileInView="show"
-  viewport={{ once: true, amount: 0.3 }}
->
-  {servicesData.map((service) => {
-    const Icon = serviceIcons[service.id];
-    return (
-      <motion.div key={service.id} variants={cardVariants}>
-        <ServiceCard
-          Icon={Icon}
-          title={service.title}
-          desc={service.desc}
-          
-        />
-      </motion.div>
-    );
-  })}
-</motion.div>
+        {/* Editorial numbered list */}
+        <div className="divide-y divide-bone/5">
+          {FEATURES.map((f, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
+              className="group flex items-start gap-6 sm:gap-10 py-7 hover:bg-ash/40 transition-colors duration-300 px-2"
+            >
+              {/* Number */}
+              <span
+                className="text-5xl sm:text-6xl leading-none flex-shrink-0 transition-colors duration-300"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  color: "var(--gold-dim)",
+                  letterSpacing: "0",
+                }}
+              >
+                {f.num}
+              </span>
 
+              {/* Content */}
+              <div className="flex-1 pt-1">
+                <h3
+                  className="text-bone font-semibold text-lg mb-1.5 group-hover:text-gold transition-colors duration-200"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  {f.title}
+                </h3>
+                <p
+                  className="text-bone/40 text-sm leading-relaxed"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  {f.desc}
+                </p>
+              </div>
+
+              {/* Arrow (appears on hover) */}
+              <div className="flex-shrink-0 pt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="text-gold text-xl">→</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

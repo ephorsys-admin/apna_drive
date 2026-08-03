@@ -1,206 +1,134 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import VehicleCard from "../../shared/ui/Car/VehicleCard";
+import { SlidersHorizontal } from "lucide-react";
 
-/* ================= IMAGE COMPONENT ================= */
-const BikeImage = ({ src, alt, index }) => {
-  const [loaded, setLoaded] = useState(false);
+const BIKES = [
+  {
+    id: 1, name: "Bajaj Pulsar 150", tabname: "Bajaj-Pulsar-150",
+    image: "/Bikes/pulsar150.webp", fuel: "Petrol",
+    price12h: 699, price24h: 999,
+    transmission: "Manual", seater: null,
+    features: ["150cc Engine", "Single Cylinder", "Disc Brake"],
+  },
+  {
+    id: 2, name: "Royal Enfield Meteor 350", tabname: "RE-Meteor-350",
+    image: "/Bikes/Meteor.webp", fuel: "Petrol",
+    price12h: 999, price24h: 1199,
+    transmission: "Manual", seater: null,
+    features: ["349cc Engine", "Tripper Navigation", "USB Charging"],
+  },
+  {
+    id: 3, name: "Royal Enfield Classic 350", tabname: "RE-Classic-350",
+    image: "/Bikes/classic.webp", fuel: "Petrol",
+    price12h: 999, price24h: 1199,
+    transmission: "Manual", seater: null,
+    features: ["349cc Engine", "Twin-channel ABS", "Halogen Lighting"],
+  },
+  {
+    id: 4, name: "TVS Jupiter 125", tabname: "TVS-Jupiter-125",
+    image: "/Bikes/jupiter.webp", fuel: "Petrol",
+    price12h: 699, price24h: 999,
+    transmission: "Automatic", seater: null,
+    features: ["125cc Engine", "ISS System", "External Fuel Lid"],
+  },
+  {
+    id: 5, name: "Bajaj Pulsar 220F", tabname: "Bajaj-Pulsar-220F",
+    image: "/Bikes/f220.webp", fuel: "Petrol",
+    price12h: 899, price24h: 1099,
+    transmission: "Manual", seater: null,
+    features: ["220cc Engine", "Clip-on Handlebar", "Disc Brakes"],
+  },
+];
 
-  return (
-    <div className="relative h-48 bg-gradient-to-br from-zinc-100 to-zinc-50 overflow-hidden">
-      {/* Skeleton */}
-      {/* test */}
-      {!loaded && (
-        <div className="absolute inset-0 bg-zinc-300 animate-pulse" />
-      )}
-
-      {/* Image */}
-      <img
-        src={src}
-        alt={alt}
-        loading={index < 2 ? "eager" : "lazy"}
-        fetchpriority={index < 2 ? "high" : "auto"}
-        decoding="async"
-        width="400"
-        height="300"
-        onLoad={() => setLoaded(true)}
-        className={`w-full h-full object-cover transition-all duration-700
-          ${loaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-105"}
-        `}
-      />
-    </div>
-  );
-};
-
-/* ================= MAIN COMPONENT ================= */
 const BikeService = () => {
-  const [priceMode, setPriceMode] = useState({});
+  const [typeFilter, setTypeFilter] = useState("All");
 
-  const bikes = [
-    {
-      id: 1,
-      name: "Bajaj Pulsar 150",
-      image: "/Bikes/pulsar150.webp",
-      fuel: "Petrol",
-      price12h: 699,
-      price24h: 999,
-    },
-    {
-      id: 2,
-      name: "Royal Enfield Meteor 350",
-      image: "/Bikes/Meteor.webp",
-      fuel: "Petrol",
-      price12h: 999,
-      price24h: 1199,
-    },
-    {
-      id: 3,
-      name: "Royal Enfield Classic 350",
-      image: "/Bikes/classic.webp",
-      fuel: "Petrol",
-      price12h: 999,
-      price24h: 1199,
-    },
-    {
-      id: 4,
-      name: "TVS Jupiter 125",
-      image: "/Bikes/jupiter.webp",
-      fuel: "Petrol",
-      price12h: 699,
-      price24h: 999,
-    },
-    {
-      id: 5,
-      name: "Bajaj Pulsar 220F",
-      image: "/Bikes/f220.webp",
-      fuel: "Petrol",
-      price12h: 899,
-      price24h: 1099,
-    },
-  ];
-
-  /* ================= WHATSAPP HANDLER ================= */
-  const HandleClick = (bike) => {
-    const phoneNumber = "919658041110";
-    const mode = priceMode[bike.id] || "24h";
-    const price = mode === "12h" ? bike.price12h : bike.price24h;
-
-    const message = `Hi, I would like to book the following bike:
-
-Bike Details:
-- Model: ${bike.name}
-- Fuel Type: ${bike.fuel}
-- Rental Duration: ${mode}
-- Rental Price: ₹${price}
-
-Please confirm availability and booking details.`;
-
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
-  };
+  const filtered = BIKES.filter((bike) => {
+    if (typeFilter === "Manual") return bike.transmission === "Manual";
+    if (typeFilter === "Automatic") return bike.transmission === "Automatic";
+    return true;
+  });
 
   return (
-    <div className="min-h-screen bg-black">
-      <div className="max-w-[1400px] mx-auto px-6 py-8">
-        <h1 className="text-white text-3xl lg:text-4xl font-bold mb-2">
-          Premium Bikes
-        </h1>
-        <p className="text-white/70 mb-8">
-          Choose from our premium collection
-        </p>
-
-        {/* GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 justify-items-center xl:justify-start">
-          {bikes.map((bike, index) => (
-            <div
-              key={bike.id}
-              className="group bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-red-600/10 hover:-translate-y-1 w-full max-w-[360px]"
+    <div className="bg-ink min-h-screen">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
+        {/* Header */}
+        <div className="flex items-end justify-between mb-8 pb-5 border-b border-bone/5">
+          <div>
+            <span className="section-eyebrow block mb-2">Premium Bikes</span>
+            <h2
+              className="text-bone leading-none"
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(2rem, 4vw, 3.5rem)",
+                letterSpacing: "0.01em",
+              }}
             >
-              {/* IMAGE */}
-              <BikeImage
-                src={bike.image}
-                alt={bike.name}
-                index={index}
-              />
+              {filtered.length} Bikes Available
+            </h2>
+          </div>
 
-              {/* CONTENT */}
-              <div className="p-6">
-                <h2 className="text-black text-xl font-bold mb-4">
-                  {bike.name}
-                </h2>
+          {/* Filters inline */}
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal size={12} className="text-bone/30" />
+            {["All", "Manual", "Automatic"].map((f) => (
+              <button
+                key={f}
+                onClick={() => setTypeFilter(f)}
+                className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
+                  typeFilter === f
+                    ? "bg-gold text-ink border-gold"
+                    : "text-bone/40 border-bone/10 hover:border-bone/30 hover:text-bone"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
 
-                {/* DETAILS */}
-                <div className="space-y-2 text-sm mb-3">
-                  <div className="flex justify-between">
-                    <span className="text-zinc-600">Fuel</span>
-                    <span className="font-medium text-black">{bike.fuel}</span>
-                  </div>
-                </div>
-
-                {/* PRICE */}
-                <div className="pt-4 border-t border-zinc-200 flex justify-between items-center">
-                  <div>
-                    {/* TOGGLE */}
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() =>
-                          setPriceMode((prev) => ({
-                            ...prev,
-                            [bike.id]: "12h",
-                          }))
-                        }
-                        className={`px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold transition-all duration-205 ${
-                          (priceMode[bike.id] || "24h") === "12h"
-                            ? "bg-[#eccb2b] text-white shadow-md shadow-[#eccb2b]/20 scale-105 border border-[#eccb2b]"
-                            : "border border-zinc-300 hover:border-black bg-zinc-50 hover:bg-zinc-100 text-zinc-700 hover:text-black"
-                        }`}
-                      >
-                        12h
-                      </button>
-                      <button
-                        onClick={() =>
-                          setPriceMode((prev) => ({
-                            ...prev,
-                            [bike.id]: "24h",
-                          }))
-                        }
-                        className={`px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold transition-all duration-205 ${
-                          (priceMode[bike.id] || "24h") === "24h"
-                            ? "bg-[#eccb2b] text-white shadow-md shadow-[#eccb2b]/20 scale-105 border border-[#eccb2b]"
-                            : "border border-zinc-300 hover:border-black bg-zinc-50 hover:bg-zinc-100 text-zinc-700 hover:text-black"
-                        }`}
-                      >
-                        24h
-                      </button>
-                    </div>
-
-                    {/* PRICE VALUE */}
-                    <div className="text-xl sm:text-2xl font-bold mt-1 text-black flex items-baseline gap-0.5">
-                      <span>
-                        ₹
-                        {(priceMode[bike.id] || "24h") === "12h"
-                          ? bike.price12h
-                          : bike.price24h}
-                      </span>
-                      <span className="text-zinc-500 text-xs sm:text-sm font-semibold">
-                        /{(priceMode[bike.id] || "24h") === "12h" ? "12h" : "24h"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* BUTTON */}
-                  <motion.button
-                    onClick={() => HandleClick(bike)}
-                    whileHover={{ backgroundColor: "#eccb2b" }}
-                    className="md:w-24 w-20 h-12 text-sm md:text-base rounded-md flex items-center justify-center bg-black text-white"
-                  >
-                    Book Now
-                  </motion.button>
-                </div>
-              </div>
-            </div>
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {filtered.map((bike, i) => (
+            <VehicleCard
+              key={bike.id}
+              vehicle={bike}
+              type="bike"
+              index={i}
+              featured={i === 0}
+            />
           ))}
         </div>
+
+        {/* Info strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="mt-10 bg-ash border border-bone/5 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        >
+          <div>
+            <p className="text-bone font-semibold text-sm mb-1">
+              Valid driving licence required for all bikes.
+            </p>
+            <p className="text-bone/40 text-xs font-mono">
+              Minimum age: 18 years. Fuel not included. Security deposit applicable.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/919658041110?text=Hi%2C%20I'd%20like%20to%20rent%20a%20bike."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp text-sm py-3 px-6 flex-shrink-0 max-w-fit"
+            style={{ borderRadius: 0 }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Book a Bike
+          </a>
+        </motion.div>
       </div>
     </div>
   );

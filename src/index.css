@@ -1,94 +1,433 @@
+/* ============================================================
+   APNA DRIVE — MIDNIGHT FLEET DESIGN SYSTEM
+   ============================================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html,
-body {
-  background-color: #000;
-  min-height: 100vh;
-
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --ink: #0A0A0A;
+  --ash: #111111;
+  --slate: #1C1C1C;
+  --carbon: #161616;
+  --bone: #E8E2D5;
+  --bone-dim: #9E9890;
+  --gold: #C9A84C;
+  --gold-dim: #7A6130;
+  --gold-light: #F0D98C;
+  --wa: #25D366;
+  --wa-dark: #1DA851;
+  --red-brand: #C0392B;
+  --border: rgba(232, 226, 213, 0.08);
+  --border-gold: rgba(201, 168, 76, 0.3);
+  --nav-height: 72px;
 }
 
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
+html {
+  /* scroll-behavior: smooth is removed — Lenis handles all smooth scrolling.
+     Having both CSS smooth scroll + Lenis causes double-easing jitter. */
+  overscroll-behavior: none;
+}
 
-
-* {
+body {
+  background-color: var(--ink);
+  color: var(--bone);
+  min-height: 100vh;
+  font-family: 'DM Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* overflow-x hidden on body breaks smooth scroll on Safari/Chrome —
+     use a wrapper div approach instead */
+  overscroll-behavior-x: none;
+  will-change: scroll-position;
 }
 
-/* Thin Modern Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* Contain horizontal overflow without breaking scroll */
+#root {
+  overflow-x: hidden;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #c70d0d, #eccb2b);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #c70d0d, #eccb2b);
-}
-
-/* Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #eccb2b transparent;
-}
-
-@keyframes navItemFade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-navItem {
-  opacity: 0;
-  animation: navItemFade 0.5s ease-out forwards;
-}
-
-
-@keyframes textColorFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-
-
-
+/* Remove broken global p animation from original codebase */
 p {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-  /* faster animation */
-
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 p.animate {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
+/* ============================================================
+   SCROLLBAR — Ink/Gold
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
 * {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--ink);
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ============================================================
+   EDITORIAL RULED LINES
+   ============================================================ */
+.ruled-top {
+  border-top: 1px solid var(--border);
+}
+
+.ruled-bottom {
+  border-bottom: 1px solid var(--border);
+}
+
+.ruled-gold-top {
+  border-top: 1px solid var(--border-gold);
+}
+
+/* ============================================================
+   BENTO GRID SYSTEM
+   ============================================================ */
+.bento-grid {
+  display: grid;
+  gap: 2px;
+}
+
+.bento-grid-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bento-grid-3 {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+/* ============================================================
+   VEHICLE CARD — Editorial Style
+   ============================================================ */
+.vehicle-card {
+  background: var(--ash);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease;
+}
+
+.vehicle-card:hover {
+  border-color: var(--border-gold);
+}
+
+.vehicle-card-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+.vehicle-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.vehicle-card:hover .vehicle-card-image img {
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   WHATSAPP CTA
+   ============================================================ */
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--wa);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+  width: 100%;
+}
+
+.btn-whatsapp:hover {
+  background: var(--wa-dark);
+}
+
+.btn-whatsapp:active {
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   MARQUEE STRIP
+   ============================================================ */
+.marquee-track {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+  flex-shrink: 0;
+  min-width: 100%;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Hero ticker — moves the full duplicated string left */
+@keyframes heroMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+/* Smooth scroll enhancement — passive listeners */
+* {
+  touch-action: pan-y;
+}
+
+/* ============================================================
+   GOLD TEXT GRADIENT
+   ============================================================ */
+.text-gold-gradient {
+  background: linear-gradient(90deg, #C9A84C, #F0D98C, #C9A84C);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   STAT COUNTER
+   ============================================================ */
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* ============================================================
+   ACCORDION — Editorial
+   ============================================================ */
+.accordion-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 24px 0;
+  background: transparent;
+  border: none;
+  color: var(--bone);
+  text-align: left;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.accordion-trigger:hover {
+  color: var(--gold);
+}
+
+/* ============================================================
+   BUTTON SYSTEM
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.03em;
+  padding: 14px 32px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 0.9375rem;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--bone);
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.03em;
+  padding: 13px 32px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 0.9375rem;
+}
+
+.btn-outline:hover {
+  border-color: var(--bone);
+  background: rgba(232, 226, 213, 0.05);
+}
+
+/* ============================================================
+   SECTION LABEL — Small uppercase tag above headlines
+   ============================================================ */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bone-dim);
+  letter-spacing: 0.02em;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: var(--bone);
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   SHIMMER SKELETON
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ash) 25%,
+    var(--slate) 50%,
+    var(--ash) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   NAV ANIMATION OVERRIDE  (remove old navItemFade)
+   ============================================================ */
+@keyframes navItemFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-navItem {
+  opacity: 0;
+  animation: navItemFade 0.4s ease-out forwards;
+}
+
+/* ============================================================
+   ADMIN DASHBOARD BADGE
+   ============================================================ */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 0;
+}
+
+.status-available {
+  background: rgba(37, 211, 102, 0.12);
+  color: #25D366;
+  border: 1px solid rgba(37, 211, 102, 0.25);
+}
+
+.status-rented {
+  background: rgba(201, 168, 76, 0.12);
+  color: #C9A84C;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.status-maintenance {
+  background: rgba(192, 57, 43, 0.12);
+  color: #C0392B;
+  border: 1px solid rgba(192, 57, 43, 0.25);
 }

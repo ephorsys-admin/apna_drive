@@ -1,104 +1,112 @@
-import React, { useEffect, useState, memo } from "react";
-import { motion } from "framer-motion";
-import TypingText from "../../shared/helpers/TypingText";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Link } from "react-router-dom";
 
-const MemoTypingText = memo(TypingText);
+const SERVICE_AREAS = [
+  "KIIT University", "KIIT Road", "KIIT Square", "Patia",
+  "Chandrasekharpur", "Infocity", "Infocity Road", "Bhubaneswar",
+];
+
+const POPULAR_CARS = [
+  { name: "Swift Dzire", href: "/cars/Swift-Dzire" },
+  { name: "Tata Nexon", href: "/cars/Tata-Nexon" },
+  { name: "Mahindra Thar", href: "/cars/Mahindra-Thar" },
+  { name: "Mahindra Scorpio N", href: "/cars/Mahindra-Scorpio-N" },
+  { name: "Hyundai Venue", href: "/cars/Hyundai-Venue" },
+  { name: "Kia Carens", href: "/cars/Carens-Clavis" },
+];
 
 const BhubaneswarCarRental = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 150);
-    return () => clearTimeout(timer);
-  }, []);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <div className="bg-black py-10 sm:py-16 px-4 sm:px-6 md:px-10 lg:px-16">
-      <div className="mx-auto max-w-9xl">
-        <div className="relative rounded-[20px] sm:rounded-[30px] lg:rounded-[40px] bg-gradient-to-br from-[#0c0c0c] via-[#121212] to-[#080808] border border-white/10 shadow-2xl overflow-hidden px-6 sm:px-10 md:px-16 py-10 sm:py-14 md:py-16">
-          {/* Radial subtle red highlight background */}
-          <div className="absolute right-0 top-0 w-80 h-80 bg-red-600/10 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute left-1/4 bottom-0 w-60 h-60 bg-red-600/5 rounded-full blur-[80px] pointer-events-none" />
+    <section
+      ref={ref}
+      className="bg-ash border-y border-bone/5 py-16 sm:py-24"
+      aria-labelledby="local-seo-heading"
+    >
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16">
 
-          {/* Heading with pre-animated icon badge */}
-          <div className="flex flex-col items-center text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <div className="inline-flex items-center gap-2 sm:gap-3 mt-3 sm:mt-5">
-                {/* Premium Animated Icon */}
-                <div className="relative">
-                  <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" viewBox="0 0 100 100">
-                    <defs>
-                      <linearGradient
-                        id="redGradientBhubaneswar"
-                        x1="0%"
-                        y1="0%"
-                        x2="100%"
-                        y2="100%"
-                      >
-                        <stop
-                          offset="0%"
-                          style={{ stopColor: "#eccb2b", stopOpacity: 1 }}
-                        />
-                        <stop
-                          offset="100%"
-                          style={{ stopColor: "#eccb2b", stopOpacity: 1 }}
-                        />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M50,15 L55,45 L85,50 L55,55 L50,85 L45,55 L15,50 L45,45 Z"
-                      fill="url(#redGradientBhubaneswar)"
-                    />
-                  </svg>
-                </div>
-
-                <span className="text-[#eccb2b] text-xs sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase animate-fade-in">
-                  Self Drive Rental Info
-                </span>
-              </div>
-            </motion.div>
-
-            <h2 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold leading-tight transition-all duration-700 mb-6 sm:mb-8 mt-2">
-              <MemoTypingText
-                text="Are You Looking For Self Drive Car Rental in Bhubaneswar ?"
-                show={isVisible}
-                speed={30}
-                color="#ffffff"
-              />
-            </h2>
-          </div>
-
-          {/* Text Content */}
+          {/* Left — editorial text */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-zinc-300 text-sm sm:text-base leading-relaxed md:leading-loose text-center mx-auto space-y-4 max-w-7xl"
+            initial={{ opacity: 0, x: -20 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7 }}
           >
-            <p>
-              <span className="text-[#eccb2b] font-semibold">Rent Ride</span> offers premium self-drive car rental services across Bhubaneswar, making your travel convenient, affordable, and hassle-free. Whether you're commuting for work, planning a weekend getaway, or exploring the city, you can easily book well-maintained, sanitized, and reliable self-drive cars at competitive prices. 
+            <span className="section-eyebrow block mb-5">◈ Serving Bhubaneswar</span>
+            <h2
+              id="local-seo-heading"
+              className="text-bone leading-none mb-5"
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(2rem, 4vw, 3.5rem)",
+                letterSpacing: "0.01em",
+              }}
+            >
+              Self-Drive Cars Near
+              <br />
+              <span style={{ color: "var(--gold)" }}>KIIT &amp; Beyond</span>
+            </h2>
+            <p
+              className="text-bone/50 text-sm leading-relaxed mb-6 max-w-md"
+              style={{ fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Apna Drive is the preferred self-drive car rental service for KIIT
+              students, Infocity professionals, and families across Bhubaneswar.
+              We cover all major areas with doorstep vehicle delivery.
             </p>
-            <p>
-              We provide convenient pick-up and drop-off services from major locations, including{" "}
-              <span className="text-[#eccb2b] font-semibold">KIIT</span>,{" "}
-              <span className="text-[#eccb2b] font-semibold">KIIT Road</span>,{" "}
-              <span className="text-[#eccb2b] font-semibold">KIIT Square</span>,{" "}
-              <span className="text-[#eccb2b] font-semibold">Chandrasekharpur</span>,{" "}
-              <span className="text-[#eccb2b] font-semibold">Patia</span>,{" "}
-              <span className="text-[#eccb2b] font-semibold">Infocity</span>, and many other areas across Bhubaneswar. With a wide range of vehicles, flexible rental plans, and a quick booking process, Rent Ride ensures a smooth driving experience for every customer. Book your self-drive car with Rent Ride today and enjoy the freedom to travel across Bhubaneswar and Odisha on your own schedule.
-            </p>
+
+            {/* Areas */}
+            <div className="flex flex-wrap gap-2">
+              {SERVICE_AREAS.map((area) => (
+                <span
+                  key={area}
+                  className="text-[11px] text-bone/40 bg-ink border border-bone/5 px-3 py-1.5 font-mono uppercase tracking-wide"
+                >
+                  {area}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right — popular cars */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            <h3 className="text-[11px] font-mono text-bone/25 uppercase tracking-widest mb-5">
+              Popular Vehicles
+            </h3>
+            <div className="divide-y divide-bone/5">
+              {POPULAR_CARS.map((car, i) => (
+                <Link
+                  key={i}
+                  to={car.href}
+                  className="group flex items-center justify-between py-4 hover:bg-carbon/40 px-2 transition-colors duration-200"
+                >
+                  <span className="text-sm text-bone/60 group-hover:text-bone transition-colors duration-200">
+                    {car.name} Self Drive Rental
+                  </span>
+                  <span className="text-gold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <Link
+              to="/cars"
+              className="inline-flex items-center gap-2 mt-5 text-sm text-bone/30 hover:text-bone transition-colors duration-200 font-mono"
+            >
+              View Full Fleet →
+            </Link>
           </motion.div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,271 +1,296 @@
 import React, { memo, useEffect, useMemo, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronRight } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
-/* -------------------- DATA -------------------- */
-
-const DEFAULT_NAV_ITEMS = [
+/* ─────────────────── NAV DATA ─────────────────── */
+const NAV_ITEMS = [
   { name: "Home", href: "/" },
   { name: "Cars", href: "/cars" },
   { name: "Bikes", href: "/bike" },
-  { name: "Services", href: "/services" },
   { name: "About", href: "/about" },
+  { name: "FAQ", href: "/faq" },
   { name: "Contact", href: "/contact" },
 ];
 
-const DEFAULT_SOCIAL_LINKS = [
-  {
-    name: "Facebook",
-    href: "https://facebook.com",
-    ariaLabel: "Facebook",
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Instagram",
-    href: "https://instagram.com",
-    ariaLabel: "Instagram",
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M7.75 2h8.5C19.44 2 22 4.56 22 7.75v8.5C22 19.44 19.44 22 16.25 22h-8.5C4.56 22 2 19.44 2 16.25v-8.5C2 4.56 4.56 2 7.75 2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.4 6.6a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z" />
-      </svg>
-    ),
-  },
-];
-
-/* -------------------- FRAMER VARIANTS -------------------- */
-
-const menuContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.15,
-    },
-  },
+/* ─────────────────── VARIANTS ─────────────────── */
+const drawerVariants = {
+  hidden: { x: "-100%" },
+  visible: { x: 0, transition: { duration: 0.45, ease: [0.32, 0, 0.67, 0] } },
+  exit: { x: "-100%", transition: { duration: 0.35, ease: [0.32, 0, 0.67, 0] } },
 };
 
-const menuItem = {
-  hidden: { opacity: 0, x: -30 },
-  visible: {
+const drawerItemVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: (i) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
+    transition: { delay: i * 0.06 + 0.15, duration: 0.4, ease: "easeOut" },
+  }),
 };
 
-const desktopMenuContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const desktopMenuItem = {
+const overlayVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 1, ease: "easeOut" },
-  },
+  visible: { opacity: 1, transition: { duration: 0.3 } },
+  exit: { opacity: 0, transition: { duration: 0.25 } },
 };
 
-/* -------------------- COMPONENTS -------------------- */
-
+/* ─────────────────── DESKTOP NAV ITEM ─────────────────── */
 const DesktopNavItem = memo(({ item }) => (
   <NavLink to={item.href} end={item.href === "/"}>
     {({ isActive }) => (
-      <motion.span
-        variants={desktopMenuItem}
-        className={`group relative inline-block px-5 py-3 rounded-full text-md font-medium transition-all duration-300
-        ${
-          item.isButton
-            ? isActive
-              ? "text-[#eccb2b] border-2 border-[#eccb2b]"
-              : "text-white border-2 border-[#eccb2b] hover:text-[#eccb2b]"
-            : isActive
-            ? "text-[#eccb2b] font-extrabold"
-            : "text-white hover:text-[#eccb2b]"
+      <span
+        className={`relative px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-200 ${
+          isActive ? "text-bone" : "text-bone/50 hover:text-bone"
         }`}
+        style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
         {item.name}
-        {!item.isButton && (
-          <span
-            className={`absolute bottom-2 left-1/2 -translate-x-1/2 h-[2px] bg-[#eccb2b] rounded-full transition-all duration-300
-            ${isActive ? "w-3/5" : "w-0 group-hover:w-3/5"}`}
+        {isActive && (
+          <motion.span
+            layoutId="nav-active"
+            className="absolute bottom-0 left-0 w-full h-[1px] bg-gold"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
           />
         )}
-      </motion.span>
+      </span>
     )}
   </NavLink>
 ));
 
-const MobileNavItem = memo(({ item, onClick }) => (
+/* ─────────────────── MOBILE NAV ITEM ─────────────────── */
+const MobileNavItem = memo(({ item, i, onClick }) => (
   <NavLink to={item.href} end={item.href === "/"} onClick={onClick}>
     {({ isActive }) => (
-      <motion.div variants={menuItem} className={item.isButton ? "pt-4" : ""}>
+      <motion.div
+        custom={i}
+        variants={drawerItemVariants}
+        initial="hidden"
+        animate="visible"
+        className={`flex items-center justify-between px-6 py-5 border-b border-bone/5 group transition-colors duration-200 ${
+          isActive ? "bg-ash" : "hover:bg-ash"
+        }`}
+      >
         <span
-          className={`block px-6 py-4 rounded-2xl text-base font-medium transition-colors
-          ${
-            item.isButton
-              ? isActive
-                ? "text-[#eccb2b] border-2 border-[#eccb2b] shadow-lg shadow-[#eccb2b]/30"
-                : "text-white border-2 border-[#eccb2b] hover:text-[#eccb2b]"
-              : isActive
-              ? "text-[#eccb2b] bg-white/5"
-              : "text-gray-300 hover:text-[#eccb2b] hover:bg-white/5"
+          className={`text-lg font-display tracking-wider ${
+            isActive ? "text-gold" : "text-bone"
           }`}
+          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.08em" }}
         >
           {item.name}
         </span>
+        <ChevronRight
+          size={16}
+          className={`transition-transform duration-200 group-hover:translate-x-1 ${
+            isActive ? "text-gold" : "text-bone/30"
+          }`}
+        />
       </motion.div>
     )}
   </NavLink>
 ));
 
-const SocialItem = memo(({ link }) => (
-  <a
-    href={link.href}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={link.ariaLabel}
-    className="w-10 h-10 flex items-center justify-center rounded-xl border border-white/20 text-gray-400 hover:text-white hover:bg-[#eccb2b] transition-all duration-300"
-  >
-    {link.icon}
-  </a>
-));
-
-/* -------------------- NAVBAR -------------------- */
-
+/* ─────────────────── NAVBAR ─────────────────── */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [canAnimate, setCanAnimate] = useState(false); // 🔑 FIX
 
-  const navItems = useMemo(() => DEFAULT_NAV_ITEMS, []);
-
-  useEffect(() => setMounted(true), []);
+  const navItems = useMemo(() => NAV_ITEMS, []);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    const t = setTimeout(() => setMounted(true), 50);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 60);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    requestAnimationFrame(() => {
-      if (window.scrollY === 0) {
-        setCanAnimate(true);
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [isOpen]);
 
   return (
     <>
-      {/* NAVBAR */}
+      {/* ─── NAVBAR ─── */}
       <nav
-        className={`fixed top-0 z-50 w-full transition-all duration-500
-        ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"}
-        ${isScrolled ? "bg-black/60 backdrop-blur-md" : "bg-black/80"}`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
+        } ${
+          isScrolled
+            ? "bg-ink/95 backdrop-blur-xl border-b border-bone/5"
+            : "bg-transparent"
+        }`}
+        style={{ height: "var(--nav-height, 72px)" }}
       >
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex justify-between items-center">
-  <Link to="/" className="flex items-center gap-2 sm:gap-3 text-xl sm:text-2xl md:text-3xl font-black italic tracking-widest text-white uppercase select-none font-sans">
-      APNA <span className="font-black italic tracking-widest text-[#eccb2b] uppercase select-none font-sans">DRIVE</span>
-  </Link>
-
-          {/* ✅ DESKTOP MENU – FIXED */}
-          <motion.div
-            className="hidden lg:flex gap-2"
-            variants={desktopMenuContainer}
-            initial={false}
-            animate={canAnimate ? "visible" : false}
+        <div className="h-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">
+          {/* LOGO */}
+          <Link
+            to="/"
+            className="flex items-center gap-1 select-none"
+            aria-label="Apna Drive Home"
           >
+            <span
+              className="text-2xl sm:text-3xl text-bone"
+              style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.08em" }}
+            >
+              APNA
+            </span>
+            <span
+              className="text-2xl sm:text-3xl text-gold ml-1"
+              style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.08em" }}
+            >
+              DRIVE
+            </span>
+          </Link>
+
+          {/* DESKTOP LINKS */}
+          <div className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <DesktopNavItem key={item.name} item={item} />
             ))}
-          </motion.div>
+          </div>
 
-          {/* RIGHT-SIDE PHONE ICON & INFO & MOBILE TOGGLE */}
-          <div className="flex items-center gap-4">
-            <a href="tel:8551004444" className="hidden lg:flex items-center gap-3 group">
-              <div className="w-12 h-12 flex items-center justify-center rounded-full border border-[#eccb2b] group-hover:bg-[#eccb2b]/10 transition-colors duration-300">
-                <Phone className="w-5 h-5 text-white" />
+          {/* RIGHT — PHONE + MENU */}
+          <div className="flex items-center gap-4 lg:gap-6">
+            {/* Phone */}
+            <a
+              href="tel:8551004444"
+              className="hidden lg:flex items-center gap-3 group"
+              aria-label="Call us: 855 100 4444"
+            >
+              <div className="w-9 h-9 flex items-center justify-center border border-bone/10 group-hover:border-gold/40 transition-colors duration-300">
+                <Phone size={15} className="text-gold" />
               </div>
-              <div className="flex flex-col text-left">
-                <span className="text-xs text-white opacity-85 font-medium leading-none mb-1">Need help?</span>
-                <span className="text-base font-bold text-white tracking-wide leading-none group-hover:text-[#eccb2b] transition-colors duration-300">855 100 4444</span>
+              <div className="flex flex-col text-left leading-tight">
+                <span className="text-[10px] text-bone/40 font-mono uppercase tracking-widest">
+                  Need help?
+                </span>
+                <span className="text-sm font-semibold text-bone group-hover:text-gold transition-colors duration-300">
+                  855 100 4444
+                </span>
               </div>
             </a>
 
-            <button onClick={() => setIsOpen(true)} className="lg:hidden text-white hover:text-[#eccb2b] transition-colors">
-              <Menu size={28} />
+            {/* Admin link (desktop only, subtle) */}
+          
+
+            {/* Hamburger */}
+            <button
+              onClick={() => setIsOpen(true)}
+              className="lg:hidden flex items-center justify-center w-10 h-10 border border-bone/10 hover:border-bone/30 transition-colors duration-200"
+              aria-label="Open navigation menu"
+            >
+              <Menu size={18} className="text-bone" />
             </button>
           </div>
         </div>
       </nav>
 
-      {/* OVERLAY */}
-      <div
-        onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 bg-black/80 z-40 lg:hidden transition-opacity
-        ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-      />
+      {/* ─── MOBILE OVERLAY ─── */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            key="overlay"
+            variants={overlayVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 bg-ink/80 z-40 lg:hidden backdrop-blur-sm"
+          />
+        )}
+      </AnimatePresence>
 
-      {/* MOBILE DRAWER */}
-      <div
-        className={`fixed top-0 left-0 h-full w-80 bg-black z-50 transition-transform duration-500
-        ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
-      >
-        <div className="p-6 border-b border-white/10 flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-3 text-xl font-black italic tracking-widest text-white uppercase select-none font-sans">
-            APNA <span className="font-black italic tracking-widest text-[#eccb2b] uppercase select-none font-sans">DRIVE</span>
-          </Link>
-          <button onClick={() => setIsOpen(false)}>
-            <X size={24} className="text-white" />
-          </button>
-        </div>
+      {/* ─── MOBILE DRAWER ─── */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.aside
+            key="drawer"
+            variants={drawerVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed top-0 left-0 h-full w-[85vw] max-w-xs bg-carbon z-50 lg:hidden flex flex-col"
+          >
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between px-6 py-5 border-b border-bone/5">
+              <Link
+                to="/"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-1"
+              >
+                <span
+                  className="text-2xl text-bone"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.08em" }}
+                >
+                  APNA
+                </span>
+                <span
+                  className="text-2xl text-gold ml-1"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.08em" }}
+                >
+                  DRIVE
+                </span>
+              </Link>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="w-9 h-9 flex items-center justify-center border border-bone/10"
+                aria-label="Close menu"
+              >
+                <X size={16} className="text-bone" />
+              </button>
+            </div>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              className="p-4 space-y-2"
-              variants={menuContainer}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-            >
-              {navItems.map((item) => (
+            {/* Nav Links */}
+            <nav className="flex-1 overflow-y-auto">
+              {navItems.map((item, i) => (
                 <MobileNavItem
                   key={item.name}
                   item={item}
+                  i={i}
                   onClick={() => setIsOpen(false)}
                 />
               ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </nav>
 
-        <div className="p-4 border-t border-white/10">
-          <p className="text-xs text-white mb-3">Connect With Us</p>
-          <div className="flex gap-3">
-            {DEFAULT_SOCIAL_LINKS.map((link) => (
-              <SocialItem key={link.name} link={link} />
-            ))}
-          </div>
-        </div>
-      </div>
+            {/* Drawer Footer */}
+            <div className="px-6 py-6 border-t border-bone/5">
+              <a
+                href="tel:8551004444"
+                className="flex items-center gap-3 mb-4"
+              >
+                <Phone size={14} className="text-gold" />
+                <span className="text-sm font-semibold text-bone">855 100 4444</span>
+              </a>
+              <a
+                href="https://wa.me/919658041110"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp text-sm py-3"
+                style={{ borderRadius: 0 }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Chat on WhatsApp
+              </a>
+              <Link
+                to="/admin"
+                onClick={() => setIsOpen(false)}
+                className="block mt-3 text-center text-[10px] font-mono text-bone/20 uppercase tracking-widest"
+              >
+                Admin Panel
+              </Link>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
     </>
   );
 }

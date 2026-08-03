@@ -1,200 +1,178 @@
-import React, { useEffect, useState, memo } from "react";
-import aboutushero from "../../assets/aboutushero.png";
-import { motion } from "framer-motion";
-import TypingText from "../../shared/helpers/TypingText";
+import React, { useRef } from "react";
+import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import aboutushero from "../../assets/aboutushero.png";
 
-const MemoTypingText = memo(TypingText);
+/* Animated stat counter */
+function AnimatedNumber({ value, suffix = "" }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [count, setCount] = React.useState(0);
 
-const CarRentalAbout = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  React.useEffect(() => {
+    if (!isInView) return;
+    let start = 0;
+    const end = parseInt(value, 10);
+    if (isNaN(end)) { setCount(value); return; }
+    const duration = 1800;
+    const step = Math.ceil(end / (duration / 16));
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) { setCount(end); clearInterval(timer); }
+      else setCount(start);
+    }, 16);
+    return () => clearInterval(timer);
+  }, [isInView, value]);
+
+  return (
+    <span ref={ref}>
+      {typeof count === "number" ? count.toLocaleString("en-IN") : count}
+      {suffix}
+    </span>
+  );
+}
+
+const STATS = [
+  { num: "500", suffix: "+", label: "Happy Customers" },
+  { num: "20", suffix: "+", label: "Vehicles in Fleet" },
+  { num: "3", suffix: "+", label: "Years of Service" },
+  { num: "100", suffix: "%", label: "Verified & Insured" },
+];
+
+const REASONS = [
+  "No hidden charges — transparent pricing on every rental.",
+  "Wide range: hatchbacks, sedans, SUVs, and premium bikes.",
+  "Easy WhatsApp booking — no apps, no hassle.",
+  "Clean, maintained, and fully insured vehicles.",
+  "24/7 customer support for a smooth experience.",
+];
+
+const HomeAbout = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 150);
-    return () => clearTimeout(timer);
-  }, []);
 
   const containerVariants = {
     hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
+    visible: { transition: { staggerChildren: 0.1 } },
   };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  const fadeUp = {
+    hidden: { opacity: 0, y: 28 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
   };
-
-  const reasons = [
-    "Affordable self drive car rental in KIIT with no hidden charges.",
-    "Preferred by students, professionals, business travelers and tourists.",
-    "Wide range of hatchbacks, sedans, SUVs, and premium cars.",
-    "Easy online booking with flexible hourly, daily, weekly, and monthly rentals.",
-    "Convenient pickup near KIIT University, Patia, Infocity, and Chandrasekharpur.",
-    "Well-maintained, clean, and insured vehicles.",
-    "24/7 customer support for a smooth rental experience.",
-  ];
-
-  const highlights = [
-    "Doorstep Pickup & Drop",
-    "Affordable Rental Plans",
-    "Fully Insured Vehicles",
-    "Easy Online Booking",
-    "24/7 Customer Support"
-  ];
 
   return (
-    <section className="relative w-full bg-black text-white py-12 sm:py-16 lg:py-20 overflow-hidden flex flex-col justify-between min-h-[90vh]">
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee-scroll {
-          display: flex;
-          animation: marquee 20s linear infinite;
-        }
-      `}</style>
+    <section
+      ref={ref}
+      className="relative bg-ink py-20 sm:py-28 overflow-hidden"
+      aria-labelledby="about-heading"
+    >
+      {/* Ruled top */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-bone/5" />
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex items-center">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center w-full">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* ── BENTO GRID ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-3">
 
-          {/* LEFT IMAGE - Hidden on mobile, visible on tablet+ */}
-          <div className="hidden md:block relative w-full">
-            <div
-              className={`relative w-full max-w-md lg:max-w-lg xl:max-w-xl mx-auto transition-all duration-1000 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-              }`}
-            >
-              <img
-                src="/Aboutpage/aboutushero.webp"
-                loading="lazy"
-                decoding="async"
-                alt="About us"
-                className="w-full h-auto object-contain shadow-2xl will-change-transform"
-              />
-            </div>
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div className="space-y-4 sm:space-y-6 text-center md:text-left">
-            {/* ABOUT BADGE */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="inline-flex items-center gap-2"
-            >
-            </motion.div>
-
-            {/* HEADING */}
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight transition-all duration-700">
-              <MemoTypingText
-                text="Why Choose Rent Ride Cars for Self Drive Car Rental in KIIT?"
-                show={isVisible}
-                speed={30}
-                color="#ffffff"
-              />
-            </h2>
-
-            {/* REASONS LIST */}
-            <motion.ul
-              className="space-y-3 sm:space-y-4 pt-4 text-left max-w-xl ml-4 sm:ml-6 md:ml-0"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.3 }}
-            >
-              {reasons.map((reason, index) => (
-                <motion.li
-                  key={index}
-                  className="flex items-start gap-3 text-white/80"
-                  variants={itemVariants}
-                >
-                  {/* Custom Red Circle Check Bullet Icon */}
-                  <span className="text-[#eccb2b] flex-shrink-0 mt-1">
-                    <svg
-                      className="w-4 h-4 sm:w-5 sm:h-5 fill-current"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm sm:text-base leading-relaxed">
-                    {reason}
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-
-            {/* CTA BUTTON */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="pt-4"
-            >
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => navigate("/cars")}
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-gray-600/90 bg-black/50 backdrop-blur text-white text-sm sm:text-base font-medium overflow-hidden group relative"
+          {/* LEFT BLOCK — Text + Stats */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="bg-ash border border-bone/5 p-8 sm:p-12 flex flex-col justify-between min-h-[480px]"
+          >
+            <div>
+              <motion.span variants={fadeUp} className="section-eyebrow block mb-5">
+                ◈ About Apna Drive
+              </motion.span>
+              <motion.h2
+                variants={fadeUp}
+                id="about-heading"
+                className="text-bone leading-none mb-6"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+                  letterSpacing: "0.01em",
+                }}
               >
-                <span className="relative z-10">Explore our Fleet</span>
-                <span className="absolute inset-0 bg-gradient-to-r from-red-500/0 via-red-500/40 to-red-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"></span>
-              </motion.button>
-            </motion.div>
-          </div>
+                Bhubaneswar's{" "}
+                <span style={{ color: "var(--gold)" }}>Trusted</span>
+                <br />
+                Self-Drive Fleet
+              </motion.h2>
 
-          {/* MOBILE IMAGE - Only visible on mobile */}
-          <div className="md:hidden relative w-full mt-8">
-            <div
-              className={`relative w-full max-w-sm mx-auto transition-all duration-1000 ${isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-12"
-                }`}
+              <motion.ul variants={containerVariants} className="space-y-3 mb-8">
+                {REASONS.map((reason, i) => (
+                  <motion.li
+                    key={i}
+                    variants={fadeUp}
+                    className="flex items-start gap-3 text-sm text-bone/60"
+                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    <span className="mt-1.5 w-1 h-1 bg-gold flex-shrink-0" />
+                    {reason}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
+
+            <motion.button
+              variants={fadeUp}
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              onClick={() => navigate("/about")}
+              className="btn-outline self-start flex items-center gap-2 text-sm"
             >
+              Our Story
+              <ArrowRight size={14} />
+            </motion.button>
+          </motion.div>
+
+          {/* RIGHT — Image + Stats Bento */}
+          <div className="flex flex-col gap-3">
+            {/* Image tile */}
+            <div className="relative overflow-hidden bg-carbon" style={{ height: 260 }}>
               <img
-                src="/Aboutpage/aboutushero.webp"
+                src={aboutushero}
+                alt="Apna Drive fleet in Bhubaneswar"
+                className="w-full h-full object-cover"
+                style={{ filter: "brightness(0.85)" }}
                 loading="lazy"
-                decoding="async"
-                alt="About us"
-                className="w-full h-auto object-contain shadow-2xl"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+              <div className="absolute bottom-4 left-4">
+                <span className="section-eyebrow text-gold">Serving KIIT &amp; Beyond</span>
+              </div>
+            </div>
+
+            {/* Stats 2×2 bento */}
+            <div className="grid grid-cols-2 gap-3">
+              {STATS.map((stat, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                  className="bg-slate border border-bone/5 p-5 flex flex-col justify-between"
+                >
+                  <span
+                    className="stat-number text-4xl sm:text-5xl"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    <AnimatedNumber value={stat.num} suffix={stat.suffix} />
+                  </span>
+                  <span className="text-[11px] text-bone/40 font-mono uppercase tracking-widest mt-2">
+                    {stat.label}
+                  </span>
+                </motion.div>
+              ))}
             </div>
           </div>
-
-        </div>
-      </div>
-
-      {/* Sliding Highlights Section */}
-      <div className="w-full bg-[#0d0d0d] py-6 sm:py-8 border-y border-white/5 overflow-hidden flex items-center mt-12 sm:mt-16">
-        <div className="flex whitespace-nowrap animate-marquee-scroll">
-          {/* First set */}
-          {highlights.map((highlight, idx) => (
-            <div key={idx} className="flex items-center gap-3 mx-8 sm:mx-12 text-sm sm:text-lg font-bold tracking-wider text-white select-none">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#eccb2b] flex-shrink-0 shadow-[0_0_10px_#eccb2b]" />
-              {highlight}
-            </div>
-          ))}
-          {/* Second duplicate set for infinite marquee loop */}
-          {highlights.map((highlight, idx) => (
-            <div key={`dup-${idx}`} className="flex items-center gap-3 mx-8 sm:mx-12 text-sm sm:text-lg font-bold tracking-wider text-white select-none">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#eccb2b] flex-shrink-0 shadow-[0_0_10px_#eccb2b]" />
-              {highlight}
-            </div>
-          ))}
         </div>
       </div>
     </section>
   );
 };
 
-export default CarRentalAbout;
+export default HomeAbout;

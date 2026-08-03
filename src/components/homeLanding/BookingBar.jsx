@@ -1,54 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { Calendar, MapPin, ChevronDown, Car, Bike } from "lucide-react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-
-/* ================= VEHICLE CONSTANTS ================= */
-const VEHICLE_TYPES = [
-  { id: "car-suv", label: "Car - SUV", mode: "car", type: "suv" },
-  { id: "car-hatchback", label: "Car - Hatchback", mode: "car", type: "hatchback" },
-  { id: "car-sedan", label: "Car - Sedan", mode: "car", type: "sedan" },
-  { id: "bike-cruiser", label: "Bike - Cruiser", mode: "bike", type: "cruiser" },
-  { id: "bike-commuter", label: "Bike - Commuter", mode: "bike", type: "commuter" },
-  { id: "bike-scooter", label: "Bike - Scooter", mode: "bike", type: "scooter" },
-];
-
-const VEHICLE_MODELS = {
-  car: {
-    suv: [
-      "Mahindra Thar",
-      "Mahindra Scorpio N",
-      "Mahindra XUV 500",
-      "Maruti Suzuki Brezza",
-      "Hyundai Venue",
-      "Maruti Suzuki Ertiga"
-    ],
-    hatchback: [
-      "Tata Tiago",
-      "Maruti Suzuki Swift",
-      "Maruti Suzuki Baleno",
-      "Hyundai i20 Asta",
-      "Hyundai i10 Nios",
-      "Hyundai Exter",
-      "Maruti Suzuki WagonR"
-    ],
-    sedan: [
-      "Maruti Suzuki Fronx"
-    ]
-  },
-  bike: {
-    cruiser: [
-      "Royal Enfield Classic 350",
-      "Royal Enfield Meteor 350"
-    ],
-    commuter: [
-      "Bajaj Pulsar 150",
-      "Bajaj Pulsar 220F"
-    ],
-    scooter: [
-      "TVS Jupiter 125"
-    ]
-  }
-};
+import { Car, Bike, MapPin, ChevronDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const LOCATIONS = [
   "KIIT University",
@@ -56,319 +9,182 @@ const LOCATIONS = [
   "Infocity",
   "Chandrasekharpur",
   "Bhubaneswar Airport",
-  "Bhubaneswar Railway Station"
+  "Bhubaneswar Railway Station",
 ];
 
-export default function BookingBar() {
-  const [selectedTypeObj, setSelectedTypeObj] = useState(VEHICLE_TYPES[0]);
-  const [models, setModels] = useState(VEHICLE_MODELS.car.suv);
-  const [selectedModel, setSelectedModel] = useState(VEHICLE_MODELS.car.suv[0]);
-  const [pickupLocation, setPickupLocation] = useState(LOCATIONS[0]);
-  const [dropoffLocation, setDropoffLocation] = useState(LOCATIONS[0]);
-  const [pickupDate, setPickupDate] = useState("");
-  const [returnDate, setReturnDate] = useState("");
+const VEHICLE_CATEGORIES = [
+  { id: "sedan", label: "Sedan", type: "car" },
+  { id: "hatchback", label: "Hatchback", type: "car" },
+  { id: "suv", label: "SUV", type: "car" },
+  { id: "bike", label: "Bike / Scooter", type: "bike" },
+];
 
-  // Update models list when Type changes
-  useEffect(() => {
-    const list = VEHICLE_MODELS[selectedTypeObj.mode]?.[selectedTypeObj.type] || [];
-    setModels(list);
-    setSelectedModel(list[0] || "");
-  }, [selectedTypeObj]);
+const DURATIONS = ["12 Hours", "24 Hours"];
 
-  const handleTypeChange = (e) => {
-    const selectedId = e.target.value;
-    const foundObj = VEHICLE_TYPES.find((t) => t.id === selectedId);
-    if (foundObj) {
-      setSelectedTypeObj(foundObj);
+const BookingBar = () => {
+  const navigate = useNavigate();
+  const [category, setCategory] = useState("sedan");
+  const [location, setLocation] = useState("");
+  const [duration, setDuration] = useState("24h");
+  const [locationOpen, setLocationOpen] = useState(false);
+
+  const handleSearch = () => {
+    const cat = VEHICLE_CATEGORIES.find((c) => c.id === category);
+    if (cat?.type === "bike") {
+      navigate("/bike");
+    } else {
+      navigate("/cars", { state: { activeTab: category } });
     }
   };
 
-  const handleBookNow = (e) => {
-    e.preventDefault();
-
-    if (!pickupDate || !returnDate) {
-      alert("Please select both Pickup and Return dates.");
-      return;
-    }
-
-    const start = new Date(pickupDate);
-    const end = new Date(returnDate);
-    if (end < start) {
-      alert("Return Date cannot be before Pickup Date.");
-      return;
-    }
-
-    const phoneNumber = "919658041110";
-    
-    // Format dates for display
-    const formattedPickup = new Date(pickupDate).toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-    const formattedReturn = new Date(returnDate).toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-
-    const message = `Hello Apna Drive! I'd like to book a rental ride.
-
-Booking Details:
-• Transport Mode: ${selectedTypeObj.mode.toUpperCase()}
-• Category: ${selectedTypeObj.label}
-• Model: ${selectedModel}
-• Pickup Location: ${pickupLocation}
-• Drop-off Location: ${dropoffLocation}
-• Pickup Date: ${formattedPickup}
-• Return Date: ${formattedReturn}
-
-Please confirm availability and sharing pricing/security details. thank you!`;
-
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+  const handleWA = () => {
+    const cat = VEHICLE_CATEGORIES.find((c) => c.id === category);
+    const msg = `Hi! I'd like to rent a ${cat?.label || "vehicle"} from ${
+      location || "KIIT area"
+    } for ${duration}.`;
+    window.open(
+      `https://wa.me/919658041110?text=${encodeURIComponent(msg)}`,
+      "_blank"
+    );
   };
 
   return (
-    <section className="relative w-full bg-black py-16 px-4">
-      {/* Background Graphic */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#eccb2b]/5 rounded-full blur-[120px] pointer-events-none" />
+    <section
+      className="bg-ash border-y border-bone/5 py-10 sm:py-14"
+      aria-label="Quick vehicle search"
+    >
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="mb-6">
+          <span className="section-eyebrow block mb-2">◈ Quick Book</span>
+          <h2
+            className="text-bone leading-none"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(1.8rem, 3vw, 2.8rem)",
+              letterSpacing: "0.01em",
+            }}
+          >
+            Find Your Vehicle
+          </h2>
+        </div>
 
-      <div className="max-w-7xl mx-auto text-center relative z-10">
-        <span className="text-xs sm:text-sm font-extrabold tracking-widest text-[#eccb2b] uppercase mb-2 block font-sans">
-          Rent Now
-        </span>
-        <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white uppercase tracking-wide mb-12">
-          Book Auto Rental
-        </h2>
-
-        {/* CONTAINER BAR */}
-        <form
-          onSubmit={handleBookNow}
-          className="
-            w-full
-            bg-[#121212]/95
-            border border-white/10
-            rounded-2xl lg:rounded-full
-            p-4
-            lg:p-2.5
-            shadow-2xl
-            grid
-            grid-cols-1
-            lg:grid-cols-[1.05fr_1.05fr_1.25fr_0.95fr_0.95fr_1.15fr]
-            items-center
-            gap-3
-            lg:gap-0
-          "
-        >
-          {/* FIELD 1: TRANSPORT TYPE */}
-          <div className="w-full px-4 lg:px-5 flex flex-col text-left lg:border-r lg:border-white/10">
-            <label className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase mb-1 flex items-center gap-1.5 whitespace-nowrap">
-              {selectedTypeObj.mode === "car" ? (
-                <Car className="w-3 h-3 text-[#eccb2b] shrink-0" />
-              ) : (
-                <Bike className="w-3 h-3 text-[#eccb2b] shrink-0" />
-              )}
-              Cat. / Type
+        {/* Booking strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto_auto] gap-3">
+          {/* Category */}
+          <div>
+            <label className="text-[10px] font-mono text-bone/25 uppercase tracking-widest block mb-1.5">
+              Vehicle Type
             </label>
-        
-            <div className="relative flex items-center">
-              <select
-                value={selectedTypeObj.id}
-                onChange={handleTypeChange}
-                className="
-                  w-full
-                  bg-transparent
-                  text-white
-                  font-bold
-                  text-sm
-                  outline-none
-                  appearance-none
-                  cursor-pointer
-                  pr-6
-                  py-1
-                  truncate
-                "
-              >
-                {VEHICLE_TYPES.map((t) => (
-                  <option
-                    key={t.id}
-                    value={t.id}
-                    className="bg-[#121212] text-white"
-                  >
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-        
-              <ChevronDown className="w-4 h-4 text-gray-400 absolute right-0 pointer-events-none shrink-0" />
+            <div className="flex flex-wrap gap-1.5">
+              {VEHICLE_CATEGORIES.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setCategory(c.id)}
+                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
+                    category === c.id
+                      ? "bg-gold text-ink border-gold"
+                      : "text-bone/50 border-bone/10 hover:border-bone/30 hover:text-bone"
+                  }`}
+                >
+                  {c.type === "bike" ? <Bike size={11} /> : <Car size={11} />}
+                  {c.label}
+                </button>
+              ))}
             </div>
           </div>
-        
-          {/* FIELD 2: VEHICLE MODEL */}
-          <div className="w-full px-4 lg:px-5 flex flex-col text-left lg:border-r lg:border-white/10">
-            <label className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase mb-1 whitespace-nowrap">
-              Choose Model
-            </label>
-        
-            <div className="relative flex items-center">
-              <select
-                value={selectedModel}
-                onChange={(e) => setSelectedModel(e.target.value)}
-                className="
-                  w-full
-                  bg-transparent
-                  text-white
-                  font-bold
-                  text-sm
-                  outline-none
-                  appearance-none
-                  cursor-pointer
-                  pr-6
-                  py-1
-                  truncate
-                "
-              >
-                {models.map((m) => (
-                  <option
-                    key={m}
-                    value={m}
-                    className="bg-[#121212] text-white"
-                  >
-                    {m}
-                  </option>
-                ))}
-              </select>
-        
-              <ChevronDown className="w-4 h-4 text-gray-400 absolute right-0 pointer-events-none shrink-0" />
-            </div>
-          </div>
-        
-          {/* FIELD 3: PICKUP LOCATION */}
-          <div className="w-full px-4 lg:px-5 flex flex-col text-left lg:border-r lg:border-white/10">
-            <label className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase mb-1 flex items-center gap-1 whitespace-nowrap">
-              <MapPin className="w-3 h-3 text-[#eccb2b] shrink-0" />
+
+          {/* Pickup location */}
+          <div className="relative">
+            <label className="text-[10px] font-mono text-bone/25 uppercase tracking-widest block mb-1.5">
               Pickup Location
             </label>
-        
-            <div className="relative flex items-center">
-              <select
-                value={pickupLocation}
-                onChange={(e) => setPickupLocation(e.target.value)}
-                className="
-                  w-full
-                  bg-transparent
-                  text-white
-                  font-bold
-                  text-sm
-                  outline-none
-                  appearance-none
-                  cursor-pointer
-                  pr-6
-                  py-1
-                  truncate
-                "
-              >
+            <button
+              type="button"
+              onClick={() => setLocationOpen(!locationOpen)}
+              className="w-full flex items-center justify-between bg-ink border border-bone/10 hover:border-bone/20 px-4 py-2.5 text-sm text-left transition-colors"
+              style={{ borderRadius: 0, fontFamily: "'DM Sans', sans-serif" }}
+            >
+              <span className="flex items-center gap-2">
+                <MapPin size={12} className="text-bone/30" />
+                <span className={location ? "text-bone" : "text-bone/25"}>
+                  {location || "Select area…"}
+                </span>
+              </span>
+              <ChevronDown size={12} className="text-bone/30" />
+            </button>
+            {locationOpen && (
+              <div className="absolute top-full left-0 right-0 z-20 bg-carbon border border-bone/10 border-t-0">
                 {LOCATIONS.map((loc) => (
-                  <option
+                  <button
                     key={loc}
-                    value={loc}
-                    className="bg-[#121212] text-white"
+                    type="button"
+                    onClick={() => { setLocation(loc); setLocationOpen(false); }}
+                    className={`w-full text-left px-4 py-2.5 text-sm hover:bg-ash transition-colors ${
+                      location === loc ? "text-gold" : "text-bone/50"
+                    }`}
                   >
                     {loc}
-                  </option>
+                  </button>
                 ))}
-              </select>
-        
-              <ChevronDown className="w-4 h-4 text-gray-400 absolute right-0 pointer-events-none shrink-0" />
+              </div>
+            )}
+          </div>
+
+          {/* Duration */}
+          <div>
+            <label className="text-[10px] font-mono text-bone/25 uppercase tracking-widest block mb-1.5">
+              Duration
+            </label>
+            <div className="flex gap-1">
+              {["12h", "24h"].map((d) => (
+                <button
+                  key={d}
+                  onClick={() => setDuration(d)}
+                  className={`px-4 py-2.5 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
+                    duration === d
+                      ? "bg-gold text-ink border-gold"
+                      : "text-bone/50 border-bone/10 hover:border-bone/30 hover:text-bone"
+                  }`}
+                >
+                  {d}
+                </button>
+              ))}
             </div>
           </div>
-        
-          {/* FIELD 4: PICKUP DATE */}
-          <div className="w-full px-4 lg:px-5 flex flex-col text-left lg:border-r lg:border-white/10">
-            <label className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase mb-1 flex items-center gap-1 whitespace-nowrap">
-              <Calendar className="w-3 h-3 text-[#eccb2b] shrink-0" />
-              Pick Up Date
-            </label>
-        
-            <input
-              type="date"
-              value={pickupDate}
-              min={new Date().toISOString().split("T")[0]}
-              onChange={(e) => setPickupDate(e.target.value)}
-              className="
-                bg-transparent
-                text-white
-                font-bold
-                text-xs
-                sm:text-sm
-                outline-none
-                w-full
-                py-1
-                cursor-pointer
-                [color-scheme:dark]
-              "
-            />
-          </div>
-        
-          {/* FIELD 5: RETURN DATE */}
-          <div className="w-full px-4 lg:px-5 flex flex-col text-left lg:border-r lg:border-white/10">
-            <label className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase mb-1 flex items-center gap-1 whitespace-nowrap">
-              <Calendar className="w-3 h-3 text-[#eccb2b] shrink-0" />
-              Return Date
-            </label>
-        
-            <input
-              type="date"
-              value={returnDate}
-              min={pickupDate || new Date().toISOString().split("T")[0]}
-              onChange={(e) => setReturnDate(e.target.value)}
-              className="
-                bg-transparent
-                text-white
-                font-bold
-                text-xs
-                sm:text-sm
-                outline-none
-                w-full
-                py-1
-                cursor-pointer
-                [color-scheme:dark]
-              "
-            />
-          </div>
-        
-          {/* FIELD 6: SUBMIT BUTTON */}
-          <div className="w-full px-3 lg:px-4 flex items-center justify-center">
+
+          {/* Browse fleet */}
+          <div className="flex flex-col justify-end">
+            <span className="text-[10px] font-mono text-transparent mb-1.5">_</span>
             <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              type="submit"
-              className="
-                w-full
-                bg-[#eccb2b]
-                text-black
-                font-extrabold
-                text-sm
-                uppercase
-                px-6
-                py-3.5
-                rounded-xl
-                lg:rounded-full
-                hover:bg-white
-                hover:text-black
-                transition-colors
-                duration-300
-                shadow-lg
-                shadow-[#eccb2b]/20
-                whitespace-nowrap
-              "
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              onClick={handleSearch}
+              className="btn-primary text-sm py-2.5 px-6 whitespace-nowrap"
             >
-              Rent Now
+              Browse Fleet
             </motion.button>
           </div>
-        </form>
+
+          {/* WhatsApp book */}
+          <div className="flex flex-col justify-end">
+            <span className="text-[10px] font-mono text-transparent mb-1.5">_</span>
+            <motion.button
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              onClick={handleWA}
+              className="btn-whatsapp text-sm py-2.5 px-4 whitespace-nowrap"
+              style={{ borderRadius: 0 }}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Book Now
+            </motion.button>
+          </div>
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default BookingBar;

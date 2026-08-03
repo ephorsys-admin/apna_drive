@@ -1,31 +1,44 @@
 import React from "react";
-import Upcoming from "../helpers/Upcoming";
-import BikeSevice from "../components/BIke/BIkeSevice";
-import BgHero from "../helpers/BgHero";
-import about from "../assets/about.avif";
+import BikeService from "../components/BIke/BIkeSevice";
 import SEO from "../components/SEO";
-
 
 const Bikes = () => {
   return (
     <>
       <SEO
-        title="Bikes"
-        description="Rent premium bikes in Bhubaneswar with Rent Ride Car. Enjoy convenient self-drive bike rental, affordable rates, and reliable service for short and long trips."
+        title="Bike Rentals in Bhubaneswar | Apna Drive"
+        description="Rent premium bikes in Bhubaneswar with Apna Drive. Royal Enfield, Bajaj Pulsar, TVS Jupiter and more — 12h/24h plans, WhatsApp booking."
         url="https://rentridecar.com/bikes"
         canonical="https://rentridecar.com/bikes"
-        keywords="bike rental bhubaneswar, self drive bike rental, bike hire bhubaneswar, bike rental service" 
+        keywords="bike rental bhubaneswar, self drive bike rental, bike hire bhubaneswar, bike rental service"
       />
-      <BgHero
-        imgSrc="/Bikes/bike-1.webp"
-        imgAlt={""}
-        heading={"Explore Our Services"}
-        Home={"Home"}
-        service={"Bikes"}
-      />
-      <div className="min-h-screen bg-black text-white flex items-center justify-center   ">
-        <BikeSevice />
+
+      {/* Editorial page header */}
+      <div className="bg-ink pt-[var(--nav-height,72px)] border-b border-bone/5">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
+          <span className="section-eyebrow block mb-3">◈ Two-Wheelers</span>
+          <h1
+            className="text-bone leading-none"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(3rem, 7vw, 6rem)",
+              letterSpacing: "0.01em",
+            }}
+          >
+            Rent a Bike in{" "}
+            <span style={{ color: "var(--gold)" }}>Bhubaneswar</span>
+          </h1>
+          <p
+            className="text-bone/40 text-sm mt-3 max-w-xl"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Royal Enfield, Bajaj Pulsar, TVS Jupiter — all available on 12h &amp;
+            24h rental plans with WhatsApp booking.
+          </p>
+        </div>
       </div>
+
+      <BikeService />
     </>
   );
 };
