@@ -103,20 +103,20 @@ function Services() {
                 text="Premium Car Rental Experience"
                 show={isVisible}
                 speed={30}
-                color="#ffffff"
+                color="#0f172a"
               />
             </h2>
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-white/5 border border-black/10 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-[#f8fafc] border border-slate-200 rounded-xl text-xl md:text-2xl">
                 🚀
               </div>
               <div>
                 <p className="text-base md:text-lg font-bold text-black">
                   Instant Car Booking
                 </p>
-                <p className="text-slate-300 text-sm mt-1 font-normal">
+                <p className="text-gray-700 text-sm mt-1 font-normal">
                   Book your ride in seconds with live availability and quick
                   WhatsApp confirmation.
                 </p>
@@ -125,14 +125,14 @@ function Services() {
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-white/5 border border-black/10 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-[#f8fafc] border border-slate-200 rounded-xl text-xl md:text-2xl">
                 🛡️
               </div>
               <div>
                 <p className="text-base md:text-lg font-bold text-black">
                   Safe &amp; Insured Vehicles
                 </p>
-                <p className="text-slate-300 text-sm mt-1 font-normal">
+                <p className="text-gray-700 text-sm mt-1 font-normal">
                   All vehicles are insured, sanitized, and safety-checked before
                   delivery.
                 </p>
@@ -141,14 +141,14 @@ function Services() {
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-white/5 border border-black/10 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-[#f8fafc] border border-slate-200 rounded-xl text-xl md:text-2xl">
                 💳
               </div>
               <div>
                 <p className="text-base md:text-lg font-bold text-black">
                   Flexible Rental Plans
                 </p>
-                <p className="text-slate-300 text-sm mt-1 font-normal">
+                <p className="text-gray-700 text-sm mt-1 font-normal">
                   Choose 12h or 24h plans with 100% transparent pricing.
                 </p>
               </div>

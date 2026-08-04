@@ -31,7 +31,7 @@ function Cars() {
             <span className="text-drive-gradient">Bhubaneswar</span>
           </h1>
           <p
-            className="text-slate-300 text-sm sm:text-base mt-3 max-w-xl font-medium"
+            className="text-gray-700 text-sm sm:text-base mt-3 max-w-xl font-medium"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Sedans, hatchbacks &amp; SUVs — all with WhatsApp booking, doorstep

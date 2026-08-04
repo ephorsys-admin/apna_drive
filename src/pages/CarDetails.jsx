@@ -212,12 +212,12 @@ Please confirm availability. Thank you!`;
         keywords="car rental bhubaneswar, self drive car rental, rent car bhubaneswar"
       />
 
-      <div className="min-h-screen bg-brand-dark text-slate-100 pt-[var(--nav-height,72px)]">
+      <div className="min-h-screen bg-brand-dark text-slate-900 pt-[var(--nav-height,72px)]">
         {/* BACK BUTTON */}
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-5">
           <button
             onClick={() => navigate("/cars", { state: { activeTab: car?.category || "sedan" } })}
-            className="flex items-center gap-2 text-slate-400 hover:text-black transition-colors text-sm font-mono group font-medium"
+            className="flex items-center gap-2 text-slate-500 hover:text-black transition-colors text-sm font-mono group font-medium"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform duration-200 text-brand-cyan" />
             Back to Fleet Catalog
@@ -263,11 +263,11 @@ Please confirm availability. Thank you!`;
                 {SPECS.map((spec, i) => (
                   <div
                     key={i}
-                    className="bg-brand-card border border-black/10 p-4 rounded-xl shadow-sm"
+                    className="bg-[#f8fafc] border border-slate-200 p-4 rounded-xl shadow-sm"
                   >
                     <div className="flex items-center gap-1.5 text-brand-cyan mb-2">
                       {spec.icon}
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-semibold">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9]/70 font-semibold">
                         {spec.label}
                       </span>
                     </div>
@@ -285,16 +285,16 @@ Please confirm availability. Thank you!`;
               {car.features?.length > 0 && (
                 <motion.div
                   variants={fadeUp}
-                  className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card"
+                  className="bg-[#f8fafc] border border-slate-200 p-6 rounded-2xl shadow-brand-card"
                 >
                   <h3 className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-4 font-semibold">
                     Included Vehicle Features
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {car.features.map((f, i) => (
-                      <div key={i} className="flex items-center gap-2.5 bg-white/5 border border-black/10 px-3.5 py-2 rounded-xl">
+                      <div key={i} className="flex items-center gap-2.5 bg-white border border-slate-200 px-3.5 py-2 rounded-xl">
                         <CheckCircle2 size={15} className="text-brand-lime flex-shrink-0" />
-                        <span className="text-slate-200 text-sm font-medium">{f}</span>
+                        <span className="text-gray-700 text-sm font-medium">{f}</span>
                       </div>
                     ))}
                   </div>
@@ -310,7 +310,7 @@ Please confirm availability. Thank you!`;
               className="space-y-5"
             >
               {/* Title */}
-              <motion.div variants={fadeUp} className="bg-brand-card border border-black/10 p-6 sm:p-8 rounded-2xl shadow-brand-card">
+              <motion.div variants={fadeUp} className="bg-[#f8fafc] border border-slate-200 p-6 sm:p-8 rounded-2xl shadow-brand-card">
                 <span className="section-eyebrow block mb-3">Self-Drive Vehicle</span>
                 <h1
                   className="text-black leading-none mb-3 font-bold"
@@ -329,14 +329,14 @@ Please confirm availability. Thank you!`;
                       <span key={i} className="text-brand-gold text-sm">★</span>
                     ))}
                   </div>
-                  <span className="text-slate-400 text-xs font-mono font-medium">4.9 (128+ verified rentals)</span>
+                  <span className="text-slate-500 text-xs font-mono font-medium">4.9 (128+ verified rentals)</span>
                 </div>
               </motion.div>
 
               {/* Pricing */}
-              <motion.div variants={fadeUp} className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
+              <motion.div variants={fadeUp} className="bg-[#f8fafc] border border-slate-200 p-6 rounded-2xl shadow-brand-card">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono text-slate-400 uppercase tracking-widest font-semibold">
+                  <span className="text-xs font-mono text-slate-500 uppercase tracking-widest font-semibold">
                     Rental Duration
                   </span>
                   <div className="flex gap-1.5">
@@ -346,8 +346,8 @@ Please confirm availability. Thank you!`;
                         onClick={() => setPriceMode(m)}
                         className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wide border rounded-xl font-bold transition-all duration-200 ${
                           mode === m
-                            ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                            : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
+                            ? "bg-drive-gradient text-white border-transparent shadow-brand-gold-glow"
+                            : "text-slate-600 bg-white border border-slate-200 hover:border-brand-cyan/40 hover:text-black"
                         }`}
                       >
                         {m}
@@ -363,7 +363,7 @@ Please confirm availability. Thank you!`;
                   >
                     ₹{priceToShow?.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-slate-400 font-mono text-sm font-medium">/{mode}</span>
+                  <span className="text-slate-500 font-mono text-sm font-medium">/{mode}</span>
                 </div>
 
                 {/* PRIMARY — WhatsApp */}
@@ -388,11 +388,11 @@ Please confirm availability. Thank you!`;
               </motion.div>
 
               {/* Policies */}
-              <motion.div variants={fadeUp} className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
+              <motion.div variants={fadeUp} className="bg-[#f8fafc] border border-slate-200 p-6 rounded-2xl shadow-brand-card">
                 <h3 className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-4 font-semibold">
                   Rental Policies &amp; Inclusions
                 </h3>
-                <ul className="space-y-2.5 text-sm text-slate-300 font-medium">
+                <ul className="space-y-2.5 text-sm text-gray-700 font-medium">
                   {[
                     "Valid Indian DL required at vehicle pickup",
                     "Fuel not included — return at same fuel level",
@@ -411,16 +411,16 @@ Please confirm availability. Thank you!`;
               {/* Contact info */}
               <motion.div
                 variants={fadeUp}
-                className="bg-brand-card/90 border border-black/10 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
+                className="bg-[#f8fafc] border border-slate-200 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
               >
-                <div className="flex items-center gap-2 text-sm text-slate-300 font-medium">
+                <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">
                   <Phone size={14} className="text-brand-gold" />
                   <span className="font-mono text-black">+91 9658041110</span>
                 </div>
-                <div className="hidden sm:block w-px h-4 bg-white/10" />
-                <div className="flex items-center gap-2 text-sm text-slate-300 font-medium">
+                <div className="hidden sm:block w-px h-4 bg-slate-200" />
+                <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">
                   <Mail size={14} className="text-brand-lime" />
-                  <span className="font-mono text-black">support@apnadrive.com</span>
+                  <span className="font-mono text-black font-semibold">support@apnadrive.com</span>
                 </div>
               </motion.div>
             </motion.div>
