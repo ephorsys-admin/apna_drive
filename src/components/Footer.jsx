@@ -54,7 +54,7 @@ const NAV_LINKS = [
 const SEO_ACCORDION = ({ title, items }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-t border-white/10">
+    <div className="border-t border-black/10">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-4 text-left transition-colors group"
@@ -88,7 +88,7 @@ const SEO_ACCORDION = ({ title, items }) => {
 
 const Footer = () => {
   return (
-    <footer className="bg-brand-dark border-t border-white/10 relative overflow-hidden" aria-label="Site footer">
+    <footer className="bg-brand-dark border-t border-black/10 relative overflow-hidden" aria-label="Site footer">
       {/* Soft Ambient Background Glow */}
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-brand-cyan/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none" />
@@ -100,7 +100,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-5">
-              <div className="h-10 w-auto flex items-center bg-white px-3 py-1 rounded-xl shadow-sm border border-white/20">
+              <div className="h-10 w-auto flex items-center bg-white px-3 py-1 rounded-xl shadow-sm border border-black/20">
                 <img src={logoImg} alt="Apna Drive Logo" className="h-7 w-auto object-contain" />
               </div>
             </div>
@@ -120,16 +120,16 @@ const Footer = () => {
                 <div className="w-7 h-7 rounded-lg bg-wa/10 flex items-center justify-center border border-wa/20 group-hover:border-wa transition-colors">
                   <MessageCircle size={14} className="text-wa flex-shrink-0" />
                 </div>
-                <span className="text-slate-300 group-hover:text-white transition-colors font-mono font-medium">+91 9658041110</span>
+                <span className="text-slate-300 group-hover:text-black transition-colors font-mono font-medium">+91 9658041110</span>
               </a>
               <a href="tel:+918551004444" className="flex items-center gap-2.5 text-sm group">
                 <div className="w-7 h-7 rounded-lg bg-brand-cyan/10 flex items-center justify-center border border-brand-cyan/20 group-hover:border-brand-cyan transition-colors">
                   <Phone size={14} className="text-brand-cyan flex-shrink-0" />
                 </div>
-                <span className="text-slate-300 group-hover:text-white transition-colors font-mono font-medium">855 100 4444</span>
+                <span className="text-slate-300 group-hover:text-black transition-colors font-mono font-medium">855 100 4444</span>
               </a>
               <div className="flex items-start gap-2.5 text-sm">
-                <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center border border-black/10 flex-shrink-0 mt-0.5">
                   <MapPin size={14} className="text-slate-400" />
                 </div>
                 <span className="text-slate-400 text-xs leading-relaxed">
@@ -210,7 +210,7 @@ const Footer = () => {
         </div>
 
         {/* ── SEO ACCORDIONS ── */}
-        <div className="space-y-0 border-t border-white/10 pt-2">
+        <div className="space-y-0 border-t border-black/10 pt-2">
           <SEO_ACCORDION
             title="Self Drive Car Rentals in KIIT — Browse by Model"
             items={kiitRentalCars.map((car, i) => (
@@ -236,7 +236,7 @@ const Footer = () => {
       </div>
 
       {/* ── BOTTOM BAR ── */}
-      <div className="border-t border-white/10 py-6 bg-brand-card/30 relative z-10">
+      <div className="border-t border-black/10 py-6 bg-brand-card/30 relative z-10">
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs font-mono text-slate-400">
             © {new Date().getFullYear()} <span className="text-drive-gradient font-bold">Apna Drive</span>. Premium Self Drive Fleet.
@@ -250,4 +250,4 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+export default Footer;

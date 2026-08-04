@@ -75,7 +75,7 @@ Please confirm availability. Thank you!`;
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
-      className="vehicle-card flex flex-col group cursor-pointer bg-brand-card border border-white/10 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300"
+      className="vehicle-card flex flex-col group cursor-pointer bg-brand-card border border-black/10 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300"
       onClick={handleCardClick}
       role={type === "car" ? "link" : undefined}
       tabIndex={type === "car" ? 0 : undefined}
@@ -104,7 +104,7 @@ Please confirm availability. Thank you!`;
 
         {/* Seater badge */}
         {vehicle.seater && (
-          <span className="absolute top-3 left-3 bg-brand-dark/85 backdrop-blur-md text-slate-200 text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-lg border border-white/10 shadow-sm">
+          <span className="absolute top-3 left-3 bg-brand-dark/85 backdrop-blur-md text-slate-200 text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-lg border border-black/10 shadow-sm">
             <Users size={11} className="inline mr-1 mb-px text-brand-cyan" />
             {vehicle.seater}
           </span>
@@ -117,7 +117,7 @@ Please confirm availability. Thank you!`;
             className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
               mode === "12h"
                 ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                : "bg-brand-dark/80 text-slate-300 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                : "bg-brand-dark/80 text-slate-300 border-black/10 hover:border-brand-cyan/40 hover:text-black"
             }`}
           >
             12h
@@ -127,7 +127,7 @@ Please confirm availability. Thank you!`;
             className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
               mode === "24h"
                 ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                : "bg-brand-dark/80 text-slate-300 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                : "bg-brand-dark/80 text-slate-300 border-black/10 hover:border-brand-cyan/40 hover:text-black"
             }`}
           >
             24h
@@ -142,7 +142,7 @@ Please confirm availability. Thank you!`;
       <div className="flex flex-col flex-1 p-5">
         {/* Name */}
         <h3
-          className="text-white font-bold text-lg mb-2 leading-tight group-hover:text-brand-gold transition-colors duration-200"
+          className="text-black font-bold text-lg mb-2 leading-tight group-hover:text-brand-gold transition-colors duration-200"
           style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
           {vehicle.name}
@@ -170,7 +170,7 @@ Please confirm availability. Thank you!`;
             {vehicle.features.slice(0, 3).map((f, i) => (
               <span
                 key={i}
-                className="text-[10px] text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-md font-mono"
+                className="text-[10px] text-slate-300 bg-white/5 border border-black/10 px-2.5 py-0.5 rounded-md font-mono"
               >
                 {f}
               </span>
@@ -184,7 +184,7 @@ Please confirm availability. Thank you!`;
         )}
 
         {/* Price + CTA */}
-        <div className="mt-auto pt-4 border-t border-white/10">
+        <div className="mt-auto pt-4 border-t border-black/10">
           <div className="flex items-center justify-between mb-3.5">
             <div>
               <span className="text-[10px] text-slate-400 font-mono uppercase tracking-widest block font-medium">
@@ -203,7 +203,7 @@ Please confirm availability. Thank you!`;
 
             {type === "car" && (
               <button
-                className="w-9 h-9 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center group-hover:border-brand-cyan group-hover:bg-brand-cyan/10 transition-all duration-200"
+                className="w-9 h-9 rounded-xl border border-black/10 bg-white/5 flex items-center justify-center group-hover:border-brand-cyan group-hover:bg-brand-cyan/10 transition-all duration-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleCardClick();

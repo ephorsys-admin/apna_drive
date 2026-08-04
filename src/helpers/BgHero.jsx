@@ -87,11 +87,11 @@ function Bghero({
           >
             <a
               href="/"
-              className="text-white hover:text-[#eccb2b] transition-colors duration-300"
+              className="text-black hover:text-[#eccb2b] transition-colors duration-300"
             >
               {Home}
             </a>
-            <span className="text-white">/</span>
+            <span className="text-black">/</span>
             <span className="text-[#eccb2b] font-medium">{service}</span>
           </div>
         </div>

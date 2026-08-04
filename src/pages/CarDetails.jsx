@@ -217,7 +217,7 @@ Please confirm availability. Thank you!`;
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-5">
           <button
             onClick={() => navigate("/cars", { state: { activeTab: car?.category || "sedan" } })}
-            className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm font-mono group font-medium"
+            className="flex items-center gap-2 text-slate-400 hover:text-black transition-colors text-sm font-mono group font-medium"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform duration-200 text-brand-cyan" />
             Back to Fleet Catalog
@@ -238,7 +238,7 @@ Please confirm availability. Thank you!`;
               {/* Image */}
               <motion.div
                 variants={fadeUp}
-                className="relative overflow-hidden bg-brand-card border border-white/10 rounded-2xl shadow-brand-card"
+                className="relative overflow-hidden bg-brand-card border border-black/10 rounded-2xl shadow-brand-card"
                 style={{ aspectRatio: "16/9" }}
               >
                 {!heroLoaded && <div className="absolute inset-0 skeleton" />}
@@ -263,7 +263,7 @@ Please confirm availability. Thank you!`;
                 {SPECS.map((spec, i) => (
                   <div
                     key={i}
-                    className="bg-brand-card border border-white/10 p-4 rounded-xl shadow-sm"
+                    className="bg-brand-card border border-black/10 p-4 rounded-xl shadow-sm"
                   >
                     <div className="flex items-center gap-1.5 text-brand-cyan mb-2">
                       {spec.icon}
@@ -272,7 +272,7 @@ Please confirm availability. Thank you!`;
                       </span>
                     </div>
                     <div
-                      className="text-white font-bold text-sm"
+                      className="text-black font-bold text-sm"
                       style={{ fontFamily: "'JetBrains Mono', monospace" }}
                     >
                       {spec.value || car[spec.key]}
@@ -285,14 +285,14 @@ Please confirm availability. Thank you!`;
               {car.features?.length > 0 && (
                 <motion.div
                   variants={fadeUp}
-                  className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card"
+                  className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card"
                 >
                   <h3 className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-4 font-semibold">
                     Included Vehicle Features
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {car.features.map((f, i) => (
-                      <div key={i} className="flex items-center gap-2.5 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+                      <div key={i} className="flex items-center gap-2.5 bg-white/5 border border-black/10 px-3.5 py-2 rounded-xl">
                         <CheckCircle2 size={15} className="text-brand-lime flex-shrink-0" />
                         <span className="text-slate-200 text-sm font-medium">{f}</span>
                       </div>
@@ -310,10 +310,10 @@ Please confirm availability. Thank you!`;
               className="space-y-5"
             >
               {/* Title */}
-              <motion.div variants={fadeUp} className="bg-brand-card border border-white/10 p-6 sm:p-8 rounded-2xl shadow-brand-card">
+              <motion.div variants={fadeUp} className="bg-brand-card border border-black/10 p-6 sm:p-8 rounded-2xl shadow-brand-card">
                 <span className="section-eyebrow block mb-3">Self-Drive Vehicle</span>
                 <h1
-                  className="text-white leading-none mb-3 font-bold"
+                  className="text-black leading-none mb-3 font-bold"
                   style={{
                     fontFamily: "'Bebas Neue', sans-serif",
                     fontSize: "clamp(2rem, 4vw, 3rem)",
@@ -334,7 +334,7 @@ Please confirm availability. Thank you!`;
               </motion.div>
 
               {/* Pricing */}
-              <motion.div variants={fadeUp} className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
+              <motion.div variants={fadeUp} className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-mono text-slate-400 uppercase tracking-widest font-semibold">
                     Rental Duration
@@ -347,7 +347,7 @@ Please confirm availability. Thank you!`;
                         className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wide border rounded-xl font-bold transition-all duration-200 ${
                           mode === m
                             ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                            : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                            : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                         }`}
                       >
                         {m}
@@ -388,7 +388,7 @@ Please confirm availability. Thank you!`;
               </motion.div>
 
               {/* Policies */}
-              <motion.div variants={fadeUp} className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
+              <motion.div variants={fadeUp} className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
                 <h3 className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-4 font-semibold">
                   Rental Policies &amp; Inclusions
                 </h3>
@@ -411,16 +411,16 @@ Please confirm availability. Thank you!`;
               {/* Contact info */}
               <motion.div
                 variants={fadeUp}
-                className="bg-brand-card/90 border border-white/10 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
+                className="bg-brand-card/90 border border-black/10 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
               >
                 <div className="flex items-center gap-2 text-sm text-slate-300 font-medium">
                   <Phone size={14} className="text-brand-gold" />
-                  <span className="font-mono text-white">+91 9658041110</span>
+                  <span className="font-mono text-black">+91 9658041110</span>
                 </div>
                 <div className="hidden sm:block w-px h-4 bg-white/10" />
                 <div className="flex items-center gap-2 text-sm text-slate-300 font-medium">
                   <Mail size={14} className="text-brand-lime" />
-                  <span className="font-mono text-white">support@apnadrive.com</span>
+                  <span className="font-mono text-black">support@apnadrive.com</span>
                 </div>
               </motion.div>
             </motion.div>

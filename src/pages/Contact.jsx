@@ -96,7 +96,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
   };
 
   const inputClass =
-    "w-full bg-brand-dark border border-white/10 focus:border-brand-cyan outline-none px-4 py-3 text-sm text-white placeholder:text-slate-400 rounded-xl transition-colors duration-200";
+    "w-full bg-brand-dark border border-black/10 focus:border-brand-cyan outline-none px-4 py-3 text-sm text-black placeholder:text-slate-400 rounded-xl transition-colors duration-200";
 
   return (
     <>
@@ -111,11 +111,11 @@ ${priceInfo ? `*${priceInfo}*` : ""}
       <div className="bg-brand-dark text-slate-100 min-h-screen pt-[var(--nav-height,72px)]">
 
         {/* ── HERO ── */}
-        <div className="border-b border-white/10 py-14 sm:py-20">
+        <div className="border-b border-black/10 py-14 sm:py-20">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
             <span className="section-eyebrow block mb-4">◈ Get In Touch</span>
             <h1
-              className="text-white leading-none mb-4 font-bold"
+              className="text-black leading-none mb-4 font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(3rem, 7vw, 6rem)",
@@ -139,9 +139,9 @@ ${priceInfo ? `*${priceInfo}*` : ""}
           {/* ── LEFT: Contact Info ── */}
           <div className="space-y-4">
             {/* WhatsApp CTA */}
-            <div className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
+            <div className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
               <h2
-                className="text-white text-2xl mb-3 font-bold"
+                className="text-black text-2xl mb-3 font-bold"
                 style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
               >
                 Fastest Way to Book
@@ -161,12 +161,12 @@ ${priceInfo ? `*${priceInfo}*` : ""}
             </div>
 
             {/* Contact details */}
-            <div className="bg-brand-card border border-white/10 rounded-2xl shadow-brand-card divide-y divide-white/10 overflow-hidden">
+            <div className="bg-brand-card border border-black/10 rounded-2xl shadow-brand-card divide-y divide-white/10 overflow-hidden">
               {CONTACT_INFO.map((item, i) => (
-                <div key={i} className="p-5">
-                  <div className="flex items-center gap-2 text-brand-cyan mb-2">
+                <div key={i} className="p-5 ">
+                  <div className="flex items-center gap-2 text-brand-cyan mb-2 ">
                     {item.icon}
-                    <span className="text-xs font-mono text-slate-400 uppercase tracking-widest font-semibold">
+                    <span className="text-xs font-mono text-slate-400 uppercase tracking-widest font-semibold ">
                       {item.label}
                     </span>
                   </div>
@@ -187,7 +187,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
             </div>
 
             {/* Map placeholder */}
-            <div className="bg-brand-card border border-white/10 rounded-2xl overflow-hidden shadow-brand-card">
+            <div className="bg-brand-card border border-black/10 rounded-2xl overflow-hidden shadow-brand-card">
               <iframe
                 title="Apna Drive location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.3488893407393!2d85.81618!3d20.35222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19092da5c3c9c9%3A0x1a4d5e4c9e9e9e9e!2sKIIT%20Square%2C%20Bhubaneswar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
@@ -206,10 +206,10 @@ ${priceInfo ? `*${priceInfo}*` : ""}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="bg-brand-card border border-white/10 p-7 sm:p-10 rounded-2xl shadow-brand-card"
+            className="bg-brand-card border border-black/10 p-7 sm:p-10 rounded-2xl shadow-brand-card"
           >
             <h2
-              className="text-white text-3xl mb-1 font-bold"
+              className="text-black text-3xl mb-1 font-bold"
               style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
             >
               Booking Inquiry
@@ -261,10 +261,10 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 <button
                   type="button"
                   onClick={() => { setIsCarOpen(!isCarOpen); setIsDurOpen(false); }}
-                  className="w-full flex items-center justify-between bg-brand-dark border border-white/10 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
+                  className="w-full flex items-center justify-between bg-brand-dark border border-black/10 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  <span className={formData.selectedCar ? "text-white font-medium" : "text-slate-400"}>
+                  <span className={formData.selectedCar ? "text-black font-medium" : "text-slate-400"}>
                     {formData.selectedCar || "Choose a vehicle…"}
                   </span>
                   <ChevronDown
@@ -274,7 +274,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 </button>
                 {isCarOpen && (
                   <div
-                    className="absolute top-full left-0 right-0 z-20 bg-brand-card border border-white/10 rounded-xl mt-1.5 max-h-56 overflow-y-auto shadow-brand-card"
+                    className="absolute top-full left-0 right-0 z-20 bg-brand-card border border-black/10 rounded-xl mt-1.5 max-h-56 overflow-y-auto shadow-brand-card"
                   >
                     {carModels?.map((car, i) => (
                       <button
@@ -303,10 +303,10 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 <button
                   type="button"
                   onClick={() => { setIsDurOpen(!isDurOpen); setIsCarOpen(false); }}
-                  className="w-full flex items-center justify-between bg-brand-dark border border-white/10 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
+                  className="w-full flex items-center justify-between bg-brand-dark border border-black/10 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  <span className={formData.rentalDuration ? "text-white font-medium" : "text-slate-400"}>
+                  <span className={formData.rentalDuration ? "text-black font-medium" : "text-slate-400"}>
                     {formData.rentalDuration || "Select duration…"}
                   </span>
                   <ChevronDown
@@ -315,7 +315,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   />
                 </button>
                 {isDurOpen && (
-                  <div className="absolute top-full left-0 right-0 z-20 bg-brand-card border border-white/10 rounded-xl mt-1.5 shadow-brand-card">
+                  <div className="absolute top-full left-0 right-0 z-20 bg-brand-card border border-black/10 rounded-xl mt-1.5 shadow-brand-card">
                     {DURATIONS.map((d) => (
                       <button
                         key={d}
@@ -378,4 +378,4 @@ ${priceInfo ? `*${priceInfo}*` : ""}
   );
 };
 
-export default ContactPage;
+export default ContactPage;

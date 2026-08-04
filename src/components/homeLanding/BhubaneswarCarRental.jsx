@@ -65,7 +65,7 @@ const BhubaneswarCarRental = () => {
               {SERVICE_AREAS.map((area) => (
                 <span
                   key={area}
-                  className="text-xs text-slate-900 bg-white border border-slate-300 px-3.5 py-1.5 rounded-xl font-mono uppercase tracking-wide shadow-sm font-bold hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all duration-200 cursor-default"
+                  className="text-xs text-slate-900 bg-white border border-slate-300 px-3.5 py-1.5 rounded-xl font-mono uppercase tracking-wide shadow-sm font-bold hover:bg-slate-900 hover:text-black hover:border-slate-900 transition-all duration-200 cursor-default"
                 >
                   {area}
                 </span>
@@ -96,7 +96,7 @@ const BhubaneswarCarRental = () => {
                   to={car.href}
                   className="group flex items-center justify-between py-3 px-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-slate-900 hover:border-slate-900 transition-all duration-200 shadow-sm"
                 >
-                  <span className="text-sm font-bold text-slate-900 group-hover:text-white transition-colors duration-200">
+                  <span className="text-sm font-bold text-slate-900 group-hover:text-black transition-colors duration-200">
                     {car.name} Self Drive Rental
                   </span>
                   <span className="text-slate-900 group-hover:text-brand-gold text-sm font-black transition-all duration-200 group-hover:translate-x-1">

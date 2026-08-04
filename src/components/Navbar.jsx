@@ -42,7 +42,7 @@ const DesktopNavItem = memo(({ item }) => (
     {({ isActive }) => (
       <span
         className={`relative px-4 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 ${
-          isActive ? "text-white" : "text-slate-300 hover:text-white"
+          isActive ? "text-black" : "text-slate-300 hover:text-black"
         }`}
         style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
@@ -68,7 +68,7 @@ const MobileNavItem = memo(({ item, i, onClick }) => (
         variants={drawerItemVariants}
         initial="hidden"
         animate="visible"
-        className={`flex items-center justify-between px-6 py-4 border-b border-white/5 group transition-colors duration-200 ${
+        className={`flex items-center justify-between px-6 py-4 border-b border-black/5 group transition-colors duration-200 ${
           isActive ? "bg-brand-card/80" : "hover:bg-brand-card/40"
         }`}
       >
@@ -124,7 +124,7 @@ export default function Navbar() {
           mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         } ${
           isScrolled
-            ? "bg-brand-dark/95 backdrop-blur-xl border-b border-white/10 shadow-brand-card"
+            ? "bg-brand-dark/95 backdrop-blur-xl border-b border-black/10 shadow-brand-card"
             : "bg-gradient-to-b from-brand-dark/90 via-brand-dark/40 to-transparent"
         }`}
         style={{ height: "var(--nav-height, 72px)" }}
@@ -136,13 +136,13 @@ export default function Navbar() {
             className="flex items-center gap-2 select-none group"
             aria-label="Apna Drive Home"
           >
-            <div className="h-10 w-auto flex items-center bg-white/95 px-3 py-1 rounded-xl shadow-sm border border-white/20 group-hover:scale-[1.02] transition-transform duration-300">
+            <div className="h-10 w-auto flex items-center bg-white/95 px-3 py-1 rounded-xl shadow-sm border border-black/20 group-hover:scale-[1.02] transition-transform duration-300">
               <img src={logoImg} alt="Apna Drive Logo" className="h-7 w-auto object-contain" />
             </div>
           </Link>
 
           {/* DESKTOP LINKS */}
-          <div className="hidden lg:flex items-center gap-2 bg-brand-card/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
+          <div className="hidden lg:flex items-center gap-2 bg-brand-card/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-black/10">
             {navItems.map((item) => (
               <DesktopNavItem key={item.name} item={item} />
             ))}
@@ -163,7 +163,7 @@ export default function Navbar() {
                 <span className="text-[10px] text-slate-400 font-mono uppercase tracking-widest">
                   Need help?
                 </span>
-                <span className="text-sm font-bold text-white group-hover:text-brand-gold transition-colors duration-300">
+                <span className="text-sm font-bold text-black group-hover:text-brand-gold transition-colors duration-300">
                   855 100 4444
                 </span>
               </div>
@@ -172,10 +172,10 @@ export default function Navbar() {
             {/* Hamburger */}
             <button
               onClick={() => setIsOpen(true)}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-brand-card border border-white/10 hover:border-brand-cyan/40 transition-colors duration-200"
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-brand-card border border-black/10 hover:border-brand-cyan/40 transition-colors duration-200"
               aria-label="Open navigation menu"
             >
-              <Menu size={18} className="text-white" />
+              <Menu size={18} className="text-black" />
             </button>
           </div>
         </div>
@@ -205,10 +205,10 @@ export default function Navbar() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed top-0 left-0 h-full w-[85vw] max-w-xs bg-brand-dark z-50 lg:hidden flex flex-col border-r border-white/10"
+            className="fixed top-0 left-0 h-full w-[85vw] max-w-xs bg-brand-dark z-50 lg:hidden flex flex-col border-r border-black/10"
           >
             {/* Drawer Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-brand-card/50">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-black/10 bg-brand-card/50">
               <Link
                 to="/"
                 onClick={() => setIsOpen(false)}
@@ -220,10 +220,10 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-9 h-9 flex items-center justify-center rounded-lg bg-brand-card border border-white/10"
+                className="w-9 h-9 flex items-center justify-center rounded-lg bg-brand-card border border-black/10"
                 aria-label="Close menu"
               >
-                <X size={16} className="text-white" />
+                <X size={16} className="text-black" />
               </button>
             </div>
 
@@ -240,13 +240,13 @@ export default function Navbar() {
             </nav>
 
             {/* Drawer Footer */}
-            <div className="px-6 py-6 border-t border-white/10 bg-brand-card/30">
+            <div className="px-6 py-6 border-t border-black/10 bg-brand-card/30">
               <a
                 href="tel:8551004444"
-                className="flex items-center gap-3 mb-4 p-3 rounded-lg bg-brand-card border border-white/5"
+                className="flex items-center gap-3 mb-4 p-3 rounded-lg bg-brand-card border border-black/5"
               >
                 <Phone size={16} className="text-brand-cyan" />
-                <span className="text-sm font-semibold text-white">855 100 4444</span>
+                <span className="text-sm font-semibold text-black">855 100 4444</span>
               </a>
               <a
                 href="https://wa.me/919658041110"

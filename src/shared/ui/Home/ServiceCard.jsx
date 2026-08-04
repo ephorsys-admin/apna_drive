@@ -40,13 +40,13 @@ const ServiceCard = ({ Icon, title, desc }) => {
       />
 
       {/* Icon */}
-      <div className="z-10 w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+      <div className="z-10 w-12 h-12 rounded-xl bg-white/5 border border-black/10 flex items-center justify-center">
         <Icon className="text-brand-cyan w-6 h-6 sm:w-7 sm:h-7" />
       </div>
 
       {/* Text */}
       <div className="z-10 flex-grow mt-auto">
-        <h3 className="text-lg sm:text-xl font-bold mt-5 text-white leading-snug">
+        <h3 className="text-lg sm:text-xl font-bold mt-5 text-black leading-snug">
           {title}
         </h3>
         <p className="text-slate-300 mt-2 text-xs sm:text-sm leading-relaxed">

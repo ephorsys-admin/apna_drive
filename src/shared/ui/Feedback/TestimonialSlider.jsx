@@ -194,7 +194,7 @@ const TestimonialSlider = ({ testimonials, className }) => {
                 className="
                   relative w-full h-full max-w-2xl mx-auto
                   bg-brand-card/90 backdrop-blur-md
-                  border border-white/10
+                  border border-black/10
                   shadow-brand-card
                   rounded-2xl p-5 xs:p-6 sm:p-8 md:p-10
                   flex flex-col justify-between
@@ -205,13 +205,13 @@ const TestimonialSlider = ({ testimonials, className }) => {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
                   <div 
-                    className="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0 shadow-md border border-white/10"
+                    className="w-14 h-14 rounded-full flex items-center justify-center text-black font-bold text-xl flex-shrink-0 shadow-md border border-black/10"
                     style={{ backgroundColor: getAvatarColor(currentTestimonial.name) }}
                   >
                     {initials}
                   </div>
                   <div className="flex flex-col justify-center">
-                    <h4 className="font-bold text-xl sm:text-[22px] leading-tight text-white mb-0">
+                    <h4 className="font-bold text-xl sm:text-[22px] leading-tight text-black mb-0">
                       {currentTestimonial.name}
                     </h4>
                     <p className="text-sm text-slate-400 mt-1 font-normal">
@@ -226,8 +226,8 @@ const TestimonialSlider = ({ testimonials, className }) => {
                   "{currentTestimonial.quote}"
                 </blockquote>
 
-                <div className="border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mt-auto">
-                  <span className="text-xs px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 font-mono font-medium uppercase tracking-wider">
+                <div className="border-t border-black/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mt-auto">
+                  <span className="text-xs px-3.5 py-1.5 rounded-lg bg-white/5 border border-black/10 text-slate-200 font-mono font-medium uppercase tracking-wider">
                     {getCategoryBadge(currentTestimonial.role)}
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
@@ -246,7 +246,7 @@ const TestimonialSlider = ({ testimonials, className }) => {
         <button
           disabled={isAnimating}
           onClick={handlePrevious}
-          className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-brand-card border border-white/10 text-white hover:bg-brand-card/90 hover:border-brand-cyan hover:text-brand-cyan transition-all flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-md backdrop-blur-md cursor-pointer"
+          className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-brand-card border border-black/10 text-black hover:bg-brand-card/90 hover:border-brand-cyan hover:text-brand-cyan transition-all flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-md backdrop-blur-md cursor-pointer"
         >
           <ChevronLeft size={22} />
         </button>
@@ -254,7 +254,7 @@ const TestimonialSlider = ({ testimonials, className }) => {
         <button
           disabled={isAnimating}
           onClick={handleNext}
-          className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-brand-card border border-white/10 text-white hover:bg-brand-card/90 hover:border-brand-cyan hover:text-brand-cyan transition-all flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-md backdrop-blur-md cursor-pointer"
+          className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-brand-card border border-black/10 text-black hover:bg-brand-card/90 hover:border-brand-cyan hover:text-brand-cyan transition-all flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-md backdrop-blur-md cursor-pointer"
         >
           <ChevronRight size={22} />
         </button>

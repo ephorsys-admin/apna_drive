@@ -50,7 +50,7 @@ export default function CarRentalVision() {
   };
 
   return (
-    <div className=" bg-black text-white py-8 sm:py-12 md:py-16 lg:py-20">
+    <div className=" bg-white text-slate-900 py-8 sm:py-12 md:py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
@@ -99,7 +99,7 @@ export default function CarRentalVision() {
                 text=" Driving excellence and innovation in car rental services"
                 show={isVisible}
                 speed={30}
-                color="#ffffff"
+                color="#0f172a"
               />
           </h1>
 
@@ -107,7 +107,7 @@ export default function CarRentalVision() {
 
         {/* Tab Buttons - Fully Mobile Responsive */}
         <div className="flex justify-center mb-8 sm:mb-10 md:mb-12 lg:mb-16">
-          <div className="inline-flex bg-zinc-900/50 backdrop-blur-sm rounded-full p-1 sm:p-1.5 gap-1 border border-zinc-800 w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl">
+          <div className="inline-flex bg-slate-100 rounded-full p-1 sm:p-1.5 gap-1 border border-slate-200 w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl">
             {[
               { key: 'vision', label: 'Vision' },
               { key: 'mission', label: 'Mission' },
@@ -117,8 +117,8 @@ export default function CarRentalVision() {
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
                 className={`flex-1 px-3 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-2.5 md:py-3 rounded-full font-semibold text-xs sm:text-sm md:text-base transition-all duration-300 ${activeTab === tab.key
-                  ? 'bg-[#eccb2b] text-white shadow-lg shadow-red-500/30'
-                  : 'text-gray-400 hover:text-white'
+                  ? 'bg-[#eccb2b] text-black shadow-lg shadow-red-500/30'
+                  : 'text-slate-500 hover:text-slate-900'
                   }`}
               >
                 {tab.label}
@@ -173,7 +173,7 @@ export default function CarRentalVision() {
               {content[activeTab].title}
             </p>
 
-            <p   className="text-white/70 leading-relaxed text-xs sm:text-sm">
+            <p   className="text-slate-600 leading-relaxed text-xs sm:text-sm">
               {content[activeTab].description}
             </p>
 
@@ -185,7 +185,7 @@ export default function CarRentalVision() {
                   className="flex items-start gap-2 sm:gap-3"
                 >
                   <p><CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-[#eccb2b] flex-shrink-0 mt-0.5" /></p>
-                  <p className="text-white/70 text-xs sm:text-sm">{point}</p>
+                  <p className="text-slate-600 text-xs sm:text-sm">{point}</p>
                 </div>
               ))}
             </div>
@@ -193,7 +193,7 @@ export default function CarRentalVision() {
 
           {/* Right Image - Smaller Size */}
           <div className="relative order-1 lg:order-2 w-full max-w-md lg:max-w-lg mx-auto group cursor-pointer">
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-zinc-800/50">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
               <img
                 key={activeTab}
                 src={content[activeTab].image}

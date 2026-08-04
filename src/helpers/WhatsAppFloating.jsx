@@ -19,7 +19,7 @@ export default function WhatsAppFloating() {
         fixed bottom-5 right-5 z-[99999]
         w-14 h-14
         rounded-full
-      bg-green-500 border-white border
+      bg-green-500 border-black border
         flex items-center justify-center
         shadow-lg
         hover:scale-110

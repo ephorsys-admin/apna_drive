@@ -88,7 +88,7 @@ export default function FeaturesSection() {
                 color="#ffffff"
               />
           </h1>
-          <p className="text-sm sm:text-base text-white/70 mt-4 sm:mt-5">
+          <p className="text-sm sm:text-base text-black/70 mt-4 sm:mt-5">
             Everything you need for a comfortable, safe, and flexible car rental
             experience.
           </p>
@@ -108,10 +108,10 @@ export default function FeaturesSection() {
                 loading="lazy"
               />
               
-              <h3 className="text-base sm:text-lg font-semibold text-white mt-3 sm:mt-4">
+              <h3 className="text-base sm:text-lg font-semibold text-black mt-3 sm:mt-4">
                 {item.title}
               </h3>
-              <p className="text-sm  text-white/70 mt-4 sm:mt-5">
+              <p className="text-sm  text-black/70 mt-4 sm:mt-5">
                 {item.desc}
               </p>
             </div>
