@@ -8,8 +8,8 @@ const CONTACT_INFO = [
   {
     icon: <Phone size={16} />,
     label: "Phone / WhatsApp",
-    value: "+91 9658041110",
-    href: "tel:+919658041110",
+    value: "+91 9827474611",
+    href: "tel:+919827474611",
   },
   {
     icon: <MapPin size={16} />,
@@ -84,7 +84,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 — Sent from apnadrive.com`.trim();
 
     window.open(
-      `https://wa.me/919658041110?text=${encodeURIComponent(message)}`,
+      `https://wa.me/919827474611?text=${encodeURIComponent(message)}`,
       "_blank"
     );
 
@@ -96,7 +96,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
   };
 
   const inputClass =
-    "w-full bg-brand-dark border border-black/10 focus:border-brand-cyan outline-none px-4 py-3 text-sm text-black placeholder:text-brand-cyan rounded-xl transition-colors duration-200";
+    "w-full bg-brand-dark border border-black/10 focus:border-brand-cyan outline-none px-4 py-3 text-sm text-black placeholder:text-black rounded-xl transition-colors duration-200";
 
   return (
     <>
@@ -126,7 +126,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
               <br />
               <span className="text-drive-gradient">In Minutes</span>
             </h1>
-            <p className="text-gray-700 text-sm sm:text-base max-w-lg font-medium">
+            <p className="text-black/80 text-sm sm:text-base max-w-lg font-medium">
               Fill in the form below and we'll send you straight to WhatsApp with
               your booking details pre-filled. No emails, no hold music.
             </p>
@@ -150,7 +150,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 Message us on WhatsApp — we respond in under 5 minutes.
               </p>
               <a
-                href="https://wa.me/919658041110?text=Hi%2C%20I'd%20like%20to%20rent%20a%20vehicle."
+                href="https://wa.me/919827474611?text=Hi%2C%20I'd%20like%20to%20rent%20a%20vehicle."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp text-sm py-3.5 rounded-xl font-bold shadow-md"
@@ -222,7 +222,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
               {/* Row 1 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
+                  <label className="text-xs font-mono text-white uppercase tracking-widest block mb-2 font-semibold">
                     Full Name *
                   </label>
                   <input
@@ -237,7 +237,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
+                  <label className="text-xs font-mono text-white uppercase tracking-widest block mb-2 font-semibold">
                     Phone Number *
                   </label>
                   <input
@@ -255,7 +255,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 
               {/* Car dropdown */}
               <div ref={carRef} className="relative">
-                <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
+                <label className="text-xs font-mono text-white uppercase tracking-widest block mb-2 font-semibold">
                   Select Vehicle
                 </label>
                 <button
@@ -264,12 +264,12 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  <span className={formData.selectedCar ? "text-black font-medium" : "text-brand-cyan"}>
+                  <span className={formData.selectedCar ? "text-black font-medium" : "text-black"}>
                     {formData.selectedCar || "Choose a vehicle…"}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`text-brand-cyan transition-transform duration-200 ${isCarOpen ? "rotate-180 text-brand-cyan" : ""}`}
+                    className={`text-black transition-transform duration-200 ${isCarOpen ? "rotate-180 text-black" : ""}`}
                   />
                 </button>
                 {isCarOpen && (
@@ -297,7 +297,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 
               {/* Duration dropdown */}
               <div ref={durRef} className="relative">
-                <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
+                <label className="text-xs font-mono text-white uppercase tracking-widest block mb-2 font-semibold">
                   Rental Duration
                 </label>
                 <button
@@ -306,12 +306,12 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  <span className={formData.rentalDuration ? "text-black font-medium" : "text-brand-cyan"}>
+                  <span className={formData.rentalDuration ? "text-black font-medium" : "text-black"}>
                     {formData.rentalDuration || "Select duration…"}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`text-brand-cyan transition-transform duration-200 ${isDurOpen ? "rotate-180 text-brand-cyan" : ""}`}
+                    className={`text-black transition-transform duration-200 ${isDurOpen ? "rotate-180 text-black" : ""}`}
                   />
                 </button>
                 {isDurOpen && (
@@ -337,7 +337,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 
               {/* Message */}
               <div>
-                <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
+                <label className="text-xs font-mono text-white uppercase tracking-widest block mb-2 font-semibold">
                   Additional Notes
                 </label>
                 <textarea
@@ -366,7 +366,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 ) : (
                   <>
                     <Send size={15} />
-                    Send Booking Request via WhatsApp
+                    Book now
                   </>
                 )}
               </motion.button>

@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import aboutushero from "../../assets/aboutushero.png";
+import drive from "../../assets/About/drive.png";
 
 /* Animated stat counter */
 function AnimatedNumber({ value, suffix = "" }) {
@@ -65,7 +65,7 @@ const HomeAbout = () => {
   return (
     <section
       ref={ref}
-      className="relative bg-brand-dark py-10 sm:py-10 overflow-hidden"
+      className="relative bg-brand-dark py-10 overflow-hidden"
       aria-labelledby="about-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
@@ -98,6 +98,7 @@ const HomeAbout = () => {
                 <br />
                 Self-Drive Fleet
               </motion.h2>
+<p className="mb-3">Every road has a story, and every journey creates a memory. At Apna Drive, we're proud to be a part of those moments. From spontaneous road trips to important family occasions, our goal is to provide reliable vehicles and a hassle-free experience so you can focus on what truly matters—making memories.</p>
 
               <motion.ul variants={containerVariants} className="space-y-3.5 mb-8">
                 {REASONS.map((reason, i) => (
@@ -119,10 +120,10 @@ const HomeAbout = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate("/about")}
-              className="btn-outline self-start flex items-center gap-2 text-sm rounded-xl py-3 px-6"
+              className="btn-primary self-start flex items-center gap-2 text-sm rounded-xl py-3 px-6"
             >
               Our Story &amp; Fleet
-              <ArrowRight size={15} className="text-brand-cyan" />
+              <ArrowRight size={15} className="text-white" />
             </motion.button>
           </motion.div>
 
@@ -131,7 +132,7 @@ const HomeAbout = () => {
             {/* Image tile */}
             <div className="relative overflow-hidden bg-brand-card border border-black/10 rounded-2xl shadow-md" style={{ height: 250 }}>
               <img
-                src={aboutushero}
+                src={drive}
                 alt="Apna Drive fleet in Bhubaneswar"
                 className="w-full h-full object-cover"
                 style={{ filter: "brightness(0.85)" }}

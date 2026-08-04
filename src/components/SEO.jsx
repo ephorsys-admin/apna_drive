@@ -36,7 +36,7 @@ const SEO = ({
     image: seoImage,
     description:
       "Professional self-drive car rentals in Bhubaneswar. Hatchbacks, sedans, SUVs and premium vehicles with transparent pricing and 24/7 support.",
-    telephone: "+91-9658041110",
+    telephone: "+91-9827474611",
     email: "info@rentridecar.com",
     priceRange: "₹₹",
     address: {

@@ -106,7 +106,7 @@ const BookingSteps = () => {
 
             {/* scroll-to-top style accent button, echoes reference */}
             <a
-              href="https://wa.me/919658041110"
+              href="https://wa.me/919827474611"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Book on WhatsApp"

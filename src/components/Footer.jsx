@@ -133,11 +133,7 @@ const FLEET_LINKS = [
 
 /* Fill in real profile URLs — set any you don't have to null and it'll be skipped */
 const SOCIAL_LINKS = [
-  {
-    icon: Linkedin,
-    href: "https://linkedin.com/company/apnadrive",
-    label: "LinkedIn",
-  },
+
   {
     icon: Instagram,
     href: "https://instagram.com/apnadrive",
@@ -214,28 +210,16 @@ const Footer = () => {
 
             {/* Contact quick links */}
             <div className="space-y-3">
+        
               <a
-                href="https://wa.me/919658041110"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-sm group"
-              >
-                <div className="w-7 h-7 rounded-lg bg-wa/10 flex items-center justify-center ">
-                  <MessageCircle size={14} className="text-wa flex-shrink-0" />
-                </div>
-                <span className="text-white group-hover:text-white transition-colors font-mono font-medium">
-                  +91 9658041110
-                </span>
-              </a>
-              <a
-                href="tel:+918551004444"
+                href="tel:+9827474611"
                 className="flex items-center gap-2.5 text-sm group"
               >
                 <div className="w-7 h-7 rounded-lg bg-brand-cyan/10 flex items-center justify-center">
                   <Phone size={14} className="text-brand-cyan flex-shrink-0" />
                 </div>
                 <span className="text-white group-hover:text-white transition-colors font-mono font-medium">
-                  855 100 4444
+                  9827474611
                 </span>
               </a>
               <div className="flex items-start gap-2.5 text-sm">
@@ -243,7 +227,7 @@ const Footer = () => {
                   <MapPin size={14} className="text-white" />
                 </div>
                 <span className="text-white text-xs leading-relaxed">
-                  KIIT Square, KIIT Rd, Patia,
+                  KIIT Road, Trishna Enclave Ln, Phase-II, 
                   <br />
                   Bhubaneswar, Odisha 751024
                 </span>
@@ -298,7 +282,7 @@ const Footer = () => {
               Quick Reserve
             </h3>
             <a
-              href="https://wa.me/919658041110?text=Hi%2C%20I'd%20like%20to%20rent%20a%20vehicle."
+              href="https://wa.me/9827474611?text=Hi%2C%20I'd%20like%20to%20rent%20a%20vehicle."
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp text-sm py-3 mb-3 rounded-xl shadow-lg"
@@ -314,11 +298,11 @@ const Footer = () => {
               WhatsApp Booking
             </a>
             <a
-              href="tel:+919658041110"
+              href="tel:+9827474611"
               className="border w-full text-sm py-3 flex items-center justify-center gap-2 rounded-xl"
             >
               <Phone size={14} className="text-[#F59E0B]" />
-              <span className="text-[#F59E0B]">Call 855 100 4444</span>
+              <span className="text-[#F59E0B]">Call 8551004444</span>
             </a>
           </div>
         </div>
@@ -347,7 +331,7 @@ const Footer = () => {
         className="pointer-events-none select-none absolute inset-x-0
              bottom-20 sm:bottom-8 md:bottom-6 lg:bottom-4
              px-4 text-center leading-none font-extrabold uppercase tracking-tight
-             whitespace-nowrap overflow-hidden z-0 tracking-[0.15em]"
+             whitespace-nowrap overflow-hidden z-0 tracking-[0.20em]"
         style={{
           fontSize: "clamp(2.5rem, 10vw, 13rem)",
         }}
@@ -365,7 +349,7 @@ const Footer = () => {
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs font-mono text-white flex items-center gap-2 flex-wrap justify-center">
             © {new Date().getFullYear()}{" "}
-            <span className="text-drive-gradient font-bold">Apna Drive</span>{" "}
+            <span className="text-whitefont-bold">Apna Drive</span>{" "}
             Pvt. Ltd. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-white">

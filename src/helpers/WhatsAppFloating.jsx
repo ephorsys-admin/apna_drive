@@ -2,7 +2,7 @@
 
 
 export default function WhatsAppFloating() {
-  const phoneNumber = "9658041110";
+  const phoneNumber = "9827474611";
   const message = "Hello, I would like to know more about your services.";
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(

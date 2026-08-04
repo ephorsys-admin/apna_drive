@@ -1,7 +1,5 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
 import VehicleCard from "../../ui/Car/VehicleCard";
-import { SlidersHorizontal } from "lucide-react";
 
 const HATCHBACK_CARS = [
   {
@@ -37,15 +35,6 @@ const HATCHBACK_CARS = [
 ];
 
 const HatchbackCars = () => {
-  const [showFilters, setShowFilters] = useState(false);
-  const [priceSort, setPriceSort] = useState("none");
-
-  const sorted = [...HATCHBACK_CARS].sort((a, b) => {
-    if (priceSort === "low") return a.price24h - b.price24h;
-    if (priceSort === "high") return b.price24h - a.price24h;
-    return 0;
-  });
-
   return (
     <div className="bg-brand-dark min-h-screen">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
@@ -61,60 +50,14 @@ const HatchbackCars = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              {sorted.length} Hatchbacks <span className="text-drive-gradient">Available</span>
+              {HATCHBACK_CARS.length} Hatchbacks <span className="text-drive-gradient">Available</span>
             </h2>
           </div>
-
-          <button
-            onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-xs font-mono font-semibold text-slate-300 hover:text-black bg-brand-card border border-black/10 hover:border-brand-cyan/40 px-4 py-2.5 rounded-xl transition-all duration-200 shadow-sm"
-          >
-            <SlidersHorizontal size={14} className="text-brand-cyan" />
-            Sort Fleet
-          </button>
         </div>
-
-        {/* Sort */}
-        <AnimatePresence>
-          {showFilters && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden mb-8"
-            >
-              <div className="bg-brand-card border border-black/10 p-5 rounded-2xl shadow-brand-card">
-                <p className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-3 font-semibold">
-                  Sort by Price (24h)
-                </p>
-                <div className="flex gap-2.5 flex-wrap">
-                  {[
-                    { val: "none", label: "Default" },
-                    { val: "low", label: "Low → High" },
-                    { val: "high", label: "High → Low" },
-                  ].map(({ val, label }) => (
-                    <button
-                      key={val}
-                      onClick={() => setPriceSort(val)}
-                      className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wide border rounded-xl transition-all duration-200 ${
-                        priceSort === val
-                          ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                          : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {sorted.map((car, i) => (
+          {HATCHBACK_CARS.map((car, i) => (
             <VehicleCard key={car.id} vehicle={car} type="car" index={i} featured={i === 0} />
           ))}
         </div>
@@ -124,4 +67,3 @@ const HatchbackCars = () => {
 };
 
 export default HatchbackCars;
-

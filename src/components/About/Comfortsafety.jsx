@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import one from "../../assets/About/one.png";
+import brand from "../../assets/TrustedBrands/brand.avif";
 import two from "../../assets/About/two.png";
 
 
@@ -75,7 +75,7 @@ const ComfortSafety = () => {
               className="relative rounded-3xl overflow-hidden shadow-brand-card border border-slate-200 aspect-[3/4] lg:aspect-[4/5]"
             >
               <img
-                src={one}
+                src={brand}
                 alt="Self-drive rental car available with Apna Drive"
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
