@@ -65,7 +65,7 @@ const HomeAbout = () => {
   return (
     <section
       ref={ref}
-      className="relative bg-brand-dark py-20 sm:py-28 overflow-hidden"
+      className="relative bg-brand-dark py-10 sm:py-10 overflow-hidden"
       aria-labelledby="about-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">

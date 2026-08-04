@@ -96,7 +96,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
   };
 
   const inputClass =
-    "w-full bg-white border border-slate-200 focus:border-brand-cyan outline-none px-4 py-3 text-sm text-black placeholder:text-slate-400 rounded-xl transition-colors duration-200";
+    "w-full bg-brand-dark border border-black/10 focus:border-brand-cyan outline-none px-4 py-3 text-sm text-black placeholder:text-brand-cyan rounded-xl transition-colors duration-200";
 
   return (
     <>
@@ -146,7 +146,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
               >
                 Fastest Way to Book
               </h2>
-              <p className="text-gray-600 text-sm mb-5 leading-relaxed">
+              <p className="text-yellow-500 font-medium  text-sm mb-5 leading-relaxed">
                 Message us on WhatsApp — we respond in under 5 minutes.
               </p>
               <a
@@ -166,7 +166,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 <div key={i} className="p-5 ">
                   <div className="flex items-center gap-2 text-brand-cyan mb-2 ">
                     {item.icon}
-                    <span className="text-xs font-mono text-slate-500 uppercase tracking-widest font-semibold ">
+                    <span className="text-xs font-mono text-brand-cyan uppercase tracking-widest font-semibold ">
                       {item.label}
                     </span>
                   </div>
@@ -206,15 +206,15 @@ ${priceInfo ? `*${priceInfo}*` : ""}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="bg-[#f8fafc] border border-slate-200 p-7 sm:p-10 rounded-2xl shadow-brand-card"
+            className="bg-[#0A1F1C] border border-black/10 p-7 sm:p-10 rounded-2xl shadow-brand-card"
           >
             <h2
-              className="text-black text-3xl mb-1 font-bold"
+              className="text-white text-3xl mb-1 font-bold"
               style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
             >
               Booking Inquiry
             </h2>
-            <p className="text-slate-500 text-xs font-mono mb-8 font-medium">
+            <p className="text-white text-xs font-mono mb-8 font-medium">
               Submitting this form opens WhatsApp with your details pre-filled.
             </p>
 
@@ -222,7 +222,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
               {/* Row 1 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-2 font-semibold">
+                  <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
                     Full Name *
                   </label>
                   <input
@@ -237,7 +237,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-2 font-semibold">
+                  <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
                     Phone Number *
                   </label>
                   <input
@@ -255,7 +255,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 
               {/* Car dropdown */}
               <div ref={carRef} className="relative">
-                <label className="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-2 font-semibold">
+                <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
                   Select Vehicle
                 </label>
                 <button
@@ -264,12 +264,12 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  <span className={formData.selectedCar ? "text-black font-medium" : "text-slate-400"}>
+                  <span className={formData.selectedCar ? "text-black font-medium" : "text-brand-cyan"}>
                     {formData.selectedCar || "Choose a vehicle…"}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`text-slate-400 transition-transform duration-200 ${isCarOpen ? "rotate-180 text-brand-cyan" : ""}`}
+                    className={`text-brand-cyan transition-transform duration-200 ${isCarOpen ? "rotate-180 text-brand-cyan" : ""}`}
                   />
                 </button>
                 {isCarOpen && (
@@ -297,7 +297,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 
               {/* Duration dropdown */}
               <div ref={durRef} className="relative">
-                <label className="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-2 font-semibold">
+                <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
                   Rental Duration
                 </label>
                 <button
@@ -306,12 +306,12 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  <span className={formData.rentalDuration ? "text-black font-medium" : "text-slate-400"}>
+                  <span className={formData.rentalDuration ? "text-black font-medium" : "text-brand-cyan"}>
                     {formData.rentalDuration || "Select duration…"}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`text-slate-400 transition-transform duration-200 ${isDurOpen ? "rotate-180 text-brand-cyan" : ""}`}
+                    className={`text-brand-cyan transition-transform duration-200 ${isDurOpen ? "rotate-180 text-brand-cyan" : ""}`}
                   />
                 </button>
                 {isDurOpen && (
@@ -337,7 +337,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
 
               {/* Message */}
               <div>
-                <label className="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-2 font-semibold">
+                <label className="text-xs font-mono text-brand-cyan uppercase tracking-widest block mb-2 font-semibold">
                   Additional Notes
                 </label>
                 <textarea

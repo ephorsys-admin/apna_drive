@@ -50,7 +50,7 @@ const BookingBar = () => {
 
   return (
     <section
-      className="bg-brand-dark border-y border-black/10 py-10 sm:py-14 relative overflow-hidden"
+      className="bg-brand-dark border-y border-black/10 py-10 sm:py-10 relative overflow-hidden"
       aria-label="Quick vehicle search"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">

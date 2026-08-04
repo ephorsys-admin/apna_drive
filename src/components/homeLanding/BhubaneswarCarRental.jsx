@@ -23,7 +23,7 @@ const BhubaneswarCarRental = () => {
   return (
     <section
       ref={ref}
-      className="bg-slate-50 border-y border-slate-200 py-16 sm:py-24 relative overflow-hidden text-slate-900"
+      className="bg-slate-50 border-y border-slate-200 py-20 sm:py-18 relative overflow-hidden text-slate-900"
       aria-labelledby="local-seo-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
@@ -35,10 +35,8 @@ const BhubaneswarCarRental = () => {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-slate-200/80 text-slate-900 border border-slate-300 shadow-sm mb-5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Serving Bhubaneswar &amp; KIIT
-            </span>
+        
+            <span className="section-eyebrow block mb-3">Serving Bhubaneswar &amp; KIIT</span>
             <h2
               id="local-seo-heading"
               className="text-slate-900 leading-none mb-5 font-black"
@@ -48,7 +46,7 @@ const BhubaneswarCarRental = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              <span className="text-slate-900 block">Self-Drive Vehicles Near</span>
+              <span className="text-black block">Self-Drive Vehicles Near</span>
               <span className="text-drive-gradient">KIIT &amp; Beyond</span>
             </h2>
             <p

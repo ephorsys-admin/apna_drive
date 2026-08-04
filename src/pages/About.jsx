@@ -1,6 +1,11 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import SEO from "../components/SEO";
+import valuesImg from "../assets/cars/one.avif";
+import Comfortsafety from "../components/About/Comfortsafety";
+import WhyChooseUsDark from "../components/About/Whychooseusdark";
+import BookingSteps from "../components/About/Booking";
+import Feedback from "../components/homeLanding/Feedback";
 
 const VALUES = [
   {
@@ -25,10 +30,6 @@ const VALUES = [
   },
 ];
 
-const TEAM = [
-  { initial: "A", name: "Apna Drive Team", role: "Founded in Bhubaneswar" },
-];
-
 const About = () => {
   const ref1 = useRef(null);
   const ref2 = useRef(null);
@@ -43,6 +44,11 @@ const About = () => {
     }),
   };
 
+  const fadeRight = {
+    hidden: { opacity: 0, x: 40 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } },
+  };
+
   return (
     <>
       <SEO
@@ -55,70 +61,97 @@ const About = () => {
 
       <div className="bg-white text-slate-950 pt-[var(--nav-height,72px)]">
 
-        {/* ── HERO ── */}
-        <div className="border-b border-slate-200">
-          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-end">
-              <div>
-                <span className="section-eyebrow block mb-5">◈ Our Story</span>
-                <h1
-                  className="text-black leading-none font-bold"
-                  style={{
-                    fontFamily: "'Bebas Neue', sans-serif",
-                    fontSize: "clamp(3.5rem, 8vw, 7rem)",
-                    letterSpacing: "0.01em",
-                  }}
-                >
-                  Driving Freedom
-                  <br />
-                  <span className="text-drive-gradient">Across KIIT</span>
-                </h1>
-              </div>
-              <div>
-                <p className="text-gray-700 text-lg leading-relaxed mb-6 font-medium">
-                  Apna Drive was built from a simple frustration: renting a vehicle
-                  in Bhubaneswar was complicated, expensive, and full of hidden charges.
-                </p>
-                <p className="text-gray-700 text-base leading-relaxed">
-                  We started near KIIT University with a small fleet and a
-                  WhatsApp contact. Today we serve students, professionals, and
-                  families across Patia, Infocity, Chandrasekharpur, and beyond
-                  — all through the same simple WhatsApp-first booking model.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+     
+        <Comfortsafety/>
+        <WhyChooseUsDark/>
+        <BookingSteps/>
 
-        {/* ── VALUES ── */}
-        <div ref={ref1} className="py-20 sm:py-28 border-b border-slate-200">
-          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-            <span className="section-eyebrow block mb-10">◈ Our Values</span>
+        {/* ── VALUES (with image on right) — fits one screen on desktop ── */}
+        <div
+          ref={ref1}
+          className="lg:min-h-screen flex items-center py-14 sm:py-16 lg:py-10 border-b border-slate-200 bg-[#0A1F1C]"
+        >
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 w-full">
+            <span className="section-eyebrow block mb-6 lg:mb-8">◈ Our Values</span>
 
-            <div className="divide-y divide-slate-100">
-              {VALUES.map((v, i) => (
-                <motion.div
-                  key={i}
-                  custom={i}
-                  variants={fadeUp}
-                  initial="hidden"
-                  animate={inView1 ? "visible" : "hidden"}
-                  className="group flex items-start gap-8 sm:gap-12 py-8 hover:bg-slate-50 transition-all duration-300 px-4 rounded-xl"
-                >
-                  <span
-                    className="text-5xl sm:text-6xl leading-none flex-shrink-0 text-drive-gradient font-bold"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-14 items-center">
+
+              {/* Left — values list */}
+              <div className="divide-y divide-white/10 order-2 lg:order-1">
+                {VALUES.map((v, i) => (
+                  <motion.div
+                    key={i}
+                    custom={i}
+                    variants={fadeUp}
+                    initial="hidden"
+                    animate={inView1 ? "visible" : "hidden"}
+                    className="group flex items-start gap-5 sm:gap-7 py-4 lg:py-5 hover:bg-white/5 transition-all duration-300 px-4 -mx-4 rounded-xl"
                   >
-                    {v.num}
-                  </span>
-                  <div className="pt-1">
-                    <h3 className="text-black font-bold text-xl mb-2 group-hover:text-brand-gold transition-colors duration-200">
-                      {v.title}
-                    </h3>
-                    <p className="text-gray-700 text-sm leading-relaxed max-w-xl font-medium">{v.desc}</p>
+                    <span
+                      className="text-3xl sm:text-4xl leading-none flex-shrink-0 text-drive-gradient font-bold"
+                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    >
+                      {v.num}
+                    </span>
+                    <div className="pt-1">
+                      <h3 className="text-white font-bold text-base sm:text-lg mb-1.5 group-hover:text-brand-gold transition-colors duration-200">
+                        {v.title}
+                      </h3>
+                      <p className="text-white/60 text-sm leading-relaxed max-w-xl font-medium">{v.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Right — image with overlay + floating stat card */}
+              <motion.div
+                variants={fadeRight}
+                initial="hidden"
+                animate={inView1 ? "visible" : "hidden"}
+                className="order-1 lg:order-2"
+              >
+                <div className="relative rounded-3xl overflow-hidden shadow-brand-card border border-white/10 aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5] lg:max-h-[62vh]">
+                  <img
+                    src={valuesImg}
+                    alt="Apna Drive team handing over rental car keys to a customer"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  {/* gradient wash for legibility + brand tint */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-cyan/10 via-transparent to-brand-gold/10 mix-blend-overlay" />
+
+                  {/* caption on the image itself */}
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <p className="text-white font-bold text-lg leading-tight">
+                      Handing over more than keys
+                    </p>
+                    <p className="text-white/80 text-xs mt-1">
+                      Every handover is inspected, verified &amp; on time.
+                    </p>
                   </div>
-                </motion.div>
-              ))}
+                </div>
+
+                {/* floating stat card, overlapping the image */}
+                <div className="relative -mt-8 mx-4 sm:mx-6">
+                  <div className="bg-white border border-slate-200 rounded-2xl shadow-brand-card px-6 py-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-2xl sm:text-3xl font-bold text-drive-gradient leading-none" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                        100%
+                      </p>
+                      <p className="text-xs text-gray-600 font-medium mt-1">Verified Fleet</p>
+                    </div>
+                    <div className="w-px h-10 bg-slate-200" />
+                    <div>
+                      <p className="text-2xl sm:text-3xl font-bold text-drive-gradient leading-none" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                        24/7
+                      </p>
+                      <p className="text-xs text-gray-600 font-medium mt-1">On WhatsApp</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
             </div>
           </div>
         </div>
@@ -155,10 +188,10 @@ const About = () => {
             </div>
           </div>
         </div>
-
+<Feedback/>
         {/* ── CTA ── */}
-        <div className="py-16 sm:py-20">
-          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 text-center">
+        <div className="py-16 sm:py-20  ">
+          <div className="max-w-[1400px] mx-auto   text-center">
             <h2
               className="text-black leading-none mb-4 font-bold"
               style={{
@@ -196,4 +229,3 @@ const About = () => {
 };
 
 export default About;
-
