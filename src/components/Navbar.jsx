@@ -42,18 +42,20 @@ const DesktopNavItem = memo(({ item }) => (
     {({ isActive }) => (
       <span
         className={`relative px-4 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 ${
-          isActive ? "text-black" : "text-slate-300 hover:text-black"
+          isActive ? "text-red-900" : "text-red-500 hover:text-red-900"
         }`}
         style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
         {item.name}
-        {isActive && (
-          <motion.span
-            layoutId="nav-active"
-            className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-gold via-brand-lime to-brand-cyan rounded-full"
-            transition={{ type: "spring", stiffness: 380, damping: 30 }}
-          />
-        )}
+    {isActive && (
+  <motion.span
+    layoutId="nav-active"
+    className="absolute -bottom-1 left-3 right-3 h-[3px] rounded-full
+               bg-gradient-to-r from-[#F4C430] via-[#84CC16] to-[#10B981]
+               shadow-[0_0_12px_rgba(132,204,22,0.45)]"
+    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+  />
+)}
       </span>
     )}
   </NavLink>
@@ -124,7 +126,7 @@ export default function Navbar() {
           mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         } ${
           isScrolled
-            ? "bg-brand-dark/95 backdrop-blur-xl border-b border-black/10 shadow-brand-card"
+            ? "bg-white backdrop-blur-xl border-b border-black/10 "
             : "bg-gradient-to-b from-brand-dark/90 via-brand-dark/40 to-transparent"
         }`}
         style={{ height: "var(--nav-height, 72px)" }}
@@ -136,13 +138,13 @@ export default function Navbar() {
             className="flex items-center gap-2 select-none group"
             aria-label="Apna Drive Home"
           >
-            <div className="h-10 w-auto flex items-center bg-white/95 px-3 py-1 rounded-xl shadow-sm border border-black/20 group-hover:scale-[1.02] transition-transform duration-300">
-              <img src={logoImg} alt="Apna Drive Logo" className="h-7 w-auto object-contain" />
+            <div className="h-10 w-auto flex items-center px-3 py-1 transition-transform duration-300">
+              <img src={logoImg} alt="Apna Drive Logo" className="h-24 w-25 object-contain" />
             </div>
           </Link>
 
           {/* DESKTOP LINKS */}
-          <div className="hidden lg:flex items-center gap-2 bg-brand-card/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-black/10">
+          <div className="hidden lg:flex items-center gap-2  text-red-500 bg-brand-card/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-black/10">
             {navItems.map((item) => (
               <DesktopNavItem key={item.name} item={item} />
             ))}
@@ -156,14 +158,14 @@ export default function Navbar() {
               className="hidden lg:flex items-center gap-3 group"
               aria-label="Call us: 855 100 4444"
             >
-              <div className="w-10 h-10 rounded-full flex items-center justify-center bg-brand-card border border-brand-cyan/30 group-hover:border-brand-cyan group-hover:shadow-brand-glow transition-all duration-300">
-                <Phone size={15} className="text-brand-cyan group-hover:scale-110 transition-transform" />
+              <div className="w-10 h-10 rounded-full flex items-center justify-center bg-white group-hover:bg-black border border-red-500 -hover:shadow-brand-glow transition-all duration-300">
+                <Phone size={15} className="text-red-500 group-hover:scale-110 transition-transform" />
               </div>
               <div className="flex flex-col text-left leading-tight">
-                <span className="text-[10px] text-slate-400 font-mono uppercase tracking-widest">
+                <span className="text-[10px] text-red-500 font-mono uppercase tracking-widest">
                   Need help?
                 </span>
-                <span className="text-sm font-bold text-black group-hover:text-brand-gold transition-colors duration-300">
+                <span className="text-sm font-bold text-red-500 group-hover:text-red-500/80 transition-colors duration-300">
                   855 100 4444
                 </span>
               </div>

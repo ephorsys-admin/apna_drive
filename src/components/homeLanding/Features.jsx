@@ -41,7 +41,7 @@ const Features = () => {
   return (
     <section
       ref={ref}
-      className="bg-slate-50 py-20 sm:py-28 relative overflow-hidden border-y border-slate-200 text-slate-900"
+      className="bg-[#0A1F1C] py-10 sm:py-10 relative overflow-hidden border-y border-slate-200 text-slate-900"
       aria-labelledby="features-heading"
     >
       {/* Background subtle decoration */}
@@ -51,11 +51,10 @@ const Features = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-slate-200 pb-8 gap-4">
           <div>
-            <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-brand-navy/10 text-brand-navy border border-brand-navy/20 shadow-sm mb-3">
-              ◈ Why Choose Apna Drive
-            </span>
+          
+            <span className="section-eyebrow block mb-3">Why Choose Apna Drive</span>
             <h2
-              className="text-slate-900 leading-none font-bold"
+              className="text-white leading-none font-bold"
               id="features-heading"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
@@ -67,7 +66,7 @@ const Features = () => {
             </h2>
           </div>
           <p
-            className="text-slate-600 text-sm max-w-xs leading-relaxed font-medium"
+            className="text-white text-sm max-w-xs leading-relaxed font-medium"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Six key reasons why students, tourists, and locals across Bhubaneswar trust Apna Drive.
@@ -82,11 +81,11 @@ const Features = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: i * 0.08, duration: 0.5, ease: "easeOut" }}
-              className="group flex items-start gap-6 sm:gap-10 py-7 rounded-2xl hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-lg transition-all duration-300 px-6"
+              className="group flex items-start gap-6 sm:gap-10 py-7 rounded-2xl hover:bg-green-500 border border-transparent hover:border-slate-200 hover:shadow-lg transition-all duration-300 px-6"
             >
               {/* Number */}
               <span
-                className="text-5xl sm:text-6xl leading-none flex-shrink-0 transition-colors duration-300 font-extrabold text-slate-400 group-hover:text-brand-navy"
+                className="text-5xl sm:text-6xl leading-none flex-shrink-0 transition-colors duration-300 font-extrabold text-drive-gradient group-hover:text-brand-navy"
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
                   letterSpacing: "0",
@@ -98,23 +97,20 @@ const Features = () => {
               {/* Content */}
               <div className="flex-1 pt-1">
                 <h3
-                  className="text-slate-900 font-extrabold text-xl mb-1.5 group-hover:text-brand-navy transition-colors duration-200"
+                  className="text-white font-extrabold text-xl mb-1.5 group-hover:text-drive-gradient transition-colors duration-200"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {f.title}
                 </h3>
                 <p
-                  className="text-slate-600 text-sm leading-relaxed font-medium"
+                  className="text-white text-sm leading-relaxed font-medium"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {f.desc}
                 </p>
               </div>
 
-              {/* Arrow */}
-              <div className="flex-shrink-0 pt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-brand-blue text-xl font-bold">→</span>
-              </div>
+            
             </motion.div>
           ))}
         </div>
@@ -124,4 +120,4 @@ const Features = () => {
 };
 
 export default Features;
-
+
