@@ -54,11 +54,11 @@ const BikeService = () => {
     <div className="bg-brand-dark min-h-screen">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
         {/* Header */}
-        <div className="flex items-end justify-between mb-8 pb-5 border-b border-white/10">
+        <div className="flex items-end justify-between mb-8 pb-5 border-b border-black/10">
           <div>
             <span className="section-eyebrow block mb-2">Two-Wheeler Fleet</span>
             <h2
-              className="text-white leading-none font-bold"
+              className="text-black leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
@@ -79,7 +79,7 @@ const BikeService = () => {
                 className={`px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wide border rounded-xl transition-all duration-200 ${
                   typeFilter === f
                     ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                    : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                    : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                 }`}
               >
                 {f}
@@ -106,10 +106,10 @@ const BikeService = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="mt-10 bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          className="mt-10 bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
         >
           <div>
-            <p className="text-white font-bold text-sm mb-1">
+            <p className="text-black font-bold text-sm mb-1">
               Valid driving licence required for all two-wheeler rentals.
             </p>
             <p className="text-slate-400 text-xs font-mono font-medium">

@@ -15,12 +15,12 @@ function Cars() {
 
       {/* Editorial page header */}
       <div
-        className="bg-brand-dark pt-[var(--nav-height,72px)] border-b border-white/10"
+        className="bg-brand-dark pt-[var(--nav-height,72px)] border-b border-black/10"
       >
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
           <span className="section-eyebrow block mb-3">◈ Our Fleet Catalog</span>
           <h1
-            className="text-white leading-none font-bold"
+            className="text-black leading-none font-bold"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(3rem, 7vw, 6rem)",

@@ -22,7 +22,7 @@ const TimelineCard = ({ number, icon: Icon, title, description, isLast }) => {
       >
         {/* NUMBER BADGE */}
         <div className="absolute -top-6 -right-6 z-30">
-          <div className="w-14 h-14 rounded-full bg-[#eccb2b] flex items-center justify-center text-white font-bold text-lg">
+          <div className="w-14 h-14 rounded-full bg-[#eccb2b] flex items-center justify-center text-black font-bold text-lg">
             {number}
           </div>
         </div>
@@ -35,12 +35,12 @@ const TimelineCard = ({ number, icon: Icon, title, description, isLast }) => {
         </div>
 
         {/* TITLE */}
-        <h3 className="text-xl font-bold text-white mb-3 text-center">
+        <h3 className="text-xl font-bold text-black mb-3 text-center">
           {title}
         </h3>
 
         {/* DESCRIPTION */}
-        <p className="text-white/70 text-center text-sm leading-relaxed">
+        <p className="text-black/70 text-center text-sm leading-relaxed">
           {description}
         </p>
       </div>

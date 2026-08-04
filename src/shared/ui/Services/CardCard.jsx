@@ -6,7 +6,7 @@ export default function CarCard({ title, image }) {
 
   return (
     <div
-      className="relative w-full h-[340px] xs:h-[380px] sm:h-[420px] md:h-[440px] lg:h-[460px] rounded-2xl xs:rounded-3xl border border-white/10 overflow-hidden cursor-pointer shadow-brand-card"
+      className="relative w-full h-[340px] xs:h-[380px] sm:h-[420px] md:h-[440px] lg:h-[460px] rounded-2xl xs:rounded-3xl border border-black/10 overflow-hidden cursor-pointer shadow-brand-card"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -28,7 +28,7 @@ export default function CarCard({ title, image }) {
 
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-7">
-        <h3 className="text-white text-xl sm:text-2xl md:text-3xl font-extrabold drop-shadow-lg leading-tight">
+        <h3 className="text-black text-xl sm:text-2xl md:text-3xl font-extrabold drop-shadow-lg leading-tight">
           {title}
         </h3>
 
@@ -39,14 +39,14 @@ export default function CarCard({ title, image }) {
             flex items-center justify-center
             transition-all duration-300 ease-in-out
             shadow-lg
-            ${isHovered ? "bg-wheel-gradient text-white shadow-brand-glow" : "bg-drive-gradient text-brand-dark shadow-brand-gold-glow"}
+            ${isHovered ? "bg-wheel-gradient text-black shadow-brand-glow" : "bg-drive-gradient text-brand-dark shadow-brand-gold-glow"}
           `}
         >
           <ArrowUpRight
             className={`
               w-5 h-5
               transition-transform duration-300 ease-in-out
-              ${isHovered ? "rotate-45 text-white" : "rotate-0 text-brand-dark"}
+              ${isHovered ? "rotate-45 text-black" : "rotate-0 text-brand-dark"}
             `}
           />
         </button>

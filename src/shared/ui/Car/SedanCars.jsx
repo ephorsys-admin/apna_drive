@@ -64,11 +64,11 @@ const SedanCars = () => {
     <div className="bg-brand-dark min-h-screen">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
         {/* Section header */}
-        <div className="flex items-end justify-between mb-8 pb-5 border-b border-white/10">
+        <div className="flex items-end justify-between mb-8 pb-5 border-b border-black/10">
           <div>
             <span className="section-eyebrow block mb-2">Sedan Fleet</span>
             <h2
-              className="text-white leading-none font-bold"
+              className="text-black leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
@@ -82,7 +82,7 @@ const SedanCars = () => {
           {/* Filter toggle */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-xs font-mono font-semibold text-slate-300 hover:text-white bg-brand-card border border-white/10 hover:border-brand-cyan/40 px-4 py-2.5 rounded-xl transition-all duration-200 shadow-sm"
+            className="flex items-center gap-2 text-xs font-mono font-semibold text-slate-300 hover:text-black bg-brand-card border border-black/10 hover:border-brand-cyan/40 px-4 py-2.5 rounded-xl transition-all duration-200 shadow-sm"
           >
             <SlidersHorizontal size={14} className="text-brand-cyan" />
             Filter Fleet
@@ -99,7 +99,7 @@ const SedanCars = () => {
               transition={{ duration: 0.3 }}
               className="overflow-hidden mb-8"
             >
-              <div className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Fuel */}
                 <div>
                   <p className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-3 font-semibold">
@@ -113,7 +113,7 @@ const SedanCars = () => {
                         className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wide border rounded-xl transition-all duration-200 ${
                           fuelFilter === f
                             ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                            : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                            : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                         }`}
                       >
                         {f}
@@ -134,8 +134,8 @@ const SedanCars = () => {
                         onClick={() => setSeatFilter(s)}
                         className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wide border rounded-xl transition-all duration-200 ${
                           seatFilter === s
-                            ? "bg-wheel-gradient text-white border-transparent shadow-brand-glow"
-                            : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                            ? "bg-wheel-gradient text-black border-transparent shadow-brand-glow"
+                            : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                         }`}
                       >
                         {s}

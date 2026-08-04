@@ -14,10 +14,10 @@
    ============================================================ */
 :root {
   /* Brand Core Spectrum Tokens */
-  --brand-navy: #0B2545;
-  --brand-dark: #070F1E;
-  --brand-card: #0F172A;
-  --brand-card-hover: #1E293B;
+  --brand-navy: #f8fafc;
+  --brand-dark: #ffffff;
+  --brand-card: #ffffff;
+  --brand-card-hover: #f1f5f9;
   --brand-gold: #F59E0B;
   --brand-lime: #84CC16;
   --brand-green: #10B981;
@@ -26,34 +26,36 @@
   --brand-orange: #F97316;
 
   /* Legacy Mapped Theme Colors */
-  --ink: #070F1E;
-  --ash: #0F172A;
-  --slate: #1E293B;
-  --carbon: #1E293B;
-  --bone: #F8FAFC;
-  --bone-dim: #94A3B8;
+  --ink: #0f172a;
+  --ash: #1e293b;
+  --slate: #475569;
+  --carbon: #334155;
+  --bone: #0f172a;
+  --bone-dim: #64748b;
   --gold: #F59E0B;
   --gold-dim: #B45309;
   --gold-light: #FCD34D;
   --wa: #25D366;
   --wa-dark: #1DA851;
   --red-brand: #EF4444;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(245, 158, 11, 0.35);
-  --border-cyan: rgba(14, 165, 233, 0.35);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-gold: rgba(245, 158, 11, 0.2);
+  --border-cyan: rgba(14, 165, 233, 0.2);
   --nav-height: 72px;
 
   /* Elevations & Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px -6px rgba(7, 15, 30, 0.7);
-  --shadow-glow: 0 0 25px -5px rgba(14, 165, 233, 0.3);
-  --shadow-gold-glow: 0 0 25px -5px rgba(245, 158, 11, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+  --shadow-glow: 0 0 25px -5px rgba(14, 165, 233, 0.15);
+  --shadow-gold-glow: 0 0 25px -5px rgba(245, 158, 11, 0.15);
 }
 
 /* ============================================================
    BASE RESET
    ============================================================ */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -95,16 +97,20 @@ p.animate {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--brand-dark);
 }
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--brand-gold), var(--brand-cyan));
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, var(--brand-lime), var(--brand-blue));
 }
+
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--brand-cyan) var(--brand-dark);
@@ -244,13 +250,23 @@ p.animate {
 }
 
 @keyframes marquee {
-  0%   { transform: translateX(0%); }
-  100% { transform: translateX(-100%); }
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 @keyframes heroMarquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-33.333%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-33.333%);
+  }
 }
 
 * {
@@ -389,8 +405,8 @@ p.animate {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: rgba(15, 23, 42, 0.5);
-  color: var(--bone);
+  background: transparent;
+  color: var(--ink);
   font-weight: 600;
   font-family: 'DM Sans', sans-serif;
   letter-spacing: 0.02em;
@@ -405,8 +421,8 @@ p.animate {
 
 .btn-outline:hover {
   border-color: var(--brand-cyan);
-  background: rgba(14, 165, 233, 0.12);
-  color: #ffffff;
+  background: rgba(14, 165, 233, 0.08);
+  color: var(--brand-cyan);
   transform: translateY(-1px);
 }
 
@@ -443,7 +459,7 @@ p.animate {
 
 .navbar-link:hover,
 .navbar-link.active {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .navbar-link::after {
@@ -467,25 +483,35 @@ p.animate {
    SHIMMER SKELETON
    ============================================================ */
 .skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--brand-card) 25%,
-    var(--brand-card-hover) 50%,
-    var(--brand-card) 75%
-  );
+  background: linear-gradient(90deg,
+      var(--brand-card) 25%,
+      var(--brand-card-hover) 50%,
+      var(--brand-card) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 8px;
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 @keyframes navItemFade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-navItem {

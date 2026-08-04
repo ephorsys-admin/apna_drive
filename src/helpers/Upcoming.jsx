@@ -4,7 +4,7 @@ import about from "../assets/about.avif"; // reuse same image
 
 export default function Upcoming() {
   return (
-    <main className="relative min-h-screen bg-black text-white overflow-hidden">
+    <main className="relative min-h-screen bg-black text-black overflow-hidden">
       {/* Background Image */}
       <img
         loading="lazy"
@@ -31,7 +31,7 @@ export default function Upcoming() {
             <button
               size="lg"
               rounded="pill"
-              className=" text-[#eccb2b] hover:text-white"
+              className=" text-[#eccb2b] hover:text-black"
             >
               Go Home
             </button>

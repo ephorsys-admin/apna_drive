@@ -38,7 +38,7 @@ const features = [
   }
 ];
   return (
-    <div className="bg-black py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+    <div className="bg-white py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
 
         {/* Header - Simplified animation */}
@@ -82,12 +82,12 @@ const features = [
             </motion.div>
        
         
-          <h1 className="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight px-4">
+          <h1 className="text-slate-900 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight px-4">
              <MemoTypingText
                 text=" Unmatched quality and service for your needs"
                 show={isVisible}
                 speed={30}
-                color="#ffffff"
+                color="#0f172a"
               />
           </h1>
         </div>
@@ -103,14 +103,14 @@ const features = [
                 className="group"
               >
                 <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="bg-zinc-900 p-2.5 sm:p-3 rounded-lg flex-shrink-0 transition-colors duration-300 group-hover:bg-[#eccb2b]">
-                    <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                  <div className="bg-slate-100 border border-slate-200 p-2.5 sm:p-3 rounded-lg flex-shrink-0 transition-colors duration-300 group-hover:bg-[#eccb2b]">
+                    <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-slate-800 group-hover:text-black" />
                   </div>
                   <div>
-                    <h3 className="text-white text-base sm:text-lg lg:text-xl font-bold mb-2 lg:mb-3 transition-colors duration-300 group-hover:text-[#eccb2b]">
+                    <h3 className="text-slate-900 text-base sm:text-lg lg:text-xl font-bold mb-2 lg:mb-3 transition-colors duration-300 group-hover:text-[#eccb2b]">
                       {feature.title}
                     </h3>
-                    <p className="text-white/70 text-sm leading-relaxed">
+                    <p className="text-slate-600 text-sm leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -150,14 +150,14 @@ const features = [
                 className="group"
               >
                 <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="bg-zinc-900 p-2.5 sm:p-3 rounded-lg flex-shrink-0 transition-colors duration-300 group-hover:bg-[#eccb2b]">
-                    <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                  <div className="bg-slate-100 border border-slate-200 p-2.5 sm:p-3 rounded-lg flex-shrink-0 transition-colors duration-300 group-hover:bg-[#eccb2b]">
+                    <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-slate-800 group-hover:text-black" />
                   </div>
                   <div>
-                    <h3 className="text-white text-base sm:text-lg lg:text-xl font-bold mb-2 lg:mb-3 transition-colors duration-300 group-hover:text-[#eccb2b]">
+                    <h3 className="text-slate-900 text-base sm:text-lg lg:text-xl font-bold mb-2 lg:mb-3 transition-colors duration-300 group-hover:text-[#eccb2b]">
                       {feature.title}
                     </h3>
-                    <p className="text-white/70 text-sm leading-relaxed">
+                    <p className="text-slate-600 text-sm leading-relaxed">
                       {feature.description}
                     </p>
                   </div>

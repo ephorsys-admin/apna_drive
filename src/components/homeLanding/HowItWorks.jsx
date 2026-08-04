@@ -41,11 +41,11 @@ const HowItWorks = () => {
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-14 border-b border-white/10 pb-8">
+        <div className="mb-14 border-b border-black/10 pb-8">
           <span className="section-eyebrow block mb-3">◈ How It Works</span>
           <h2
             id="how-it-works-heading"
-            className="text-white leading-none font-bold"
+            className="text-black leading-none font-bold"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
@@ -64,7 +64,7 @@ const HowItWorks = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.1, duration: 0.5, ease: "easeOut" }}
-              className="bg-brand-card border border-white/10 p-7 rounded-2xl flex flex-col justify-between min-h-[220px] hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300 group"
+              className="bg-brand-card border border-black/10 p-7 rounded-2xl flex flex-col justify-between min-h-[220px] hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300 group"
             >
               <div>
                 {/* Step number */}
@@ -77,7 +77,7 @@ const HowItWorks = () => {
                   {step.num}
                 </div>
                 <h3
-                  className="text-white font-bold text-lg mb-2 group-hover:text-brand-gold transition-colors"
+                  className="text-black font-bold text-lg mb-2 group-hover:text-brand-gold transition-colors"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {step.title}

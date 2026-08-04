@@ -42,7 +42,7 @@ function Services() {
             <div className="absolute inset-0 bg-brand-cyan/20 blur-3xl rounded-full pointer-events-none"></div>
 
             {/* Image Card */}
-            <div className="relative bg-brand-card border border-white/10 rounded-3xl p-4 shadow-brand-card">
+            <div className="relative bg-brand-card border border-black/10 rounded-3xl p-4 shadow-brand-card">
               <div
                 className="relative overflow-hidden rounded-2xl"
                 style={{
@@ -81,15 +81,15 @@ function Services() {
               </div>
 
               {/* Floating Badge 1 - Top Left */}
-              <div className="absolute -top-4 -left-4 bg-brand-card border border-white/10 px-4 py-2 rounded-xl shadow-lg">
-                <p className="text-sm font-semibold text-white">
+              <div className="absolute -top-4 -left-4 bg-brand-card border border-black/10 px-4 py-2 rounded-xl shadow-lg">
+                <p className="text-sm font-semibold text-black">
                   🚗 Instant Booking
                 </p>
               </div>
 
               {/* Floating Badge 2 - Bottom Right */}
-              <div className="absolute -bottom-4 -right-4 bg-brand-card border border-white/10 px-4 py-2 rounded-xl shadow-lg">
-                <p className="text-sm font-semibold text-white">
+              <div className="absolute -bottom-4 -right-4 bg-brand-card border border-black/10 px-4 py-2 rounded-xl shadow-lg">
+                <p className="text-sm font-semibold text-black">
                   🛡️ Fully Insured
                 </p>
               </div>
@@ -97,8 +97,8 @@ function Services() {
           </div>
 
           {/* Content Side */}
-          <div className="text-white space-y-6 md:space-y-8 lg:space-y-10">
-            <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-extrabold leading-tight text-white">
+          <div className="text-black space-y-6 md:space-y-8 lg:space-y-10">
+            <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-extrabold leading-tight text-black">
               <MemoTypingText
                 text="Premium Car Rental Experience"
                 show={isVisible}
@@ -109,11 +109,11 @@ function Services() {
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-white/5 border border-white/10 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-white/5 border border-black/10 rounded-xl text-xl md:text-2xl">
                 🚀
               </div>
               <div>
-                <p className="text-base md:text-lg font-bold text-white">
+                <p className="text-base md:text-lg font-bold text-black">
                   Instant Car Booking
                 </p>
                 <p className="text-slate-300 text-sm mt-1 font-normal">
@@ -125,11 +125,11 @@ function Services() {
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-white/5 border border-white/10 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-white/5 border border-black/10 rounded-xl text-xl md:text-2xl">
                 🛡️
               </div>
               <div>
-                <p className="text-base md:text-lg font-bold text-white">
+                <p className="text-base md:text-lg font-bold text-black">
                   Safe &amp; Insured Vehicles
                 </p>
                 <p className="text-slate-300 text-sm mt-1 font-normal">
@@ -141,11 +141,11 @@ function Services() {
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-white/5 border border-white/10 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-white/5 border border-black/10 rounded-xl text-xl md:text-2xl">
                 💳
               </div>
               <div>
-                <p className="text-base md:text-lg font-bold text-white">
+                <p className="text-base md:text-lg font-bold text-black">
                   Flexible Rental Plans
                 </p>
                 <p className="text-slate-300 text-sm mt-1 font-normal">

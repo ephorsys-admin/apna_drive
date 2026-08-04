@@ -201,7 +201,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={startAnim ? { opacity: 1 } : {}}
           transition={{ duration: 0.7, delay: 1.25 }}
-          className="flex flex-wrap gap-x-10 gap-y-4 pt-2 border-t border-white/10 max-w-3xl"
+          className="flex flex-wrap gap-x-10 gap-y-4 pt-2 border-t border-black/10 max-w-3xl"
         >
           {[
             { value: "500+", label: "Happy Customers" },
@@ -226,7 +226,7 @@ const Hero = () => {
 
       {/* ═══ TICKER TAPE ═══ */}
       <div
-        className="relative z-10 border-t border-white/10 mt-12"
+        className="relative z-10 border-t border-black/10 mt-12"
         style={{ height: 42, overflow: "hidden", background: "rgba(15, 23, 42, 0.95)" }}
         aria-hidden="true"
       >
