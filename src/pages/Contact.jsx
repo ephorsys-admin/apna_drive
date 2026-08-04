@@ -108,10 +108,10 @@ ${priceInfo ? `*${priceInfo}*` : ""}
         keywords="contact apna drive, car rental support bhubaneswar, book car rental, self drive rental contact"
       />
 
-      <div className="bg-brand-dark text-slate-100 min-h-screen pt-[var(--nav-height,72px)]">
+      <div className="bg-brand-dark text-slate-900 min-h-screen pt-[var(--nav-height,72px)]">
 
         {/* ── HERO ── */}
-        <div className="border-b border-black/10 py-14 sm:py-20">
+        <div className="border-b border-slate-200 py-14 sm:py-20">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
             <span className="section-eyebrow block mb-4">◈ Get In Touch</span>
             <h1
@@ -126,7 +126,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
               <br />
               <span className="text-drive-gradient">In Minutes</span>
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-lg font-medium">
+            <p className="text-gray-700 text-sm sm:text-base max-w-lg font-medium">
               Fill in the form below and we'll send you straight to WhatsApp with
               your booking details pre-filled. No emails, no hold music.
             </p>
@@ -139,7 +139,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
           {/* ── LEFT: Contact Info ── */}
           <div className="space-y-4">
             {/* WhatsApp CTA */}
-            <div className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
+            <div className="bg-[#f8fafc] border border-slate-200 p-6 rounded-2xl shadow-brand-card">
               <h2
                 className="text-black text-2xl mb-3 font-bold"
                 style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
@@ -161,7 +161,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
             </div>
 
             {/* Contact details */}
-            <div className="bg-brand-card border border-black/10 rounded-2xl shadow-brand-card divide-y divide-white/10 overflow-hidden">
+            <div className="bg-[#f8fafc] border border-slate-200 rounded-2xl shadow-brand-card divide-y divide-slate-200 overflow-hidden">
               {CONTACT_INFO.map((item, i) => (
                 <div key={i} className="p-5 ">
                   <div className="flex items-center gap-2 text-brand-cyan mb-2 ">
@@ -175,25 +175,25 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                       href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="text-slate-200 text-sm hover:text-brand-gold transition-colors font-medium"
+                      className="text-slate-800 text-sm hover:text-brand-gold transition-colors font-medium"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <p className="text-slate-300 text-sm font-medium">{item.value}</p>
+                    <p className="text-gray-700 text-sm font-medium">{item.value}</p>
                   )}
                 </div>
               ))}
             </div>
 
             {/* Map placeholder */}
-            <div className="bg-brand-card border border-black/10 rounded-2xl overflow-hidden shadow-brand-card">
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-brand-card">
               <iframe
                 title="Apna Drive location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.3488893407393!2d85.81618!3d20.35222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19092da5c3c9c9%3A0x1a4d5e4c9e9e9e9e!2sKIIT%20Square%2C%20Bhubaneswar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                 width="100%"
                 height="220"
-                style={{ border: 0, display: "block", filter: "grayscale(1) invert(0.85) contrast(1.1)" }}
+                style={{ border: 0, display: "block", filter: "grayscale(0.1) contrast(1.0)" }}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -261,7 +261,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 <button
                   type="button"
                   onClick={() => { setIsCarOpen(!isCarOpen); setIsDurOpen(false); }}
-                  className="w-full flex items-center justify-between bg-brand-dark border border-black/10 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
+                  className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   <span className={formData.selectedCar ? "text-black font-medium" : "text-brand-cyan"}>
@@ -274,7 +274,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 </button>
                 {isCarOpen && (
                   <div
-                    className="absolute top-full left-0 right-0 z-20 bg-brand-card border border-black/10 rounded-xl mt-1.5 max-h-56 overflow-y-auto shadow-brand-card"
+                    className="absolute top-full left-0 right-0 z-20 bg-white border border-slate-200 rounded-xl mt-1.5 max-h-56 overflow-y-auto shadow-brand-card"
                   >
                     {carModels?.map((car, i) => (
                       <button
@@ -284,8 +284,8 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                           setFormData((p) => ({ ...p, selectedCar: car.name, rentalDuration: "" }));
                           setIsCarOpen(false);
                         }}
-                        className={`w-full text-left px-4 py-3 text-sm hover:bg-white/5 transition-colors ${
-                          formData.selectedCar === car.name ? "text-brand-gold font-bold" : "text-slate-300 font-medium"
+                        className={`w-full text-left px-4 py-3 text-sm hover:bg-slate-50 transition-colors ${
+                          formData.selectedCar === car.name ? "text-brand-gold font-bold" : "text-slate-700 font-medium"
                         }`}
                       >
                         {car.name}
@@ -303,7 +303,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                 <button
                   type="button"
                   onClick={() => { setIsDurOpen(!isDurOpen); setIsCarOpen(false); }}
-                  className="w-full flex items-center justify-between bg-brand-dark border border-black/10 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
+                  className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-brand-cyan/40 px-4 py-3 text-sm rounded-xl transition-all duration-200 text-left"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   <span className={formData.rentalDuration ? "text-black font-medium" : "text-brand-cyan"}>
@@ -315,7 +315,7 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                   />
                 </button>
                 {isDurOpen && (
-                  <div className="absolute top-full left-0 right-0 z-20 bg-brand-card border border-black/10 rounded-xl mt-1.5 shadow-brand-card">
+                  <div className="absolute top-full left-0 right-0 z-20 bg-white border border-slate-200 rounded-xl mt-1.5 shadow-brand-card">
                     {DURATIONS.map((d) => (
                       <button
                         key={d}
@@ -324,8 +324,8 @@ ${priceInfo ? `*${priceInfo}*` : ""}
                           setFormData((p) => ({ ...p, rentalDuration: d }));
                           setIsDurOpen(false);
                         }}
-                        className={`w-full text-left px-4 py-3 text-sm hover:bg-white/5 transition-colors ${
-                          formData.rentalDuration === d ? "text-brand-gold font-bold" : "text-slate-300 font-medium"
+                        className={`w-full text-left px-4 py-3 text-sm hover:bg-slate-50 transition-colors ${
+                          formData.rentalDuration === d ? "text-brand-gold font-bold" : "text-slate-700 font-medium"
                         }`}
                       >
                         {d}
