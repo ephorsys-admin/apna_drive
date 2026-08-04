@@ -21,7 +21,7 @@ const VideoSection = () => {
   return (
     <section
       ref={ref}
-      className="bg-brand-dark py-20 sm:py-28 border-t border-white/10 relative overflow-hidden"
+      className="bg-brand-dark py-20 sm:py-28 border-t border-black/10 relative overflow-hidden"
       aria-labelledby="video-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
@@ -31,7 +31,7 @@ const VideoSection = () => {
             <span className="section-eyebrow block mb-3">◈ The Apna Drive Experience</span>
             <h2
               id="video-heading"
-              className="text-white leading-none font-bold"
+              className="text-black leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
@@ -51,7 +51,7 @@ const VideoSection = () => {
           initial={{ opacity: 0, scale: 0.98 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative overflow-hidden bg-brand-card border border-white/10 rounded-2xl cursor-pointer group shadow-brand-card"
+          className="relative overflow-hidden bg-brand-card border border-black/10 rounded-2xl cursor-pointer group shadow-brand-card"
           style={{ aspectRatio: "16/7" }}
           onClick={togglePlay}
         >

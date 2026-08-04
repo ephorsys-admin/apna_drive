@@ -7,7 +7,7 @@ export default function PageNotFound() {
             <p className="text-lg mb-6">Page not found</p>
             <Link
                 to="/"
-                className="px-6 py-3 rounded bg-black text-white"
+                className="px-6 py-3 rounded bg-black text-black"
             >
                 Go Home
             </Link>

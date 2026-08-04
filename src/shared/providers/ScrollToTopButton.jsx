@@ -47,9 +47,9 @@ export default function ScrollToTopButton() {
         w-14 h-14
         rounded-full
         bg-[#eccb2b] backdrop-blur
-        border border-white
+        border border-black
         flex items-center justify-center
-        text-white
+        text-black
         shadow-lg
         hover:scale-110
         transition-transform

@@ -48,11 +48,11 @@ const AccordionItem = ({ item, index, isOpen, onToggle }) => {
         id={`faq-btn-${index}`}
         aria-controls={`faq-panel-${index}`}
       >
-        <span className={`pr-6 font-bold transition-colors ${isOpen ? "text-brand-gold" : "text-white group-hover:text-brand-cyan"}`}>
+        <span className={`pr-6 font-bold transition-colors ${isOpen ? "text-brand-gold" : "text-black group-hover:text-brand-cyan"}`}>
           {item.q}
         </span>
         <span
-          className={`flex-shrink-0 w-8 h-8 rounded-lg border border-white/10 flex items-center justify-center transition-all duration-200 ${
+          className={`flex-shrink-0 w-8 h-8 rounded-lg border border-black/10 flex items-center justify-center transition-all duration-200 ${
             isOpen ? "bg-brand-gold/10 border-brand-gold text-brand-gold" : "bg-brand-card text-slate-400 group-hover:border-brand-cyan group-hover:text-brand-cyan"
           }`}
         >
@@ -92,16 +92,16 @@ const FAQ = () => {
 
   return (
     <section
-      className="bg-brand-dark py-20 sm:py-28 border-t border-white/10 relative overflow-hidden"
+      className="bg-brand-dark py-20 sm:py-28 border-t border-black/10 relative overflow-hidden"
       aria-labelledby="faq-section-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-12 border-b border-white/10 pb-8">
+        <div className="mb-12 border-b border-black/10 pb-8">
           <span className="section-eyebrow block mb-3">◈ Frequently Asked Questions</span>
           <h2
             id="faq-section-heading"
-            className="text-white leading-none font-bold"
+            className="text-black leading-none font-bold"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
@@ -125,7 +125,7 @@ const FAQ = () => {
         </div>
 
         {/* Footer CTA */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="mt-12 pt-8 border-t border-black/10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <p className="text-slate-400 text-sm font-medium" style={{ fontFamily: "'DM Sans', sans-serif" }}>
             Still have questions about your rental?
           </p>

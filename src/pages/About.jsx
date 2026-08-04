@@ -53,16 +53,16 @@ const About = () => {
         keywords="about apna drive, car rental company bhubaneswar, self drive rental services"
       />
 
-      <div className="bg-brand-dark text-slate-100 pt-[var(--nav-height,72px)]">
+      <div className="bg-white text-slate-950 pt-[var(--nav-height,72px)]">
 
         {/* ── HERO ── */}
-        <div className="border-b border-white/10">
+        <div className="border-b border-slate-200">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-end">
               <div>
                 <span className="section-eyebrow block mb-5">◈ Our Story</span>
                 <h1
-                  className="text-white leading-none font-bold"
+                  className="text-black leading-none font-bold"
                   style={{
                     fontFamily: "'Bebas Neue', sans-serif",
                     fontSize: "clamp(3.5rem, 8vw, 7rem)",
@@ -75,11 +75,11 @@ const About = () => {
                 </h1>
               </div>
               <div>
-                <p className="text-slate-300 text-lg leading-relaxed mb-6 font-medium">
+                <p className="text-gray-700 text-lg leading-relaxed mb-6 font-medium">
                   Apna Drive was built from a simple frustration: renting a vehicle
                   in Bhubaneswar was complicated, expensive, and full of hidden charges.
                 </p>
-                <p className="text-slate-400 text-base leading-relaxed">
+                <p className="text-gray-700 text-base leading-relaxed">
                   We started near KIIT University with a small fleet and a
                   WhatsApp contact. Today we serve students, professionals, and
                   families across Patia, Infocity, Chandrasekharpur, and beyond
@@ -91,11 +91,11 @@ const About = () => {
         </div>
 
         {/* ── VALUES ── */}
-        <div ref={ref1} className="py-20 sm:py-28 border-b border-white/10">
+        <div ref={ref1} className="py-20 sm:py-28 border-b border-slate-200">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
             <span className="section-eyebrow block mb-10">◈ Our Values</span>
 
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-slate-100">
               {VALUES.map((v, i) => (
                 <motion.div
                   key={i}
@@ -103,7 +103,7 @@ const About = () => {
                   variants={fadeUp}
                   initial="hidden"
                   animate={inView1 ? "visible" : "hidden"}
-                  className="group flex items-start gap-8 sm:gap-12 py-8 hover:bg-brand-card/60 transition-all duration-300 px-4 rounded-xl"
+                  className="group flex items-start gap-8 sm:gap-12 py-8 hover:bg-slate-50 transition-all duration-300 px-4 rounded-xl"
                 >
                   <span
                     className="text-5xl sm:text-6xl leading-none flex-shrink-0 text-drive-gradient font-bold"
@@ -112,10 +112,10 @@ const About = () => {
                     {v.num}
                   </span>
                   <div className="pt-1">
-                    <h3 className="text-white font-bold text-xl mb-2 group-hover:text-brand-gold transition-colors duration-200">
+                    <h3 className="text-black font-bold text-xl mb-2 group-hover:text-brand-gold transition-colors duration-200">
                       {v.title}
                     </h3>
-                    <p className="text-slate-400 text-sm leading-relaxed max-w-xl font-medium">{v.desc}</p>
+                    <p className="text-gray-700 text-sm leading-relaxed max-w-xl font-medium">{v.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -124,7 +124,7 @@ const About = () => {
         </div>
 
         {/* ── BENTO — Why Choose Us ── */}
-        <div ref={ref2} className="py-20 sm:py-28 border-b border-white/10">
+        <div ref={ref2} className="py-20 sm:py-28 border-b border-slate-200">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
             <span className="section-eyebrow block mb-10">◈ Why Choose Apna Drive</span>
 
@@ -143,13 +143,13 @@ const About = () => {
                   variants={fadeUp}
                   initial="hidden"
                   animate={inView2 ? "visible" : "hidden"}
-                  className={`bg-brand-card border border-white/10 p-7 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 transition-all duration-300 ${
+                  className={`bg-[#f8fafc] border border-slate-200 p-7 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 transition-all duration-300 ${
                     item.large ? "sm:col-span-2 lg:col-span-1" : ""
                   }`}
                 >
                   <div className="w-2.5 h-2.5 bg-brand-cyan rounded-full mb-5 shadow-brand-glow" />
-                  <h3 className="text-white font-bold text-lg mb-2">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                  <h3 className="text-black font-bold text-lg mb-2">{item.title}</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -160,7 +160,7 @@ const About = () => {
         <div className="py-16 sm:py-20">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 text-center">
             <h2
-              className="text-white leading-none mb-4 font-bold"
+              className="text-black leading-none mb-4 font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2.5rem, 6vw, 5rem)",
@@ -169,7 +169,7 @@ const About = () => {
             >
               Ready to <span className="text-drive-gradient">Ride?</span>
             </h2>
-            <p className="text-slate-400 text-sm mb-8 max-w-sm mx-auto font-medium">
+            <p className="text-gray-700 text-sm mb-8 max-w-sm mx-auto font-medium">
               Browse our fleet and book your vehicle via WhatsApp in minutes.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

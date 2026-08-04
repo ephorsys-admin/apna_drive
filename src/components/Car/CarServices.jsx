@@ -25,7 +25,7 @@ const CarServices = () => {
     <div className="bg-brand-dark min-h-screen w-full">
       {/* Sticky tab strip */}
       <div
-        className="sticky z-40 bg-brand-dark/95 backdrop-blur-xl border-b border-white/10"
+        className="sticky z-40 bg-brand-dark/95 backdrop-blur-xl border-b border-black/10"
         style={{ top: "var(--nav-height, 72px)" }}
       >
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -36,8 +36,8 @@ const CarServices = () => {
                 onClick={() => setActive(tab.id)}
                 className={`flex-shrink-0 px-6 py-4 text-sm font-bold transition-all duration-200 border-b-2 ${
                   active === tab.id
-                    ? "text-white border-brand-gold text-drive-gradient"
-                    : "text-slate-400 border-transparent hover:text-slate-200 hover:border-white/20"
+                    ? "text-black border-brand-gold text-drive-gradient"
+                    : "text-slate-400 border-transparent hover:text-slate-200 hover:border-black/20"
                 }`}
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >

@@ -38,11 +38,11 @@ const CounterItem = memo(({ value, suffix, label, start }) => {
 
   return (
     <div className="text-center space-y-2">
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-black">
         {count}
         {suffix}
       </h2>
-      <p className="text-white/70 text-xs lg:text-md">{label}</p>
+      <p className="text-black/70 text-xs lg:text-md">{label}</p>
     </div>
   );
 });

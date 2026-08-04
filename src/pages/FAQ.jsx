@@ -91,11 +91,11 @@ const AccordionItem = ({ q, a, isOpen, onToggle, index }) => {
         onClick={onToggle}
         aria-expanded={isOpen}
       >
-        <span className={`pr-6 font-bold text-base transition-colors ${isOpen ? "text-brand-gold" : "text-white group-hover:text-brand-cyan"}`}>
+        <span className={`pr-6 font-bold text-base transition-colors ${isOpen ? "text-brand-gold" : "text-black group-hover:text-brand-cyan"}`}>
           {q}
         </span>
         <span
-          className={`flex-shrink-0 w-7 h-7 rounded-lg border border-white/10 flex items-center justify-center transition-all duration-200 ${
+          className={`flex-shrink-0 w-7 h-7 rounded-lg border border-black/10 flex items-center justify-center transition-all duration-200 ${
             isOpen ? "bg-brand-gold/10 border-brand-gold text-brand-gold" : "bg-brand-card text-slate-400 group-hover:border-brand-cyan group-hover:text-brand-cyan"
           }`}
         >
@@ -138,11 +138,11 @@ const FAQPage = () => {
 
       <div className="bg-brand-dark min-h-screen pt-[var(--nav-height,72px)] text-slate-100">
         {/* ── HERO ── */}
-        <div className="border-b border-white/10 py-16 sm:py-24">
+        <div className="border-b border-black/10 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
             <span className="section-eyebrow block mb-4">◈ Help Center</span>
             <h1
-              className="text-white leading-none mb-4 font-bold"
+              className="text-black leading-none mb-4 font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(3rem, 7vw, 6rem)",
@@ -193,9 +193,9 @@ const FAQPage = () => {
 
           {/* Right — Sticky contact card */}
           <div className="lg:sticky lg:top-24 self-start space-y-5">
-            <div className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
+            <div className="bg-brand-card border border-black/10 p-6 rounded-2xl shadow-brand-card">
               <h3
-                className="text-white text-2xl mb-1 font-bold"
+                className="text-black text-2xl mb-1 font-bold"
                 style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
               >
                 Still Have Questions?
@@ -223,7 +223,7 @@ const FAQPage = () => {
             </div>
 
             {/* Quick facts */}
-            <div className="bg-brand-card border border-white/10 p-5 rounded-2xl shadow-brand-card">
+            <div className="bg-brand-card border border-black/10 p-5 rounded-2xl shadow-brand-card">
               <p className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-4 font-semibold">
                 Quick Facts
               </p>
@@ -234,9 +234,9 @@ const FAQPage = () => {
                 ["Support", "24/7 WhatsApp"],
                 ["Age limit", "18+ years"],
               ].map(([k, v]) => (
-                <div key={k} className="flex justify-between py-2.5 border-b border-white/10 last:border-0">
+                <div key={k} className="flex justify-between py-2.5 border-b border-black/10 last:border-0">
                   <span className="text-xs text-slate-400 font-mono font-medium">{k}</span>
-                  <span className="text-xs text-white font-bold">{v}</span>
+                  <span className="text-xs text-black font-bold">{v}</span>
                 </div>
               ))}
             </div>

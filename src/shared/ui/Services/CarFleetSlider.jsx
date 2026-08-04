@@ -296,7 +296,7 @@ const CarCard = memo(
     return (
       <div
         ref={ref}
-        className="relative w-[85vw] sm:w-[380px] md:w-[420px] aspect-[1.7/1] flex-shrink-0 snap-center rounded-2xl overflow-hidden border border-white/10 bg-brand-card group shadow-brand-card transition-all duration-300 cursor-pointer"
+        className="relative w-[85vw] sm:w-[380px] md:w-[420px] aspect-[1.7/1] flex-shrink-0 snap-center rounded-2xl overflow-hidden border border-black/10 bg-brand-card group shadow-brand-card transition-all duration-300 cursor-pointer"
         onMouseEnter={() => setShowSidebar(true)}
         onMouseLeave={() => setShowSidebar(false)}
         onClick={() => setShowSidebar((prev) => !prev)}
@@ -319,7 +319,7 @@ const CarCard = memo(
           <span className="text-[10px] sm:text-xs font-black text-brand-gold uppercase tracking-[0.2em] drop-shadow-md">
             {car.brand}
           </span>
-          <h3 className="text-sm sm:text-lg md:text-xl font-extrabold text-white uppercase tracking-wide drop-shadow-lg leading-tight mt-0.5">
+          <h3 className="text-sm sm:text-lg md:text-xl font-extrabold text-black uppercase tracking-wide drop-shadow-lg leading-tight mt-0.5">
             {car.model}
           </h3>
         </div>
@@ -327,13 +327,13 @@ const CarCard = memo(
         {/* Details Sidebar arising from Right Side */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`absolute right-0 top-0 bottom-0 w-32 sm:w-36 bg-brand-dark/90 backdrop-blur-md border-l border-white/10 p-3 flex flex-col justify-between items-center z-20 transition-transform duration-300 ease-out select-none ${
+          className={`absolute right-0 top-0 bottom-0 w-32 sm:w-36 bg-brand-dark/90 backdrop-blur-md border-l border-black/10 p-3 flex flex-col justify-between items-center z-20 transition-transform duration-300 ease-out select-none ${
             showSidebar ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* Header/Spec Avatars */}
           <div className="w-full space-y-3 mt-1">
-            <div className="text-center border-b border-white/10 pb-1">
+            <div className="text-center border-b border-black/10 pb-1">
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
                 Specifications
               </span>
@@ -341,7 +341,7 @@ const CarCard = memo(
 
             {/* Spec 1: Seater */}
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-cyan">
+              <div className="w-8 h-8 rounded-full bg-white/5 border border-black/10 flex items-center justify-center text-brand-cyan">
                 <Users className="w-3.5 h-3.5" />
               </div>
               <span className="text-[9px] text-slate-200 font-semibold mt-1">
@@ -351,7 +351,7 @@ const CarCard = memo(
 
             {/* Spec 2: Fuel */}
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-lime">
+              <div className="w-8 h-8 rounded-full bg-white/5 border border-black/10 flex items-center justify-center text-brand-lime">
                 <Fuel className="w-3.5 h-3.5" />
               </div>
               <span className="text-[9px] text-brand-lime font-bold uppercase tracking-wider mt-1">
@@ -361,7 +361,7 @@ const CarCard = memo(
 
             {/* Spec 3: Transmission */}
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold">
+              <div className="w-8 h-8 rounded-full bg-white/5 border border-black/10 flex items-center justify-center text-brand-gold">
                 <Cog className="w-3.5 h-3.5" />
               </div>
               <span className="text-[9px] text-slate-200 font-bold uppercase tracking-wider mt-1">
@@ -373,13 +373,13 @@ const CarCard = memo(
           {/* Pricing & Booking Action */}
           <div className="w-full space-y-2 mt-4">
             {/* 12h/24h toggle */}
-            <div className="flex bg-white/5 border border-white/10 rounded-full p-0.5 w-full text-center">
+            <div className="flex bg-white/5 border border-black/10 rounded-full p-0.5 w-full text-center">
               <button
                 onClick={() => setPriceMode("12h")}
                 className={`flex-1 text-[9px] uppercase font-black py-1 px-1 rounded-full transition-all duration-200 ${
                   priceMode === "12h"
                     ? "bg-drive-gradient text-brand-dark"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-300 hover:text-black"
                 }`}
               >
                 12h
@@ -389,7 +389,7 @@ const CarCard = memo(
                 className={`flex-1 text-[9px] uppercase font-black py-1 px-1 rounded-full transition-all duration-200 ${
                   priceMode === "24h"
                     ? "bg-drive-gradient text-brand-dark"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-300 hover:text-black"
                 }`}
               >
                 24h
@@ -418,4 +418,4 @@ const CarCard = memo(
       </div>
     );
   }),
-);
+);

@@ -31,7 +31,7 @@ function ImageAndLogo({ imgAlt, heading, Home, service }) {
 z
 
           <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white drop-shadow-2xl animate-hero">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-black drop-shadow-2xl animate-hero">
               {heading}
             </h1>
 

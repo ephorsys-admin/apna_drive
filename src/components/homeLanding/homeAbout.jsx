@@ -77,7 +77,7 @@ const HomeAbout = () => {
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
-            className="bg-brand-card border border-white/10 p-8 sm:p-12 rounded-2xl shadow-brand-card flex flex-col justify-between min-h-[480px]"
+            className="bg-brand-card border border-black/10 p-8 sm:p-12 rounded-2xl shadow-brand-card flex flex-col justify-between min-h-[480px]"
           >
             <div>
               <motion.span variants={fadeUp} className="section-eyebrow block mb-5">
@@ -86,7 +86,7 @@ const HomeAbout = () => {
               <motion.h2
                 variants={fadeUp}
                 id="about-heading"
-                className="text-white leading-none mb-6 font-bold"
+                className="text-black leading-none mb-6 font-bold"
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
                   fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
@@ -129,7 +129,7 @@ const HomeAbout = () => {
           {/* RIGHT — Image + Stats Bento */}
           <div className="flex flex-col gap-5">
             {/* Image tile */}
-            <div className="relative overflow-hidden bg-brand-card border border-white/10 rounded-2xl shadow-md" style={{ height: 250 }}>
+            <div className="relative overflow-hidden bg-brand-card border border-black/10 rounded-2xl shadow-md" style={{ height: 250 }}>
               <img
                 src={aboutushero}
                 alt="Apna Drive fleet in Bhubaneswar"
@@ -151,7 +151,7 @@ const HomeAbout = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                  className="bg-brand-card/90 border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-cyan/30 transition-all shadow-sm"
+                  className="bg-brand-card/90 border border-black/10 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-cyan/30 transition-all shadow-sm"
                 >
                   <span className="stat-number text-4xl sm:text-5xl text-drive-gradient font-bold">
                     <AnimatedNumber value={stat.num} suffix={stat.suffix} />
@@ -169,4 +169,4 @@ const HomeAbout = () => {
   );
 };
 
-export default HomeAbout;
+export default HomeAbout;

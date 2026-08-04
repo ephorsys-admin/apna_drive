@@ -50,14 +50,14 @@ const BookingBar = () => {
 
   return (
     <section
-      className="bg-brand-dark border-y border-white/10 py-10 sm:py-14 relative overflow-hidden"
+      className="bg-brand-dark border-y border-black/10 py-10 sm:py-14 relative overflow-hidden"
       aria-label="Quick vehicle search"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="mb-6">
           <span className="section-eyebrow block mb-2">◈ Quick Reserve</span>
           <h2
-            className="text-white leading-none font-bold"
+            className="text-black leading-none font-bold"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(1.8rem, 3vw, 2.8rem)",
@@ -69,7 +69,7 @@ const BookingBar = () => {
         </div>
 
         {/* Booking strip */}
-        <div className="bg-brand-card/90 border border-white/10 rounded-2xl p-5 sm:p-7 shadow-brand-card backdrop-blur-lg">
+        <div className="bg-brand-card/90 border border-black/10 rounded-2xl p-5 sm:p-7 shadow-brand-card backdrop-blur-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto_auto] gap-4 items-end">
             {/* Category */}
             <div>
@@ -84,7 +84,7 @@ const BookingBar = () => {
                     className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-wide rounded-xl border transition-all duration-200 ${
                       category === c.id
                         ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow font-bold"
-                        : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                        : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                     }`}
                   >
                     {c.type === "bike" ? <Bike size={12} /> : <Car size={12} />}
@@ -102,19 +102,19 @@ const BookingBar = () => {
               <button
                 type="button"
                 onClick={() => setLocationOpen(!locationOpen)}
-                className="w-full flex items-center justify-between bg-brand-dark/90 border border-white/10 hover:border-brand-cyan/40 px-4 py-2.5 rounded-xl text-sm text-left transition-colors"
+                className="w-full flex items-center justify-between bg-brand-dark/90 border border-black/10 hover:border-brand-cyan/40 px-4 py-2.5 rounded-xl text-sm text-left transition-colors"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
                 <span className="flex items-center gap-2">
                   <MapPin size={14} className="text-brand-cyan" />
-                  <span className={location ? "text-white font-medium" : "text-slate-400"}>
+                  <span className={location ? "text-black font-medium" : "text-slate-400"}>
                     {location || "Select area near KIIT…"}
                   </span>
                 </span>
                 <ChevronDown size={14} className="text-slate-400" />
               </button>
               {locationOpen && (
-                <div className="absolute top-full left-0 right-0 mt-1 z-30 bg-brand-card border border-white/10 rounded-xl shadow-2xl overflow-hidden py-1">
+                <div className="absolute top-full left-0 right-0 mt-1 z-30 bg-brand-card border border-black/10 rounded-xl shadow-2xl overflow-hidden py-1">
                   {LOCATIONS.map((loc) => (
                     <button
                       key={loc}
@@ -143,8 +143,8 @@ const BookingBar = () => {
                     onClick={() => setDuration(d)}
                     className={`px-4 py-2.5 text-xs font-mono uppercase tracking-wide rounded-xl border transition-all duration-200 ${
                       duration === d
-                        ? "bg-wheel-gradient text-white border-transparent font-bold shadow-brand-glow"
-                        : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
+                        ? "bg-wheel-gradient text-black border-transparent font-bold shadow-brand-glow"
+                        : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                     }`}
                   >
                     {d}
