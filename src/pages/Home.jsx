@@ -26,8 +26,8 @@ const Home = () => {
       {/* Hero renders its own entrance animations — no wrapper needed */}
       <Hero />
 
-      <HomeAbout />
       <BookingBar />
+      <HomeAbout />
       <CarSliding />
       <Features />
       <TrustedBrands />

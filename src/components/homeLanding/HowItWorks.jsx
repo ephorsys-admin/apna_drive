@@ -36,16 +36,17 @@ const HowItWorks = () => {
   return (
     <section
       ref={ref}
-      className="bg-brand-dark py-20 sm:py-28 relative overflow-hidden"
+      className="bg-[#0A1F1C] py-20 sm:py-18 relative overflow-hidden"
       aria-labelledby="how-it-works-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-14 border-b border-black/10 pb-8">
-          <span className="section-eyebrow block mb-3">◈ How It Works</span>
+        <div className="mb-14 border-b border-white/10 pb-8">
+        <span className="section-eyebrow block mb-3">How It Works</span>
+         
           <h2
             id="how-it-works-heading"
-            className="text-black leading-none font-bold"
+            className="text-white leading-none font-bold"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
@@ -64,7 +65,7 @@ const HowItWorks = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.1, duration: 0.5, ease: "easeOut" }}
-              className="bg-brand-card border border-black/10 p-7 rounded-2xl flex flex-col justify-between min-h-[220px] hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300 group"
+              className="bg-brand-card border border-white/10 p-7 rounded-2xl flex flex-col justify-between min-h-[220px] hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300 group"
             >
               <div>
                 {/* Step number */}
@@ -77,7 +78,14 @@ const HowItWorks = () => {
                   {step.num}
                 </div>
                 <h3
-                  className="text-black font-bold text-lg mb-2 group-hover:text-brand-gold transition-colors"
+  className="text-black font-bold text-lg mb-2 transition-all duration-300
+             group-hover:bg-gradient-to-r
+             group-hover:from-[#F4C430]
+             group-hover:via-[#A3C644]
+             group-hover:to-[#2E8B57]
+             group-hover:bg-clip-text
+             group-hover:text-transparent"
+
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {step.title}

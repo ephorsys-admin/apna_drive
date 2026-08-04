@@ -48,19 +48,18 @@ const Feedback = () => {
   return (
     <section
       ref={ref}
-      className="bg-slate-50 py-20 sm:py-28 border-t border-slate-200 relative overflow-hidden text-slate-900"
+      className="bg-slate-50 py-10 sm:py-18 border-t border-slate-200 relative overflow-hidden text-slate-900"
       aria-labelledby="reviews-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-slate-200 pb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between  border-b border-slate-200 gap-4">
           <div>
-            <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-brand-navy/10 text-brand-navy border border-brand-navy/20 shadow-sm mb-3">
-              ◈ Verified Customer Reviews
-            </span>
+        
+             <span className="section-eyebrow block mb-3">Verified Customer Reviews</span>
             <h2
               id="reviews-heading"
-              className="text-slate-900 leading-none font-bold"
+              className="text-black leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2.5rem, 5vw, 4.5rem)",

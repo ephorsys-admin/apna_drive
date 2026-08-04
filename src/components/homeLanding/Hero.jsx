@@ -59,7 +59,7 @@ const Hero = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-brand-dark min-h-screen pt-28 pb-20 lg:pt-36 lg:pb-24 flex flex-col justify-center overflow-hidden"
+      className="relative bg-white  min-h-screen pt-28 pb-20 lg:pt-36 lg:pb-24 flex flex-col justify-center overflow-hidden"
       aria-label="Hero — Apna Drive"
     >
       {/* ═══ VIDEO + PARALLAX ═══ */}
@@ -91,35 +91,15 @@ const Hero = () => {
       {/* ═══ CINEMATIC VIGNETTE ═══ */}
       <div
         className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: [
-            "linear-gradient(to right,  rgba(7,15,30,0.96) 0%,  rgba(7,15,30,0.75) 55%, rgba(7,15,30,0.3) 100%)",
-            "linear-gradient(to top,    rgba(7,15,30,0.98) 0%,  transparent 40%)",
-            "linear-gradient(to bottom, rgba(7,15,30,0.8) 0%,  transparent 30%)",
-          ].join(", "),
-        }}
+  
       />
 
-      {/* ═══ SPECTRUM RULE — left edge ═══ */}
-      <div
-        className="absolute left-0 top-0 bottom-0 z-10 w-1 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, var(--brand-gold), var(--brand-lime), var(--brand-cyan), var(--brand-blue))" }}
-      />
+    
 
       {/* ═══ MAIN CONTENT ═══ */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col justify-center my-auto">
 
-        {/* ─── Top eyebrow ─── */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={startAnim ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="flex items-center gap-3 mb-4 sm:mb-6"
-        >
-          <span className="section-eyebrow">
-            Apna Drive · Bhubaneswar · KIIT Square
-          </span>
-        </motion.div>
+   
 
         {/* ─── Responsive Headline ─── */}
         <div
@@ -154,7 +134,7 @@ const Hero = () => {
           className="mb-8"
         >
           <p
-            className="text-slate-300 text-base sm:text-lg font-medium leading-relaxed max-w-xl"
+            className="text-white text-base sm:text-sm font-medium leading-relaxed max-w-xl"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Premium verified fleet near KIIT. Flexible 12h &amp; 24h plans.
@@ -216,7 +196,7 @@ const Hero = () => {
               >
                 {s.value}
               </span>
-              <span className="text-slate-400 text-[11px] font-mono uppercase tracking-widest mt-1 font-medium">
+              <span className="text-white/70 text-[11px] font-mono uppercase tracking-widest mt-1 font-medium">
                 {s.label}
               </span>
             </div>
@@ -236,7 +216,7 @@ const Hero = () => {
         >
           {[...TICKER, ...TICKER, ...TICKER].map((item, i) => (
             <span key={i} className="inline-flex items-center">
-              <span className="text-[11px] font-mono text-slate-300 uppercase tracking-[0.2em] px-6">
+              <span className="text-[11px] font-mono text-white uppercase tracking-[0.2em] px-6">
                 {item}
               </span>
               <span className="text-brand-gold text-[10px]">◆</span>

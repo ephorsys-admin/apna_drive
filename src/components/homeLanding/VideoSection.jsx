@@ -21,14 +21,14 @@ const VideoSection = () => {
   return (
     <section
       ref={ref}
-      className="bg-brand-dark py-20 sm:py-28 border-t border-black/10 relative overflow-hidden"
+      className="bg-brand-dark py-20 sm:py-18 border-t border-black/10 relative overflow-hidden"
       aria-labelledby="video-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="section-eyebrow block mb-3">◈ The Apna Drive Experience</span>
+            <span className="section-eyebrow block mb-3">The Apna Drive Experience</span>
             <h2
               id="video-heading"
               className="text-black leading-none font-bold"
