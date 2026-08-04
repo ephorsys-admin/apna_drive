@@ -15,12 +15,12 @@ function Cars() {
 
       {/* Editorial page header */}
       <div
-        className="bg-ink pt-[var(--nav-height,72px)] border-b border-bone/5"
+        className="bg-brand-dark pt-[var(--nav-height,72px)] border-b border-white/10"
       >
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
-          <span className="section-eyebrow block mb-3">◈ Our Fleet</span>
+          <span className="section-eyebrow block mb-3">◈ Our Fleet Catalog</span>
           <h1
-            className="text-bone leading-none"
+            className="text-white leading-none font-bold"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(3rem, 7vw, 6rem)",
@@ -28,13 +28,13 @@ function Cars() {
             }}
           >
             Rent a Car in{" "}
-            <span style={{ color: "var(--gold)" }}>Bhubaneswar</span>
+            <span className="text-drive-gradient">Bhubaneswar</span>
           </h1>
           <p
-            className="text-bone/40 text-sm mt-3 max-w-xl"
+            className="text-slate-300 text-sm sm:text-base mt-3 max-w-xl font-medium"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
-            Sedans, hatchbacks & SUVs — all with WhatsApp booking, doorstep
+            Sedans, hatchbacks &amp; SUVs — all with WhatsApp booking, doorstep
             delivery, and zero hidden charges.
           </p>
         </div>
@@ -46,3 +46,4 @@ function Cars() {
 }
 
 export default Cars;
+

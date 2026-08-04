@@ -34,15 +34,15 @@ function Services() {
         service="Services"
       />
       {/* Services Intro Section */}
-      <section className="bg-black py-20 px-4 overflow-hidden">
+      <section className="bg-brand-dark py-20 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           {/* Image Side */}
           <div className="relative flex justify-center">
             {/* Glow */}
-            <div className="absolute inset-0  to-transparent blur-3xl rounded-full"></div>
+            <div className="absolute inset-0 bg-brand-cyan/20 blur-3xl rounded-full pointer-events-none"></div>
 
             {/* Image Card */}
-            <div className="relative  rounded-3xl p-4 shadow-2xl">
+            <div className="relative bg-brand-card border border-white/10 rounded-3xl p-4 shadow-brand-card">
               <div
                 className="relative overflow-hidden rounded-2xl"
                 style={{
@@ -66,14 +66,13 @@ function Services() {
     "
                 />
 
-
                 {/* Shining Overlay */}
                 <div
                   style={{
                     position: "absolute",
                     inset: "-100%",
                     background:
-                      "linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%)",
+                      "linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%)",
                     animation: "shineMove 2.5s ease-in-out infinite",
                     pointerEvents: "none",
                     transform: "rotate(25deg)",
@@ -82,15 +81,15 @@ function Services() {
               </div>
 
               {/* Floating Badge 1 - Top Left */}
-              <div className="absolute -top-6 -left-6 bg-zinc-800 px-4 py-2 rounded-xl shadow-lg">
-                <p className="text-sm font-medium text-white">
+              <div className="absolute -top-4 -left-4 bg-brand-card border border-white/10 px-4 py-2 rounded-xl shadow-lg">
+                <p className="text-sm font-semibold text-white">
                   🚗 Instant Booking
                 </p>
               </div>
 
               {/* Floating Badge 2 - Bottom Right */}
-              <div className="absolute -bottom-6 -right-6 bg-zinc-800 px-4 py-2 rounded-xl shadow-lg">
-                <p className="text-sm font-medium text-white">
+              <div className="absolute -bottom-4 -right-4 bg-brand-card border border-white/10 px-4 py-2 rounded-xl shadow-lg">
+                <p className="text-sm font-semibold text-white">
                   🛡️ Fully Insured
                 </p>
               </div>
@@ -99,7 +98,7 @@ function Services() {
 
           {/* Content Side */}
           <div className="text-white space-y-6 md:space-y-8 lg:space-y-10">
-            <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-semibold leading-tight text-white">
+            <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-extrabold leading-tight text-white">
               <MemoTypingText
                 text="Premium Car Rental Experience"
                 show={isVisible}
@@ -107,35 +106,34 @@ function Services() {
                 color="#ffffff"
               />
             </h2>
-            <h2 className=""></h2>
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-violet-600/20 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-white/5 border border-white/10 rounded-xl text-xl md:text-2xl">
                 🚀
               </div>
               <div>
-                <p className="text-base md:text-lg font-semibold">
+                <p className="text-base md:text-lg font-bold text-white">
                   Instant Car Booking
                 </p>
-                <p className="text-gray-300 text-sm mt-1">
+                <p className="text-slate-300 text-sm mt-1 font-normal">
                   Book your ride in seconds with live availability and quick
-                  confirmation.
+                  WhatsApp confirmation.
                 </p>
               </div>
             </div>
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-green-600/20 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-white/5 border border-white/10 rounded-xl text-xl md:text-2xl">
                 🛡️
               </div>
               <div>
-                <p className="text-base md:text-lg font-semibold">
-                  Safe & Insured Vehicles
+                <p className="text-base md:text-lg font-bold text-white">
+                  Safe &amp; Insured Vehicles
                 </p>
-                <p className="text-gray-300 text-sm mt-1">
-                  All cars are insured, sanitized, and safety-checked before
+                <p className="text-slate-300 text-sm mt-1 font-normal">
+                  All vehicles are insured, sanitized, and safety-checked before
                   delivery.
                 </p>
               </div>
@@ -143,16 +141,15 @@ function Services() {
 
             {/* Feature Item */}
             <div className="flex gap-4 md:gap-5 items-start">
-              <div className="p-3 md:p-4 bg-orange-600/20 rounded-xl text-xl md:text-2xl">
+              <div className="p-3 md:p-4 bg-white/5 border border-white/10 rounded-xl text-xl md:text-2xl">
                 💳
               </div>
               <div>
-                <p className="text-base md:text-lg font-semibold">
+                <p className="text-base md:text-lg font-bold text-white">
                   Flexible Rental Plans
                 </p>
-                <p className="text-gray-300 text-sm mt-1">
-                  Choose hourly, daily, or monthly plans with transparent
-                  pricing.
+                <p className="text-slate-300 text-sm mt-1 font-normal">
+                  Choose 12h or 24h plans with 100% transparent pricing.
                 </p>
               </div>
             </div>
@@ -172,3 +169,4 @@ function Services() {
 }
 
 export default Services;
+

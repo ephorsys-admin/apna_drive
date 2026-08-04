@@ -87,16 +87,19 @@ const AccordionItem = ({ q, a, isOpen, onToggle, index }) => {
       className="accordion-item"
     >
       <button
-        className="accordion-trigger"
+        className="accordion-trigger group text-left"
         onClick={onToggle}
         aria-expanded={isOpen}
       >
-        <span className="pr-6 text-left text-base">{q}</span>
+        <span className={`pr-6 font-bold text-base transition-colors ${isOpen ? "text-brand-gold" : "text-white group-hover:text-brand-cyan"}`}>
+          {q}
+        </span>
         <span
-          className="flex-shrink-0 w-5 h-5 border border-bone/10 flex items-center justify-center"
-          style={{ color: isOpen ? "var(--gold)" : "var(--bone-dim)" }}
+          className={`flex-shrink-0 w-7 h-7 rounded-lg border border-white/10 flex items-center justify-center transition-all duration-200 ${
+            isOpen ? "bg-brand-gold/10 border-brand-gold text-brand-gold" : "bg-brand-card text-slate-400 group-hover:border-brand-cyan group-hover:text-brand-cyan"
+          }`}
         >
-          {isOpen ? <Minus size={11} /> : <Plus size={11} />}
+          {isOpen ? <Minus size={13} /> : <Plus size={13} />}
         </span>
       </button>
       <AnimatePresence initial={false}>
@@ -105,10 +108,10 @@ const AccordionItem = ({ q, a, isOpen, onToggle, index }) => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.32, ease: [0.04, 0.62, 0.23, 0.98] }}
+            transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
             style={{ overflow: "hidden" }}
           >
-            <p className="pb-6 text-sm text-bone/50 leading-relaxed max-w-2xl">
+            <p className="pb-6 text-sm text-slate-300 leading-relaxed max-w-2xl font-normal">
               {a}
             </p>
           </motion.div>
@@ -133,13 +136,13 @@ const FAQPage = () => {
         keywords="car rental faq bhubaneswar, self drive rental questions, apna drive help"
       />
 
-      <div className="bg-ink min-h-screen pt-[var(--nav-height,72px)]">
+      <div className="bg-brand-dark min-h-screen pt-[var(--nav-height,72px)] text-slate-100">
         {/* ── HERO ── */}
-        <div className="border-b border-bone/5 py-16 sm:py-24">
+        <div className="border-b border-white/10 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
             <span className="section-eyebrow block mb-4">◈ Help Center</span>
             <h1
-              className="text-bone leading-none mb-4"
+              className="text-white leading-none mb-4 font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(3rem, 7vw, 6rem)",
@@ -148,9 +151,9 @@ const FAQPage = () => {
             >
               Frequently Asked
               <br />
-              <span style={{ color: "var(--gold)" }}>Questions</span>
+              <span className="text-drive-gradient">Questions</span>
             </h1>
-            <p className="text-bone/40 text-base max-w-xl leading-relaxed">
+            <p className="text-slate-300 text-base max-w-xl leading-relaxed font-medium">
               Everything you need to know before renting a car or bike with
               Apna Drive in Bhubaneswar.
             </p>
@@ -158,14 +161,14 @@ const FAQPage = () => {
         </div>
 
         {/* ── MAIN — Two Column ── */}
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 lg:gap-16">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 lg:gap-16">
 
           {/* Left — Accordion categories */}
           <div className="space-y-12">
             {FAQ_CATEGORIES.map((cat, catIdx) => (
               <div key={catIdx}>
                 <h2
-                  className="text-[11px] font-mono text-gold uppercase tracking-widest mb-6"
+                  className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-6 font-semibold"
                 >
                   {cat.category}
                 </h2>
@@ -189,15 +192,15 @@ const FAQPage = () => {
           </div>
 
           {/* Right — Sticky contact card */}
-          <div className="lg:sticky lg:top-24 self-start space-y-4">
-            <div className="bg-ash border border-bone/5 p-6">
+          <div className="lg:sticky lg:top-24 self-start space-y-5">
+            <div className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
               <h3
-                className="text-bone text-xl mb-1"
+                className="text-white text-2xl mb-1 font-bold"
                 style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
               >
                 Still Have Questions?
               </h3>
-              <p className="text-bone/40 text-sm mb-6 leading-relaxed">
+              <p className="text-slate-400 text-sm mb-6 leading-relaxed">
                 Our team responds on WhatsApp within minutes.
               </p>
 
@@ -205,24 +208,23 @@ const FAQPage = () => {
                 href="https://wa.me/919658041110"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp text-sm py-3.5 mb-3"
-                style={{ borderRadius: 0 }}
+                className="btn-whatsapp text-sm py-3.5 mb-3 rounded-xl font-bold shadow-md"
               >
-                <MessageCircle size={15} />
+                <MessageCircle size={16} />
                 Chat on WhatsApp
               </a>
 
               <a href="tel:+919658041110" className="w-full block">
-                <button className="w-full btn-outline text-sm py-3 flex items-center justify-center gap-2">
-                  <Phone size={13} />
+                <button className="w-full btn-outline text-sm py-3 rounded-xl flex items-center justify-center gap-2 font-semibold">
+                  <Phone size={14} className="text-brand-cyan" />
                   +91 9658 041110
                 </button>
               </a>
             </div>
 
             {/* Quick facts */}
-            <div className="bg-ash border border-bone/5 p-5">
-              <p className="text-[10px] font-mono text-bone/25 uppercase tracking-widest mb-4">
+            <div className="bg-brand-card border border-white/10 p-5 rounded-2xl shadow-brand-card">
+              <p className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-4 font-semibold">
                 Quick Facts
               </p>
               {[
@@ -232,9 +234,9 @@ const FAQPage = () => {
                 ["Support", "24/7 WhatsApp"],
                 ["Age limit", "18+ years"],
               ].map(([k, v]) => (
-                <div key={k} className="flex justify-between py-2.5 border-b border-bone/5 last:border-0">
-                  <span className="text-xs text-bone/30 font-mono">{k}</span>
-                  <span className="text-xs text-bone/60 font-semibold">{v}</span>
+                <div key={k} className="flex justify-between py-2.5 border-b border-white/10 last:border-0">
+                  <span className="text-xs text-slate-400 font-mono font-medium">{k}</span>
+                  <span className="text-xs text-white font-bold">{v}</span>
                 </div>
               ))}
             </div>
@@ -246,3 +248,4 @@ const FAQPage = () => {
 };
 
 export default FAQPage;
+

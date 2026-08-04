@@ -45,7 +45,7 @@ const StarRating = ({ rating, className }) => (
         key={i}
         className={cn(
           "h-4.5 w-4.5",
-          i < rating ? "text-[#FACC15] fill-[#FACC15]" : "text-zinc-600"
+          i < rating ? "text-brand-gold fill-brand-gold" : "text-slate-600"
         )}
       />
     ))}
@@ -105,12 +105,12 @@ const TestimonialSlider = ({ testimonials, className }) => {
 
     const interval = setInterval(() => {
       handleNext();
-    }, 5000); // 5 seconds interval limit
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [currentIndex, isHovered, isAnimating, handleNext]);
 
-  // Touch Swipe Handlers for mobile responsiveness
+  // Touch Swipe Handlers
   const handleTouchStart = (e) => {
     setTouchStartX(e.touches[0].clientX);
     setTouchStartY(e.touches[0].clientY);
@@ -120,7 +120,6 @@ const TestimonialSlider = ({ testimonials, className }) => {
     const diffX = touchStartX - e.changedTouches[0].clientX;
     const diffY = touchStartY - e.changedTouches[0].clientY;
 
-    // Check if swipe is horizontal and substantial
     if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
       if (diffX > 0) {
         handleNext();
@@ -130,7 +129,6 @@ const TestimonialSlider = ({ testimonials, className }) => {
     }
   };
 
-  // Extract initials (first letter of first and last name, e.g. "David Wong" -> "DW")
   const initials = useMemo(() => {
     if (!currentTestimonial?.name) return "R";
     const parts = currentTestimonial.name.trim().split(" ");
@@ -144,10 +142,9 @@ const TestimonialSlider = ({ testimonials, className }) => {
     <div className={cn("relative w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-12 mt-6 sm:mt-8 select-none", className)}>
       <div className="relative w-full overflow-visible">
         
-        {/* 👻 Ghost Card: Dictates dynamic layout height naturally, eliminating overlapping and hardcoded min-heights */}
+        {/* Ghost Card */}
         <div className="w-full opacity-0 pointer-events-none select-none">
-          <div className="w-full max-w-2xl mx-auto bg-[rgba(255,255,255,0.08)] rounded-[24px] p-5 xs:p-6 sm:p-8 md:p-10 flex flex-col justify-between border border-transparent">
-            {/* Header */}
+          <div className="w-full max-w-2xl mx-auto bg-brand-card/80 rounded-2xl p-5 xs:p-6 sm:p-8 md:p-10 flex flex-col justify-between border border-transparent">
             <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
               <div className="w-14 h-14 rounded-full flex-shrink-0" />
               <div className="flex flex-col justify-center">
@@ -160,15 +157,12 @@ const TestimonialSlider = ({ testimonials, className }) => {
               </div>
             </div>
 
-            {/* Rating */}
             <StarRating rating={currentTestimonial.rating} className="my-3 sm:my-4 justify-center sm:justify-start" />
 
-            {/* Quotation */}
             <blockquote className="text-base sm:text-lg mb-5 sm:mb-6 leading-relaxed font-normal text-center sm:text-left max-w-full tracking-wide">
               "{currentTestimonial.quote}"
             </blockquote>
 
-            {/* Footer */}
             <div className="border-t border-transparent pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mt-auto">
               <span className="text-xs px-3 py-1.5 rounded-full">
                 {getCategoryBadge(currentTestimonial.role)}
@@ -180,7 +174,7 @@ const TestimonialSlider = ({ testimonials, className }) => {
           </div>
         </div>
 
-        {/* 🎬 Active/Animated Card: Overlayed atop the ghost outline */}
+        {/* Active Animated Card */}
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentIndex}
@@ -199,18 +193,17 @@ const TestimonialSlider = ({ testimonials, className }) => {
                 onTouchEnd={handleTouchEnd}
                 className="
                   relative w-full h-full max-w-2xl mx-auto
-                  bg-[rgba(255,255,255,0.08)] backdrop-blur-[20px]
-                  border border-[rgba(255,255,255,0.12)]
-                  shadow-[0_10px_40px_rgba(0,0,0,0.25)]
-                  rounded-[24px] p-5 xs:p-6 sm:p-8 md:p-10
+                  bg-brand-card/90 backdrop-blur-md
+                  border border-white/10
+                  shadow-brand-card
+                  rounded-2xl p-5 xs:p-6 sm:p-8 md:p-10
                   flex flex-col justify-between
-                  hover:scale-[1.01] hover:shadow-[0_15px_50px_rgba(0,0,0,0.35)]
+                  hover:scale-[1.01] hover:border-brand-cyan/40 hover:shadow-brand-glow
                   transition-all duration-300 ease-out
                 "
               >
-                {/* Header (Avatar icon, Reviewer name, Role) */}
+                {/* Header */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
-                  {/* Dynamic Color Initials Circular Avatar */}
                   <div 
                     className="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0 shadow-md border border-white/10"
                     style={{ backgroundColor: getAvatarColor(currentTestimonial.name) }}
@@ -221,29 +214,24 @@ const TestimonialSlider = ({ testimonials, className }) => {
                     <h4 className="font-bold text-xl sm:text-[22px] leading-tight text-white mb-0">
                       {currentTestimonial.name}
                     </h4>
-                    <p className="text-sm text-[#A1A1AA] mt-1 font-normal">
+                    <p className="text-sm text-slate-400 mt-1 font-normal">
                       {currentTestimonial.role}
                     </p>
                   </div>
                 </div>
 
-                {/* Rating layout */}
                 <StarRating rating={currentTestimonial.rating} className="my-3 sm:my-4 justify-center sm:justify-start" />
 
-                {/* Review quotation */}
-                <blockquote className="text-base sm:text-lg text-white mb-5 sm:mb-6 leading-relaxed font-normal text-center sm:text-left max-w-full tracking-wide">
+                <blockquote className="text-base sm:text-lg text-slate-200 mb-5 sm:mb-6 leading-relaxed font-normal text-center sm:text-left max-w-full tracking-wide">
                   "{currentTestimonial.quote}"
                 </blockquote>
 
-                {/* Footer section (divider line + badges) */}
                 <div className="border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mt-auto">
-                  {/* Category badge */}
-                  <span className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white font-medium uppercase tracking-wider">
+                  <span className="text-xs px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 font-mono font-medium uppercase tracking-wider">
                     {getCategoryBadge(currentTestimonial.role)}
                   </span>
-                  {/* Verified check badge */}
-                  <span className="flex items-center gap-1.5 text-xs text-[#A1A1AA] font-medium">
-                    <ShieldCheck className="h-4 w-4 text-[#10B981]" />
+                  <span className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+                    <ShieldCheck className="h-4 w-4 text-brand-emerald" />
                     Verified Review
                   </span>
                 </div>
@@ -253,22 +241,22 @@ const TestimonialSlider = ({ testimonials, className }) => {
         </AnimatePresence>
       </div>
 
-      {/* ⬅➡ Navigation Controls - Center-bottom on mobile, absolute flanking on larger screens */}
+      {/* Navigation Controls */}
       <div className="flex sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:-left-3 sm:-right-3 md:-left-6 md:-right-6 z-20 justify-center sm:justify-between items-center gap-6 sm:gap-0 mt-6 sm:mt-0 pointer-events-none px-0">
         <button
           disabled={isAnimating}
           onClick={handlePrevious}
-          className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20 transition flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-lg backdrop-blur-md cursor-pointer"
+          className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-brand-card border border-white/10 text-white hover:bg-brand-card/90 hover:border-brand-cyan hover:text-brand-cyan transition-all flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-md backdrop-blur-md cursor-pointer"
         >
-          <ChevronLeft size={20} className="text-white" />
+          <ChevronLeft size={22} />
         </button>
 
         <button
           disabled={isAnimating}
           onClick={handleNext}
-          className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20 transition flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-lg backdrop-blur-md cursor-pointer"
+          className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-brand-card border border-white/10 text-white hover:bg-brand-card/90 hover:border-brand-cyan hover:text-brand-cyan transition-all flex items-center justify-center disabled:opacity-50 pointer-events-auto shadow-md backdrop-blur-md cursor-pointer"
         >
-          <ChevronRight size={20} className="text-white" />
+          <ChevronRight size={22} />
         </button>
       </div>
     </div>
@@ -276,3 +264,4 @@ const TestimonialSlider = ({ testimonials, className }) => {
 };
 
 export default TestimonialSlider;
+

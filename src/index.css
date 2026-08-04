@@ -1,5 +1,5 @@
 /* ============================================================
-   APNA DRIVE — MIDNIGHT FLEET DESIGN SYSTEM
+   APNA DRIVE — OFFICIAL BRAND DESIGN SYSTEM
    ============================================================ */
 
 /* Google Fonts */
@@ -10,24 +10,44 @@
 @tailwind utilities;
 
 /* ============================================================
-   CSS CUSTOM PROPERTIES
+   CSS CUSTOM PROPERTIES — APNA DRIVE LOGO PALETTE
    ============================================================ */
 :root {
-  --ink: #0A0A0A;
-  --ash: #111111;
-  --slate: #1C1C1C;
-  --carbon: #161616;
-  --bone: #E8E2D5;
-  --bone-dim: #9E9890;
-  --gold: #C9A84C;
-  --gold-dim: #7A6130;
-  --gold-light: #F0D98C;
+  /* Brand Core Spectrum Tokens */
+  --brand-navy: #0B2545;
+  --brand-dark: #070F1E;
+  --brand-card: #0F172A;
+  --brand-card-hover: #1E293B;
+  --brand-gold: #F59E0B;
+  --brand-lime: #84CC16;
+  --brand-green: #10B981;
+  --brand-cyan: #0EA5E9;
+  --brand-blue: #2563EB;
+  --brand-orange: #F97316;
+
+  /* Legacy Mapped Theme Colors */
+  --ink: #070F1E;
+  --ash: #0F172A;
+  --slate: #1E293B;
+  --carbon: #1E293B;
+  --bone: #F8FAFC;
+  --bone-dim: #94A3B8;
+  --gold: #F59E0B;
+  --gold-dim: #B45309;
+  --gold-light: #FCD34D;
   --wa: #25D366;
   --wa-dark: #1DA851;
-  --red-brand: #C0392B;
-  --border: rgba(232, 226, 213, 0.08);
-  --border-gold: rgba(201, 168, 76, 0.3);
+  --red-brand: #EF4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(245, 158, 11, 0.35);
+  --border-cyan: rgba(14, 165, 233, 0.35);
   --nav-height: 72px;
+
+  /* Elevations & Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -6px rgba(7, 15, 30, 0.7);
+  --shadow-glow: 0 0 25px -5px rgba(14, 165, 233, 0.3);
+  --shadow-gold-glow: 0 0 25px -5px rgba(245, 158, 11, 0.3);
 }
 
 /* ============================================================
@@ -38,20 +58,16 @@
 }
 
 html {
-  /* scroll-behavior: smooth is removed — Lenis handles all smooth scrolling.
-     Having both CSS smooth scroll + Lenis causes double-easing jitter. */
   overscroll-behavior: none;
 }
 
 body {
-  background-color: var(--ink);
+  background-color: var(--brand-dark);
   color: var(--bone);
   min-height: 100vh;
   font-family: 'DM Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* overflow-x hidden on body breaks smooth scroll on Safari/Chrome —
-     use a wrapper div approach instead */
   overscroll-behavior-x: none;
   will-change: scroll-position;
 }
@@ -59,9 +75,9 @@ body {
 /* Contain horizontal overflow without breaking scroll */
 #root {
   overflow-x: hidden;
+  background-color: var(--brand-dark);
 }
 
-/* Remove broken global p animation from original codebase */
 p {
   opacity: 1;
   transform: none;
@@ -74,24 +90,24 @@ p.animate {
 }
 
 /* ============================================================
-   SCROLLBAR — Ink/Gold
+   SCROLLBAR — Brand Cyan/Gold
    ============================================================ */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--ink);
+  background: var(--brand-dark);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--gold);
-  border-radius: 0;
+  background: linear-gradient(180deg, var(--brand-gold), var(--brand-cyan));
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-light);
+  background: linear-gradient(180deg, var(--brand-lime), var(--brand-blue));
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--gold) var(--ink);
+  scrollbar-color: var(--brand-cyan) var(--brand-dark);
 }
 
 /* ============================================================
@@ -99,6 +115,7 @@ p.animate {
    ============================================================ */
 .font-display {
   font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .font-mono-data {
@@ -106,7 +123,7 @@ p.animate {
 }
 
 /* ============================================================
-   EDITORIAL RULED LINES
+   EDITORIAL RULED LINES & BORDERS
    ============================================================ */
 .ruled-top {
   border-top: 1px solid var(--border);
@@ -120,12 +137,16 @@ p.animate {
   border-top: 1px solid var(--border-gold);
 }
 
+.ruled-cyan-top {
+  border-top: 1px solid var(--border-cyan);
+}
+
 /* ============================================================
    BENTO GRID SYSTEM
    ============================================================ */
 .bento-grid {
   display: grid;
-  gap: 2px;
+  gap: 16px;
 }
 
 .bento-grid-2 {
@@ -137,24 +158,28 @@ p.animate {
 }
 
 /* ============================================================
-   VEHICLE CARD — Editorial Style
+   VEHICLE CARD — Brand Styled
    ============================================================ */
 .vehicle-card {
-  background: var(--ash);
+  background: var(--brand-card);
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  transition: border-color 0.3s ease;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .vehicle-card:hover {
-  border-color: var(--border-gold);
+  border-color: var(--border-cyan);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
 }
 
 .vehicle-card-image {
   position: relative;
   overflow: hidden;
-  background: var(--carbon);
+  background: rgba(11, 37, 69, 0.4);
 }
 
 .vehicle-card-image img {
@@ -165,31 +190,35 @@ p.animate {
 }
 
 .vehicle-card:hover .vehicle-card-image img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 /* ============================================================
-   WHATSAPP CTA
+   WHATSAPP CTA BUTTON
    ============================================================ */
 .btn-whatsapp {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--wa);
-  color: #fff;
+  background: linear-gradient(135deg, #25D366 0%, #1DA851 100%);
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.02em;
   padding: 12px 20px;
+  border-radius: 8px;
   border: none;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.15s ease;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+  transition: all 0.25s ease;
   width: 100%;
 }
 
 .btn-whatsapp:hover {
-  background: var(--wa-dark);
+  background: linear-gradient(135deg, #20BD5A 0%, #199346 100%);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  transform: translateY(-1px);
 }
 
 .btn-whatsapp:active {
@@ -219,22 +248,41 @@ p.animate {
   100% { transform: translateX(-100%); }
 }
 
-/* Hero ticker — moves the full duplicated string left */
 @keyframes heroMarquee {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-33.333%); }
 }
 
-/* Smooth scroll enhancement — passive listeners */
 * {
   touch-action: pan-y;
 }
 
 /* ============================================================
-   GOLD TEXT GRADIENT
+   BRAND TEXT GRADIENTS
    ============================================================ */
-.text-gold-gradient {
-  background: linear-gradient(90deg, #C9A84C, #F0D98C, #C9A84C);
+/* Signature Logo Gradient (Gold -> Lime -> Emerald) */
+.text-gold-gradient,
+.text-drive-gradient {
+  background: linear-gradient(135deg, #F59E0B 0%, #84CC16 50%, #10B981 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Steering Wheel Gradient (Cyan -> Royal Blue) */
+.text-cyan-gradient,
+.text-wheel-gradient {
+  background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Multi-color Spectrum Gradient */
+.text-spectrum-gradient {
+  background: linear-gradient(135deg, #06B6D4 0%, #10B981 25%, #F59E0B 50%, #F97316 75%, #2563EB 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -247,14 +295,19 @@ p.animate {
 .stat-number {
   font-family: 'Bebas Neue', sans-serif;
   line-height: 1;
-  color: var(--gold);
+  color: var(--brand-gold);
 }
 
 /* ============================================================
-   ACCORDION — Editorial
+   ACCORDION — Brand Styled
    ============================================================ */
 .accordion-item {
   border-bottom: 1px solid var(--border);
+  transition: border-color 0.25s ease;
+}
+
+.accordion-item:hover {
+  border-bottom-color: var(--border-cyan);
 }
 
 .accordion-trigger {
@@ -270,12 +323,12 @@ p.animate {
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .accordion-trigger:hover {
-  color: var(--gold);
+  color: var(--brand-gold);
 }
 
 /* ============================================================
@@ -284,42 +337,77 @@ p.animate {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: var(--gold);
-  color: var(--ink);
+  background: linear-gradient(135deg, #F59E0B 0%, #84CC16 100%);
+  color: #070F1E;
   font-weight: 700;
   font-family: 'DM Sans', sans-serif;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   padding: 14px 32px;
+  border-radius: 10px;
   border: none;
   cursor: pointer;
-  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   font-size: 0.9375rem;
 }
 
 .btn-primary:hover {
-  background: var(--gold-light);
+  background: linear-gradient(135deg, #FACC15 0%, #a3e635 100%);
+  box-shadow: 0 6px 25px rgba(132, 204, 22, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+  padding: 14px 32px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.9375rem;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+  box-shadow: 0 6px 25px rgba(14, 165, 233, 0.45);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: transparent;
+  background: rgba(15, 23, 42, 0.5);
   color: var(--bone);
   font-weight: 600;
   font-family: 'DM Sans', sans-serif;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   padding: 13px 32px;
-  border: 1px solid var(--border);
+  border-radius: 10px;
+  border: 1px solid var(--border-cyan);
   cursor: pointer;
   transition: all 0.25s ease;
   font-size: 0.9375rem;
+  backdrop-filter: blur(8px);
 }
 
 .btn-outline:hover {
-  border-color: var(--bone);
-  background: rgba(232, 226, 213, 0.05);
+  border-color: var(--brand-cyan);
+  background: rgba(14, 165, 233, 0.12);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 /* ============================================================
@@ -327,14 +415,21 @@ p.animate {
    ============================================================ */
 .section-eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--brand-cyan);
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* ============================================================
-   NAVBAR
+   NAVBAR LINKS
    ============================================================ */
 .navbar-link {
   font-family: 'DM Sans', sans-serif;
@@ -348,17 +443,18 @@ p.animate {
 
 .navbar-link:hover,
 .navbar-link.active {
-  color: var(--bone);
+  color: #ffffff;
 }
 
 .navbar-link::after {
   content: '';
   position: absolute;
-  bottom: -2px;
+  bottom: -4px;
   left: 0;
   width: 0;
-  height: 1px;
-  background: var(--gold);
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-gold), var(--brand-lime), var(--brand-cyan));
+  border-radius: 2px;
   transition: width 0.3s ease;
 }
 
@@ -373,12 +469,13 @@ p.animate {
 .skeleton {
   background: linear-gradient(
     90deg,
-    var(--ash) 25%,
-    var(--slate) 50%,
-    var(--ash) 75%
+    var(--brand-card) 25%,
+    var(--brand-card-hover) 50%,
+    var(--brand-card) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+  border-radius: 8px;
 }
 
 @keyframes shimmer {
@@ -386,9 +483,6 @@ p.animate {
   100% { background-position: -200% 0; }
 }
 
-/* ============================================================
-   NAV ANIMATION OVERRIDE  (remove old navItemFade)
-   ============================================================ */
 @keyframes navItemFade {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -400,34 +494,35 @@ p.animate {
 }
 
 /* ============================================================
-   ADMIN DASHBOARD BADGE
+   STATUS BADGES
    ============================================================ */
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
 }
 
 .status-available {
-  background: rgba(37, 211, 102, 0.12);
-  color: #25D366;
-  border: 1px solid rgba(37, 211, 102, 0.25);
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ADE80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 .status-rented {
-  background: rgba(201, 168, 76, 0.12);
-  color: #C9A84C;
-  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
 .status-maintenance {
-  background: rgba(192, 57, 43, 0.12);
-  color: #C0392B;
-  border: 1px solid rgba(192, 57, 43, 0.25);
-}
+  background: rgba(239, 68, 68, 0.12);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}

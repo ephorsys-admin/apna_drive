@@ -212,33 +212,33 @@ Please confirm availability. Thank you!`;
         keywords="car rental bhubaneswar, self drive car rental, rent car bhubaneswar"
       />
 
-      <div className="min-h-screen bg-ink text-bone pt-[var(--nav-height,72px)]">
+      <div className="min-h-screen bg-brand-dark text-slate-100 pt-[var(--nav-height,72px)]">
         {/* BACK BUTTON */}
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-5">
           <button
             onClick={() => navigate("/cars", { state: { activeTab: car?.category || "sedan" } })}
-            className="flex items-center gap-2 text-bone/40 hover:text-bone transition-colors text-sm font-mono group"
+            className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm font-mono group font-medium"
           >
-            <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform duration-200" />
-            Back to Fleet
+            <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform duration-200 text-brand-cyan" />
+            Back to Fleet Catalog
           </button>
         </div>
 
         {/* MAIN — Asymmetric Split */}
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-5 lg:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-6 lg:gap-8">
 
             {/* ── LEFT: IMAGE + SPECS ── */}
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="space-y-3"
+              className="space-y-5"
             >
               {/* Image */}
               <motion.div
                 variants={fadeUp}
-                className="relative overflow-hidden bg-carbon border border-bone/5"
+                className="relative overflow-hidden bg-brand-card border border-white/10 rounded-2xl shadow-brand-card"
                 style={{ aspectRatio: "16/9" }}
               >
                 {!heroLoaded && <div className="absolute inset-0 skeleton" />}
@@ -259,20 +259,20 @@ Please confirm availability. Thank you!`;
               </motion.div>
 
               {/* Specs grid */}
-              <motion.div variants={fadeUp} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <motion.div variants={fadeUp} className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 {SPECS.map((spec, i) => (
                   <div
                     key={i}
-                    className="bg-ash border border-bone/5 p-4"
+                    className="bg-brand-card border border-white/10 p-4 rounded-xl shadow-sm"
                   >
-                    <div className="flex items-center gap-1.5 text-bone/30 mb-2">
+                    <div className="flex items-center gap-1.5 text-brand-cyan mb-2">
                       {spec.icon}
-                      <span className="text-[10px] font-mono uppercase tracking-widest">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-semibold">
                         {spec.label}
                       </span>
                     </div>
                     <div
-                      className="text-bone font-semibold text-sm"
+                      className="text-white font-bold text-sm"
                       style={{ fontFamily: "'JetBrains Mono', monospace" }}
                     >
                       {spec.value || car[spec.key]}
@@ -285,16 +285,16 @@ Please confirm availability. Thank you!`;
               {car.features?.length > 0 && (
                 <motion.div
                   variants={fadeUp}
-                  className="bg-ash border border-bone/5 p-5"
+                  className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card"
                 >
-                  <h3 className="text-[11px] font-mono text-bone/30 uppercase tracking-widest mb-4">
-                    Included Features
+                  <h3 className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-4 font-semibold">
+                    Included Vehicle Features
                   </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {car.features.map((f, i) => (
-                      <div key={i} className="flex items-center gap-2">
-                        <CheckCircle2 size={12} className="text-gold flex-shrink-0" />
-                        <span className="text-bone/60 text-sm">{f}</span>
+                      <div key={i} className="flex items-center gap-2.5 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+                        <CheckCircle2 size={15} className="text-brand-lime flex-shrink-0" />
+                        <span className="text-slate-200 text-sm font-medium">{f}</span>
                       </div>
                     ))}
                   </div>
@@ -307,13 +307,13 @@ Please confirm availability. Thank you!`;
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="space-y-4"
+              className="space-y-5"
             >
               {/* Title */}
-              <motion.div variants={fadeUp} className="bg-ash border border-bone/5 p-6 sm:p-8">
-                <span className="section-eyebrow block mb-3">Self-Drive Rental</span>
+              <motion.div variants={fadeUp} className="bg-brand-card border border-white/10 p-6 sm:p-8 rounded-2xl shadow-brand-card">
+                <span className="section-eyebrow block mb-3">Self-Drive Vehicle</span>
                 <h1
-                  className="text-bone leading-none mb-3"
+                  className="text-white leading-none mb-3 font-bold"
                   style={{
                     fontFamily: "'Bebas Neue', sans-serif",
                     fontSize: "clamp(2rem, 4vw, 3rem)",
@@ -326,28 +326,28 @@ Please confirm availability. Thank you!`;
                 <div className="flex items-center gap-2">
                   <div className="flex gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <span key={i} className="text-gold text-xs">★</span>
+                      <span key={i} className="text-brand-gold text-sm">★</span>
                     ))}
                   </div>
-                  <span className="text-bone/30 text-xs font-mono">4.8 (128 reviews)</span>
+                  <span className="text-slate-400 text-xs font-mono font-medium">4.9 (128+ verified rentals)</span>
                 </div>
               </motion.div>
 
               {/* Pricing */}
-              <motion.div variants={fadeUp} className="bg-ash border border-bone/5 p-6">
+              <motion.div variants={fadeUp} className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[10px] font-mono text-bone/30 uppercase tracking-widest">
-                    Rental Price
+                  <span className="text-xs font-mono text-slate-400 uppercase tracking-widest font-semibold">
+                    Rental Duration
                   </span>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1.5">
                     {["12h", "24h"].map((m) => (
                       <button
                         key={m}
                         onClick={() => setPriceMode(m)}
-                        className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
+                        className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wide border rounded-xl font-bold transition-all duration-200 ${
                           mode === m
-                            ? "bg-gold text-ink border-gold"
-                            : "text-bone/50 border-bone/10 hover:border-bone/30 hover:text-bone"
+                            ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
+                            : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
                         }`}
                       >
                         {m}
@@ -356,53 +356,52 @@ Please confirm availability. Thank you!`;
                   </div>
                 </div>
 
-                <div className="flex items-baseline gap-1 mb-5">
+                <div className="flex items-baseline gap-1 mb-6">
                   <span
-                    className="text-5xl sm:text-6xl text-bone"
+                    className="text-5xl sm:text-6xl text-drive-gradient font-bold"
                     style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                   >
                     ₹{priceToShow?.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-bone/30 font-mono text-sm">/{mode}</span>
+                  <span className="text-slate-400 font-mono text-sm font-medium">/{mode}</span>
                 </div>
 
                 {/* PRIMARY — WhatsApp */}
                 <motion.button
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={handleBookNow}
-                  className="btn-whatsapp text-base py-4 mb-3"
-                  style={{ borderRadius: 0 }}
+                  className="btn-whatsapp text-base py-4 mb-3.5 rounded-xl font-bold shadow-lg"
                   id="detail-whatsapp-cta"
                 >
                   <WAIcon />
-                  Rent on WhatsApp
+                  Rent on WhatsApp Now
                 </motion.button>
 
                 {/* SECONDARY — Call */}
                 <a href="tel:+919658041110" className="w-full block">
-                  <button className="w-full btn-outline flex items-center justify-center gap-2 text-sm py-3">
-                    <Phone size={14} />
-                    Call to Book
+                  <button className="w-full btn-outline flex items-center justify-center gap-2 text-sm py-3.5 rounded-xl font-semibold">
+                    <Phone size={15} className="text-brand-cyan" />
+                    Call to Reserve (+91 96580 41110)
                   </button>
                 </a>
               </motion.div>
 
               {/* Policies */}
-              <motion.div variants={fadeUp} className="bg-ash border border-bone/5 p-5">
-                <h3 className="text-[11px] font-mono text-bone/30 uppercase tracking-widest mb-4">
-                  Rental Policy
+              <motion.div variants={fadeUp} className="bg-brand-card border border-white/10 p-6 rounded-2xl shadow-brand-card">
+                <h3 className="text-xs font-mono text-brand-cyan uppercase tracking-widest mb-4 font-semibold">
+                  Rental Policies &amp; Inclusions
                 </h3>
-                <ul className="space-y-2 text-sm text-bone/50">
+                <ul className="space-y-2.5 text-sm text-slate-300 font-medium">
                   {[
-                    "Valid DL required at pickup",
-                    "Fuel not included — return at same level",
-                    "Refundable security deposit required",
-                    "Outstations allowed — contact for rates",
-                    "24/7 support: +91 96580 41110",
+                    "Valid Indian DL required at vehicle pickup",
+                    "Fuel not included — return at same fuel level",
+                    "Fully refundable security deposit required",
+                    "Outstation trips supported — custom rates available",
+                    "24/7 Roadside Assistance &amp; Support",
                   ].map((p, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="mt-1.5 w-1 h-1 bg-gold flex-shrink-0" />
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-cyan flex-shrink-0 shadow-brand-glow" />
                       {p}
                     </li>
                   ))}
@@ -412,16 +411,16 @@ Please confirm availability. Thank you!`;
               {/* Contact info */}
               <motion.div
                 variants={fadeUp}
-                className="border border-bone/5 p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                className="bg-brand-card/90 border border-white/10 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
               >
-                <div className="flex items-center gap-2 text-sm text-bone/40">
-                  <Phone size={13} className="text-gold" />
-                  <span className="font-mono">+91 9658041110</span>
+                <div className="flex items-center gap-2 text-sm text-slate-300 font-medium">
+                  <Phone size={14} className="text-brand-gold" />
+                  <span className="font-mono text-white">+91 9658041110</span>
                 </div>
-                <div className="hidden sm:block w-px h-4 bg-bone/5" />
-                <div className="flex items-center gap-2 text-sm text-bone/40">
-                  <Mail size={13} className="text-gold" />
-                  <span className="font-mono">support@apnadrive.com</span>
+                <div className="hidden sm:block w-px h-4 bg-white/10" />
+                <div className="flex items-center gap-2 text-sm text-slate-300 font-medium">
+                  <Mail size={14} className="text-brand-lime" />
+                  <span className="font-mono text-white">support@apnadrive.com</span>
                 </div>
               </motion.div>
             </motion.div>
@@ -433,3 +432,4 @@ Please confirm availability. Thank you!`;
 };
 
 export default CarDetails;
+

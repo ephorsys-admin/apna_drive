@@ -65,22 +65,19 @@ const HomeAbout = () => {
   return (
     <section
       ref={ref}
-      className="relative bg-ink py-20 sm:py-28 overflow-hidden"
+      className="relative bg-brand-dark py-20 sm:py-28 overflow-hidden"
       aria-labelledby="about-heading"
     >
-      {/* Ruled top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-bone/5" />
-
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* ── BENTO GRID ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-5">
 
           {/* LEFT BLOCK — Text + Stats */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
-            className="bg-ash border border-bone/5 p-8 sm:p-12 flex flex-col justify-between min-h-[480px]"
+            className="bg-brand-card border border-white/10 p-8 sm:p-12 rounded-2xl shadow-brand-card flex flex-col justify-between min-h-[480px]"
           >
             <div>
               <motion.span variants={fadeUp} className="section-eyebrow block mb-5">
@@ -89,7 +86,7 @@ const HomeAbout = () => {
               <motion.h2
                 variants={fadeUp}
                 id="about-heading"
-                className="text-bone leading-none mb-6"
+                className="text-white leading-none mb-6 font-bold"
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
                   fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
@@ -97,20 +94,20 @@ const HomeAbout = () => {
                 }}
               >
                 Bhubaneswar's{" "}
-                <span style={{ color: "var(--gold)" }}>Trusted</span>
+                <span className="text-drive-gradient">Trusted</span>
                 <br />
                 Self-Drive Fleet
               </motion.h2>
 
-              <motion.ul variants={containerVariants} className="space-y-3 mb-8">
+              <motion.ul variants={containerVariants} className="space-y-3.5 mb-8">
                 {REASONS.map((reason, i) => (
                   <motion.li
                     key={i}
                     variants={fadeUp}
-                    className="flex items-start gap-3 text-sm text-bone/60"
+                    className="flex items-start gap-3 text-sm text-slate-300 font-medium"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    <span className="mt-1.5 w-1 h-1 bg-gold flex-shrink-0" />
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-cyan flex-shrink-0 shadow-brand-glow" />
                     {reason}
                   </motion.li>
                 ))}
@@ -119,20 +116,20 @@ const HomeAbout = () => {
 
             <motion.button
               variants={fadeUp}
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => navigate("/about")}
-              className="btn-outline self-start flex items-center gap-2 text-sm"
+              className="btn-outline self-start flex items-center gap-2 text-sm rounded-xl py-3 px-6"
             >
-              Our Story
-              <ArrowRight size={14} />
+              Our Story &amp; Fleet
+              <ArrowRight size={15} className="text-brand-cyan" />
             </motion.button>
           </motion.div>
 
           {/* RIGHT — Image + Stats Bento */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-5">
             {/* Image tile */}
-            <div className="relative overflow-hidden bg-carbon" style={{ height: 260 }}>
+            <div className="relative overflow-hidden bg-brand-card border border-white/10 rounded-2xl shadow-md" style={{ height: 250 }}>
               <img
                 src={aboutushero}
                 alt="Apna Drive fleet in Bhubaneswar"
@@ -140,29 +137,26 @@ const HomeAbout = () => {
                 style={{ filter: "brightness(0.85)" }}
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4">
-                <span className="section-eyebrow text-gold">Serving KIIT &amp; Beyond</span>
+                <span className="section-eyebrow">Serving KIIT &amp; Beyond</span>
               </div>
             </div>
 
             {/* Stats 2×2 bento */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-4">
               {STATS.map((stat, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                  className="bg-slate border border-bone/5 p-5 flex flex-col justify-between"
+                  className="bg-brand-card/90 border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-cyan/30 transition-all shadow-sm"
                 >
-                  <span
-                    className="stat-number text-4xl sm:text-5xl"
-                    style={{ color: "var(--gold)" }}
-                  >
+                  <span className="stat-number text-4xl sm:text-5xl text-drive-gradient font-bold">
                     <AnimatedNumber value={stat.num} suffix={stat.suffix} />
                   </span>
-                  <span className="text-[11px] text-bone/40 font-mono uppercase tracking-widest mt-2">
+                  <span className="text-xs text-slate-400 font-mono uppercase tracking-widest mt-2 font-medium">
                     {stat.label}
                   </span>
                 </motion.div>
@@ -175,4 +169,4 @@ const HomeAbout = () => {
   );
 };
 
-export default HomeAbout;
+export default HomeAbout;

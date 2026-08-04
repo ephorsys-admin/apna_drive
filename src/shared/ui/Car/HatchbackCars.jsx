@@ -47,30 +47,30 @@ const HatchbackCars = () => {
   });
 
   return (
-    <div className="bg-ink min-h-screen">
+    <div className="bg-brand-dark min-h-screen">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
         {/* Section header */}
-        <div className="flex items-end justify-between mb-8 pb-5 border-b border-bone/5">
+        <div className="flex items-end justify-between mb-8 pb-5 border-b border-white/10">
           <div>
-            <span className="section-eyebrow block mb-2">Hatchback Cars</span>
+            <span className="section-eyebrow block mb-2">Hatchback Fleet</span>
             <h2
-              className="text-bone leading-none"
+              className="text-white leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
                 letterSpacing: "0.01em",
               }}
             >
-              {sorted.length} Hatchbacks Available
+              {sorted.length} Hatchbacks <span className="text-drive-gradient">Available</span>
             </h2>
           </div>
 
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-xs font-mono text-bone/40 hover:text-bone border border-bone/10 hover:border-bone/30 px-3 py-2 transition-all duration-200"
+            className="flex items-center gap-2 text-xs font-mono font-semibold text-slate-300 hover:text-white bg-brand-card border border-white/10 hover:border-brand-cyan/40 px-4 py-2.5 rounded-xl transition-all duration-200 shadow-sm"
           >
-            <SlidersHorizontal size={13} />
-            Sort
+            <SlidersHorizontal size={14} className="text-brand-cyan" />
+            Sort Fleet
           </button>
         </div>
 
@@ -84,11 +84,11 @@ const HatchbackCars = () => {
               transition={{ duration: 0.3 }}
               className="overflow-hidden mb-8"
             >
-              <div className="bg-ash border border-bone/5 p-5">
-                <p className="text-[10px] font-mono text-bone/30 uppercase tracking-widest mb-3">
+              <div className="bg-brand-card border border-white/10 p-5 rounded-2xl shadow-brand-card">
+                <p className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-3 font-semibold">
                   Sort by Price (24h)
                 </p>
-                <div className="flex gap-2 flex-wrap">
+                <div className="flex gap-2.5 flex-wrap">
                   {[
                     { val: "none", label: "Default" },
                     { val: "low", label: "Low → High" },
@@ -97,10 +97,10 @@ const HatchbackCars = () => {
                     <button
                       key={val}
                       onClick={() => setPriceSort(val)}
-                      className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
+                      className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wide border rounded-xl transition-all duration-200 ${
                         priceSort === val
-                          ? "bg-gold text-ink border-gold"
-                          : "text-bone/50 border-bone/10 hover:border-bone/30 hover:text-bone"
+                          ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
+                          : "text-slate-300 bg-white/5 border-white/10 hover:border-brand-cyan/40 hover:text-white"
                       }`}
                     >
                       {label}
@@ -113,7 +113,7 @@ const HatchbackCars = () => {
         </AnimatePresence>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {sorted.map((car, i) => (
             <VehicleCard key={car.id} vehicle={car} type="car" index={i} featured={i === 0} />
           ))}
@@ -124,3 +124,4 @@ const HatchbackCars = () => {
 };
 
 export default HatchbackCars;
+
