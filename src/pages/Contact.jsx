@@ -378,4 +378,4 @@ ${priceInfo ? `*${priceInfo}*` : ""}
   );
 };
 
-export default ContactPage;
+export default ContactPage;
