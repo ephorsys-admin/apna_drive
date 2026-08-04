@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import VehicleCard from "../../shared/ui/Car/VehicleCard";
-import { SlidersHorizontal } from "lucide-react";
 
 const BIKES = [
   {
@@ -42,14 +41,6 @@ const BIKES = [
 ];
 
 const BikeService = () => {
-  const [typeFilter, setTypeFilter] = useState("All");
-
-  const filtered = BIKES.filter((bike) => {
-    if (typeFilter === "Manual") return bike.transmission === "Manual";
-    if (typeFilter === "Automatic") return bike.transmission === "Automatic";
-    return true;
-  });
-
   return (
     <div className="bg-brand-dark min-h-screen">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
@@ -65,32 +56,14 @@ const BikeService = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              {filtered.length} Bikes <span className="text-drive-gradient">Available</span>
+              {BIKES.length} Bikes <span className="text-drive-gradient">Available</span>
             </h2>
-          </div>
-
-          {/* Filters inline */}
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal size={14} className="text-brand-cyan" />
-            {["All", "Manual", "Automatic"].map((f) => (
-              <button
-                key={f}
-                onClick={() => setTypeFilter(f)}
-                className={`px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wide border rounded-xl transition-all duration-200 ${
-                  typeFilter === f
-                    ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                    : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
-                }`}
-              >
-                {f}
-              </button>
-            ))}
           </div>
         </div>
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((bike, i) => (
+          {BIKES.map((bike, i) => (
             <VehicleCard
               key={bike.id}
               vehicle={bike}
@@ -117,7 +90,7 @@ const BikeService = () => {
             </p>
           </div>
           <a
-            href="https://wa.me/919658041110?text=Hi%2C%20I'd%20like%20to%20rent%20a%20bike."
+            href="https://wa.me/919827474611?text=Hi%2C%20I'd%20like%20to%20rent%20a%20bike."
             target="_blank"
             rel="noopener noreferrer"
             className="btn-whatsapp text-sm py-3 px-6 flex-shrink-0 max-w-fit rounded-xl font-bold shadow-md"
@@ -134,4 +107,3 @@ const BikeService = () => {
 };
 
 export default BikeService;
-

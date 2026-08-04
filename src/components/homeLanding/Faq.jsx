@@ -112,7 +112,7 @@ const FAQ = () => {
           </h2>
         </div>
 
-        <div className="max-w-3xl">
+        <div className="max-w-3xl text-sm">
           {FAQ_ITEMS.map((item, i) => (
             <AccordionItem
               key={i}
@@ -130,7 +130,7 @@ const FAQ = () => {
             Still have questions about your rental?
           </p>
           <a
-            href="https://wa.me/919658041110"
+            href="https://wa.me/9827474611"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-whatsapp text-sm py-3 px-6 max-w-fit rounded-xl shadow-lg"

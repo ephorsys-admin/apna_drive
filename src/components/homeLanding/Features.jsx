@@ -85,7 +85,7 @@ const Features = () => {
             >
               {/* Number */}
               <span
-                className="text-5xl sm:text-6xl leading-none flex-shrink-0 transition-colors duration-300 font-extrabold text-drive-gradient group-hover:text-brand-navy"
+                className="text-5xl sm:text-4 xl leading-none flex-shrink-0 transition-colors duration-300 font-extrabold text-drive-gradient group-hover:text-brand-navy "
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
                   letterSpacing: "0",
@@ -103,7 +103,7 @@ const Features = () => {
                   {f.title}
                 </h3>
                 <p
-                  className="text-white text-sm leading-relaxed font-medium"
+                  className="text-white text-xs lg:text-sm leading-relaxed font-medium"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {f.desc}

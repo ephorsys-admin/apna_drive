@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { BadgeDollarSign, Car, ShieldCheck, UserRound, Zap, Headset } from "lucide-react";
-import one from "../../assets/About/one.png";
+import XUV from "../../assets/SUVCars/XUV.avif"
 
 const FEATURES = [
   { icon: BadgeDollarSign, title: "Best Price\nGuarantee" },
@@ -59,7 +59,7 @@ const WhyChooseUsDark = () => {
             className="relative rounded-3xl overflow-hidden border border-white/10 aspect-[4/5] lg:aspect-[3/4] z-20 lg:-mb-24"
           >
             <img
-              src={one}
+              src={XUV}
               alt="Renter picking up a self-drive rental car from Apna Drive"
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"

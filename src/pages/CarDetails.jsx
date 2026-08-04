@@ -170,7 +170,7 @@ Features: ${car.features?.join(", ")}
 Please confirm availability. Thank you!`;
 
     window.open(
-      `https://wa.me/919658041110?text=${encodeURIComponent(message)}`,
+      `https://wa.me/919827474611?text=${encodeURIComponent(message)}`,
       "_blank"
     );
   };
@@ -375,14 +375,15 @@ Please confirm availability. Thank you!`;
                   id="detail-whatsapp-cta"
                 >
                   <WAIcon />
-                  Rent on WhatsApp Now
+                  Rent via WhatsApp Now
                 </motion.button>
 
                 {/* SECONDARY — Call */}
-                <a href="tel:+919658041110" className="w-full block">
+                <a href="tel:+919827474611" className="w-full block">
                   <button className="w-full btn-outline flex items-center justify-center gap-2 text-sm py-3.5 rounded-xl font-semibold">
                     <Phone size={15} className="text-brand-cyan" />
-                    Call to Reserve (+91 96580 41110)
+                    Call to Reserve (+91 9827474611
+)
                   </button>
                 </a>
               </motion.div>
@@ -415,7 +416,7 @@ Please confirm availability. Thank you!`;
               >
                 <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">
                   <Phone size={14} className="text-brand-gold" />
-                  <span className="font-mono text-black">+91 9658041110</span>
+                  <span className="font-mono text-black">+91 9827474611</span>
                 </div>
                 <div className="hidden sm:block w-px h-4 bg-slate-200" />
                 <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">

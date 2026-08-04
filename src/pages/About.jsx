@@ -210,7 +210,7 @@ const About = () => {
                 Explore Fleet Catalog →
               </a>
               <a
-                href="https://wa.me/919658041110"
+                href="https://wa.me/919827474611"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp text-sm py-3.5 px-8 max-w-fit mx-auto sm:mx-0 rounded-xl font-bold shadow-lg"

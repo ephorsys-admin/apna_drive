@@ -154,9 +154,9 @@ export default function Navbar() {
           <div className="flex items-center gap-4 lg:gap-6">
             {/* Phone */}
             <a
-              href="tel:8551004444"
+              href="tel:9827474611"
               className="hidden lg:flex items-center gap-3 group"
-              aria-label="Call us: 855 100 4444"
+              aria-label="Call us: 9827474611 "
             >
               <div className="w-10 h-10 rounded-full flex items-center justify-center bg-white group-hover:bg-black border border-red-500 -hover:shadow-brand-glow transition-all duration-300">
                 <Phone size={15} className="text-red-500 group-hover:scale-110 transition-transform" />
@@ -166,7 +166,7 @@ export default function Navbar() {
                   Need help?
                 </span>
                 <span className="text-sm font-bold text-red-500 group-hover:text-red-500/80 transition-colors duration-300">
-                  855 100 4444
+                  9827474611
                 </span>
               </div>
             </a>
@@ -251,7 +251,7 @@ export default function Navbar() {
                 <span className="text-sm font-semibold text-black">855 100 4444</span>
               </a>
               <a
-                href="https://wa.me/919658041110"
+                href="https://wa.me/919827474611"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp text-sm py-3 rounded-lg"

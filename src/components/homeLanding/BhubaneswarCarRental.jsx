@@ -50,7 +50,7 @@ const BhubaneswarCarRental = () => {
               <span className="text-drive-gradient">KIIT &amp; Beyond</span>
             </h2>
             <p
-              className="text-slate-700 text-base sm:text-lg leading-relaxed mb-6 max-w-lg font-medium"
+              className="text-slate-700 text-sm sm:text-sm lg:text-md leading-relaxed mb-6 max-w-lg font-medium"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
               Apna Drive is the #1 rated self-drive rental service for KIIT

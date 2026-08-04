@@ -14,26 +14,15 @@ const BRANDS = [
     name: "Tata Motors",
     logo: "https://cdn.simpleicons.org/tata/0F766E",
   },
-  {
-    name: "Mahindra",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/5/55/Mahindra_Rise_Logo.svg",
-  },
+  
+
   {
     name: "Kia",
     logo: "https://cdn.simpleicons.org/kia/0F766E",
   },
-  {
-    name: "Royal Enfield",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/6/67/Royal_Enfield_logo.svg",
-  },
-  {
-    name: "Bajaj",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/3/31/Bajaj_Auto_logo.svg",
-  },
-  {
-    name: "TVS",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/9/9e/TVS_Motor_Company_logo.svg",
-  },
+
+
+
   {
     name: "Honda",
     logo: "https://cdn.simpleicons.org/honda/0F766E",

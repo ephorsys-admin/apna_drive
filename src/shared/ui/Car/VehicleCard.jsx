@@ -35,7 +35,7 @@ const VehicleCard = ({
   const setMode = onPriceModeChange || setLocalMode;
 
   const price = mode === "12h" ? vehicle.price12h : vehicle.price24h;
-  const phoneNumber = "919658041110";
+  const phoneNumber = "919827474611";
 
   const handleWhatsApp = (e) => {
     e.stopPropagation();
@@ -223,7 +223,7 @@ Please confirm availability. Thank you!`;
             aria-label={`Rent ${vehicle.name} on WhatsApp`}
           >
             <WhatsAppIcon size={16} />
-            <span>Rent on WhatsApp</span>
+            <span>Rent via WhatsApp</span>
           </motion.button>
         </div>
       </div>
