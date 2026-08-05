@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Car, Bike, MapPin, ChevronDown, Users, Check } from "lucide-react";
+import { Car, Bike, MapPin, ChevronDown, Users, Check, Grid } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const LOCATIONS = [
@@ -13,6 +13,7 @@ const LOCATIONS = [
 ];
 
 const VEHICLE_CATEGORIES = [
+  { id: "all", label: "All", type: "all" },
   { id: "sedan", label: "Sedan", type: "car" },
   { id: "hatchback", label: "Hatchback", type: "car" },
   { id: "suv", label: "SUV", type: "car" },
@@ -47,7 +48,7 @@ const BookingBar = () => {
   /* Cars matching the current category (+ seater filter, when SUV) */
   const filteredCars = useMemo(() => {
     return FLEET.filter((car) => {
-      if (car.category !== category) return false;
+      if (category !== "all" && car.category !== category) return false;
       if (category === "suv" && seaterFilter !== "all") {
         return car.seats === seaterFilter;
       }
@@ -75,7 +76,8 @@ const BookingBar = () => {
     if (activeCategory?.type === "bike") {
       navigate("/bike");
     } else {
-      navigate("/cars", { state: { activeTab: category } });
+      const tab = category === "all" ? "sedan" : category;
+      navigate("/cars", { state: { activeTab: tab } });
     }
   };
 
@@ -137,7 +139,13 @@ const BookingBar = () => {
                         : "text-slate-300 bg-white/5 border-black/10 hover:border-brand-cyan/40 hover:text-black"
                     }`}
                   >
-                    {c.type === "bike" ? <Bike size={11} /> : <Car size={11} />}
+                    {c.type === "all" ? (
+                      <Grid size={11} />
+                    ) : c.type === "bike" ? (
+                      <Bike size={11} />
+                    ) : (
+                      <Car size={11} />
+                    )}
                     {c.label}
                   </button>
                 ))}
@@ -231,7 +239,7 @@ const BookingBar = () => {
           {/* ─── Live fleet + pricing for the selected type ─── */}
           <div className="mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t border-black/10">
             <label className="text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-2 sm:mb-3 font-semibold">
-              {filteredCars.length} {activeCategory?.label} option{filteredCars.length !== 1 ? "s" : ""} available
+              {filteredCars.length} {category === "all" ? "vehicle" : activeCategory?.label} option{filteredCars.length !== 1 ? "s" : ""} available
             </label>
 
             {filteredCars.length === 0 ? (

@@ -374,8 +374,8 @@ Please confirm availability. Thank you!`;
                   className="btn-whatsapp text-base py-4 mb-3.5 rounded-xl font-bold shadow-lg"
                   id="detail-whatsapp-cta"
                 >
-                  <WAIcon />
-                  Rent via WhatsApp Now
+              
+                  Book Now Now
                 </motion.button>
 
                 {/* SECONDARY — Call */}

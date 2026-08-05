@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import carVideo from "../../assets/car1.mp4";
+
+
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ArrowDown, ChevronRight } from "lucide-react";
@@ -74,6 +75,19 @@ const Hero = () => {
         className="absolute inset-0 z-0"
         style={{ y: smoothY }}
       >
+        {/* Placeholder image that is visible until video loads */}
+        <img
+          src="/preload.png"
+          alt="Hero Background Fallback"
+          className="w-full h-full object-cover absolute inset-0"
+          style={{
+            opacity: videoReady ? 0 : 1,
+            transition: "opacity 1.2s ease",
+            filter: "brightness(0.35) saturate(1.2)",
+            transform: "scale(1.06)",
+            transformOrigin: "center center",
+          }}
+        />
         <video
           ref={videoRef}
           autoPlay
@@ -82,7 +96,8 @@ const Hero = () => {
           playsInline
           preload="metadata"
           onCanPlay={() => setVideoReady(true)}
-          className="w-full h-full object-cover"
+          onPlaying={() => setVideoReady(true)}
+          className="w-full h-full object-cover absolute inset-0"
           style={{
             opacity: videoReady ? 1 : 0,
             transition: "opacity 1.2s ease",
@@ -91,7 +106,7 @@ const Hero = () => {
             transformOrigin: "center center",
           }}
         >
-          <source src={carVideo} type="video/mp4" />
+          <source src="/car1.mp4" type="video/mp4" />
         </video>
       </motion.div>
 
@@ -134,7 +149,7 @@ const Hero = () => {
           className="mb-6 sm:mb-8"
         >
           <p
-            className="text-white text-sm sm:text-xs md:text-lg lg:text-md font-medium leading-relaxed max-w-full sm:max-w-md md:max-w-xl"
+            className="text-white text-lg sm:text-xs md:text-md lg:text-md font-medium leading-relaxed max-w-full sm:max-w-md md:max-w-xl"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Premium self-drive cars & bikes across Odisha.
