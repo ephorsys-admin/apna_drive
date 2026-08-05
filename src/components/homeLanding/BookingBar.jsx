@@ -107,7 +107,7 @@ const BookingBar = () => {
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="mb-4 sm:mb-6">
-          <span className="section-eyebrow block mb-1.5 sm:mb-2 text-[10px] sm:text-xs">◈ Quick Reserve</span>
+          <span className="section-eyebrow block mb-4 sm:mb-4 text-[10px] sm:text-xs">◈ Quick Reserve</span>
           <h2
             className="text-black leading-none font-bold"
             style={{

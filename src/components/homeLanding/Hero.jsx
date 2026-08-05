@@ -149,7 +149,7 @@ const Hero = () => {
           className="mb-6 sm:mb-8"
         >
           <p
-            className="text-white text-lg sm:text-xs md:text-md lg:text-md font-medium leading-relaxed max-w-full sm:max-w-md md:max-w-xl"
+            className="text-white text-sm sm:text-xs md:text-md lg:text-lg font-medium leading-relaxed max-w-full sm:max-w-md md:max-w-xl"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Premium self-drive cars & bikes across Odisha.
