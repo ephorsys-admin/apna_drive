@@ -187,23 +187,29 @@ export default function CarFleetSlider() {
           >
             <span className="section-eyebrow">◈ Premium Verified Fleet</span>
           </motion.div>
-          <h2 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold leading-tight">
-            <MemoTypingText
-              text="Our Most Popular Rentals"
-              show={isVisible}
-              speed={30}
-              color="#ffffff"
-            />
+              <h2
+            id="how-it-works-heading"
+            className="text-black leading-none font-bold"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+              letterSpacing: "0.01em",
+            }}
+          >
+            our<span className="text-drive-gradient"> Fleet</span>
           </h2>
         </div>
       </div>
 
       {/* ── Full-bleed continuous marquee ── */}
-      <div
-        className="relative w-full"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
+<div
+  className="relative w-full"
+  onMouseEnter={() => setIsPaused(true)}
+  onMouseLeave={() => setIsPaused(false)}
+  onTouchStart={() => setIsPaused(true)}
+  onTouchEnd={() => setIsPaused(false)}
+  onTouchCancel={() => setIsPaused(false)}
+>
         {/* edge fades */}
         <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-brand-dark to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-brand-dark to-transparent z-10 pointer-events-none" />
