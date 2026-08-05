@@ -224,8 +224,8 @@ Please confirm availability. Thank you!`;
             className="btn-whatsapp text-sm py-3 rounded-xl shadow-md font-bold"
             aria-label={`Rent ${vehicle.name} on WhatsApp`}
           >
-            <WhatsAppIcon size={16} />
-            <span>Rent via WhatsApp</span>
+           
+            <span>Book Now</span>
           </motion.button>
         </div>
       </div>
