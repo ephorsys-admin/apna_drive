@@ -174,8 +174,8 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col text-left leading-tight">
-                <span className="text-[10px] text-red-500 font-mono uppercase tracking-widest">
-                  Need help?
+                <span className="text-[10px] text-red-500 font-bold uppercase tracking-widest">
+                Looking to Rent a Car?
                 </span>
                 <span className="text-sm font-bold text-red-500 group-hover:text-red-500/80 transition-colors duration-300">
                   9827474611
