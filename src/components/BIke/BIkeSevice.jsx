@@ -69,7 +69,7 @@ const BikeService = () => {
               vehicle={bike}
               type="bike"
               index={i}
-              featured={i === 0}
+              featured={false}
             />
           ))}
         </div>

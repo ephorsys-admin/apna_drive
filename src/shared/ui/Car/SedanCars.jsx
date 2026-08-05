@@ -58,9 +58,7 @@ const SedanCars = () => {
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SEDAN_CARS.map((car, i) => (
-            <div key={car.id} className={i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}>
-              <VehicleCard vehicle={car} type="car" index={i} featured={i === 0} />
-            </div>
+            <VehicleCard key={car.id} vehicle={car} type="car" index={i} featured={false} />
           ))}
         </div>
       </div>

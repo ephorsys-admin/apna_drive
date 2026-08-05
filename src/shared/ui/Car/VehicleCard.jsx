@@ -75,7 +75,7 @@ Please confirm availability. Thank you!`;
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
-      className="vehicle-card flex flex-col group cursor-pointer bg-brand-card border border-black/10 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300"
+      className="vehicle-card h-full flex flex-col group cursor-pointer bg-brand-card border border-black/10 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300"
       onClick={handleCardClick}
       role={type === "car" ? "link" : undefined}
       tabIndex={type === "car" ? 0 : undefined}
@@ -104,35 +104,11 @@ Please confirm availability. Thank you!`;
 
         {/* Seater badge */}
         {vehicle.seater && (
-          <span className="absolute top-3 left-3 bg-brand-dark/85 backdrop-blur-md text-slate-200 text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-lg border border-black/10 shadow-sm">
+          <span className="absolute top-3 left-3 bg-white/85 backdrop-blur-md text-slate-700 text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-lg border border-black/10 shadow-sm z-10">
             <Users size={11} className="inline mr-1 mb-px text-brand-cyan" />
             {vehicle.seater}
           </span>
         )}
-
-        {/* Price mode toggle — sits over image */}
-        <div className="absolute bottom-3 right-3 flex gap-1" onClick={(e) => e.stopPropagation()}>
-          <button
-            onClick={() => setMode("12h")}
-            className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
-              mode === "12h"
-                ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                : "bg-brand-dark/80 text-slate-300 border-black/10 hover:border-brand-cyan/40 hover:text-black"
-            }`}
-          >
-            12h
-          </button>
-          <button
-            onClick={() => setMode("24h")}
-            className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
-              mode === "24h"
-                ? "bg-drive-gradient text-brand-dark border-transparent shadow-brand-gold-glow"
-                : "bg-brand-dark/80 text-slate-300 border-black/10 hover:border-brand-cyan/40 hover:text-black"
-            }`}
-          >
-            24h
-          </button>
-        </div>
 
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/20 transition-colors duration-500" />
@@ -140,13 +116,39 @@ Please confirm availability. Thank you!`;
 
       {/* ── CONTENT ── */}
       <div className="flex flex-col flex-1 p-5">
-        {/* Name */}
-        <h3
-          className="text-black font-bold text-lg mb-2 leading-tight group-hover:text-brand-gold transition-colors duration-200"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
-        >
-          {vehicle.name}
-        </h3>
+        {/* Name & Toggle Wrapper */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+          <h3
+            className="text-black font-bold text-lg leading-tight group-hover:text-brand-gold transition-colors duration-200 flex-1"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            {vehicle.name}
+          </h3>
+
+          {/* Price mode toggle */}
+          <div className="flex gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setMode("12h")}
+              className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
+                mode === "12h"
+                  ? "bg-drive-gradient text-white border-transparent shadow-brand-gold-glow"
+                  : "bg-white border border-slate-200 text-slate-700 hover:border-brand-cyan/40 hover:text-black"
+              }`}
+            >
+              12h
+            </button>
+            <button
+              onClick={() => setMode("24h")}
+              className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
+                mode === "24h"
+                  ? "bg-drive-gradient text-white border-transparent shadow-brand-gold-glow"
+                  : "bg-white border border-slate-200 text-slate-700 hover:border-brand-cyan/40 hover:text-black"
+              }`}
+            >
+              24h
+            </button>
+          </div>
+        </div>
 
         {/* Specs row */}
         <div className="flex items-center gap-3 mb-3">
