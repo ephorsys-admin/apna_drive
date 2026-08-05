@@ -8,8 +8,8 @@ function Cars() {
       <SEO
         title="Car Rentals — Sedans, Hatchbacks & SUVs | Apna Drive Bhubaneswar"
         description="Find the best self-drive cars in Bhubaneswar with Apna Drive. Choose premium hatchbacks, sedans, and SUVs with easy WhatsApp booking and transparent pricing."
-        url="https://rentridecar.com/cars"
-        canonical="https://rentridecar.com/cars"
+        url="https://apnadrive.com/cars"
+        canonical="https://apnadrive.com/cars"
         keywords="car rental bhubaneswar, sedan rental bhubaneswar, suv rental bhubaneswar, hatchback rental bhubaneswar, car hire"
       />
 

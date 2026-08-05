@@ -206,8 +206,8 @@ Please confirm availability. Thank you!`;
             ? `Book ${car.name} in Bhubaneswar. ₹${car.price24h}/24h self-drive rental. WhatsApp booking, doorstep delivery.`
             : "Premium self-drive rental details."
         }
-        url={car?.tabname ? `https://rentridecar.com/cars/${car.tabname}` : "https://rentridecar.com/cars"}
-        canonical={car?.tabname ? `https://rentridecar.com/cars/${car.tabname}` : "https://rentridecar.com/cars"}
+        url={car?.tabname ? `https://apnadrive.com/cars/${car.tabname}` : "https://apnadrive.com/cars"}
+        canonical={car?.tabname ? `https://apnadrive.com/cars/${car.tabname}` : "https://apnadrive.com/cars"}
         image={car?.image}
         keywords="car rental bhubaneswar, self drive car rental, rent car bhubaneswar"
       />

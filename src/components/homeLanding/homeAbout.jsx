@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import drive from "../../assets/About/drive.png";
+
 
 /* Animated stat counter */
 function AnimatedNumber({ value, suffix = "" }) {
@@ -98,7 +98,7 @@ const HomeAbout = () => {
                 <br />
                 Self-Drive Fleet
               </motion.h2>
-<p className="mb-3">Every road has a story, and every journey creates a memory. At Apna Drive, we're proud to be a part of those moments. From spontaneous road trips to important family occasions, our goal is to provide reliable vehicles and a hassle-free experience so you can focus on what truly matters—making memories.</p>
+<p className="mb-3 text-sm sm:text:xs lg:text:lg">Every road has a story, and every journey creates a memory. At Apna Drive, we're proud to be a part of those moments. From spontaneous road trips to important family occasions, our goal is to provide reliable vehicles and a hassle-free experience so you can focus on what truly matters—making memories.</p>
 
               <motion.ul variants={containerVariants} className="space-y-3.5 mb-8">
                 {REASONS.map((reason, i) => (
@@ -132,7 +132,7 @@ const HomeAbout = () => {
             {/* Image tile */}
             <div className="relative overflow-hidden bg-brand-card border border-black/10 rounded-2xl shadow-md" style={{ height: 250 }}>
               <img
-                src={drive}
+                src="/Aboutpage/drive.webp"
                 alt="Apna Drive fleet in Bhubaneswar"
                 className="w-full h-full object-cover"
                 style={{ filter: "brightness(0.85)" }}

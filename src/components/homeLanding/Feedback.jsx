@@ -48,7 +48,7 @@ const Feedback = () => {
   return (
     <section
       ref={ref}
-      className="bg-slate-50 py-10 sm:py-18 border-t border-slate-200 relative overflow-hidden text-slate-900"
+      className="bg-slate-50 py-20 sm:py-18 border-t border-slate-200 relative overflow-hidden text-slate-900"
       aria-labelledby="reviews-heading"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">

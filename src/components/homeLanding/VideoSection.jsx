@@ -41,7 +41,7 @@ const VideoSection = () => {
               See What You're <span className="text-drive-gradient">Renting</span>
             </h2>
           </div>
-          <p className="text-slate-400 text-sm max-w-xs" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+          <p className="text-black text-sm max-w-xs" style={{ fontFamily: "'DM Sans', sans-serif" }}>
             Clean, well-maintained vehicles — every time. Guaranteed quality.
           </p>
         </div>
