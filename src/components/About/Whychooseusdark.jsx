@@ -1,11 +1,11 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { BadgeDollarSign, Car, ShieldCheck, UserRound, Zap, Headset } from "lucide-react";
-import XUV from "../../assets/SUVCars/XUV.avif"
+
 
 const FEATURES = [
-  { icon: BadgeDollarSign, title: "Best Price\nGuarantee" },
-  { icon: Car, title: "Wide Vehicle\nCollection" },
+  { icon: BadgeDollarSign, title: "Affordable & Transparent Pricing\nGuarantee" },
+  { icon: Car, title: "Premium, Well-Maintained Fleet\nCollection" },
   { icon: ShieldCheck, title: "Clean & Safe\nFleet" },
   { icon: UserRound, title: "Verified\nRenters Only" },
   { icon: Zap, title: "Fastest\nDoorstep Delivery" },
@@ -59,7 +59,7 @@ const WhyChooseUsDark = () => {
             className="relative rounded-3xl overflow-hidden border border-white/10 aspect-[4/5] lg:aspect-[3/4] z-20 lg:-mb-24"
           >
             <img
-              src={XUV}
+              src="/SUVCars/XUV.webp"
               alt="Renter picking up a self-drive rental car from Apna Drive"
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
@@ -81,8 +81,8 @@ const WhyChooseUsDark = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              Unforgettable Self-Drive{" "}
-              <span className="text-drive-gradient">Experiences Await You</span>
+              WHY THOUSANDS OF {" "}
+              <span className="text-drive-gradient">DRIVERS TRUST APNA DRIVE</span>
             </motion.h2>
             <motion.p
               variants={fadeUp}
@@ -91,9 +91,7 @@ const WhyChooseUsDark = () => {
               custom={2}
               className="text-white/60 text-sm sm:text-base leading-relaxed mb-8 max-w-lg"
             >
-              Renting a vehicle should feel effortless. From the moment you message
-              us on WhatsApp to the moment you hand back the keys, we handle the
-              details so you can just drive.
+              Every feature we offer is designed to make your rental experience easier, safer, and more enjoyable.
             </motion.p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">

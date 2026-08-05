@@ -185,8 +185,8 @@ const FAQPage = () => {
       <SEO
         title="FAQ — Apna Drive Self-Drive Rentals Bhubaneswar"
         description="Frequently asked questions about Apna Drive car and bike rentals in Bhubaneswar. Documents required, pricing, booking process, and more."
-        url="https://rentridecar.com/faq"
-        canonical="https://rentridecar.com/faq"
+        url="https://apnadrive.com/faq"
+        canonical="https://apnadrive.com/faq"
         keywords="car rental faq bhubaneswar, self drive rental questions, apna drive help"
       />
 

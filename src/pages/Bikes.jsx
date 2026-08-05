@@ -8,8 +8,8 @@ const Bikes = () => {
       <SEO
         title="Bike Rentals in Bhubaneswar | Apna Drive"
         description="Rent premium bikes in Bhubaneswar with Apna Drive. Royal Enfield, Bajaj Pulsar, TVS Jupiter and more — 12h/24h plans, WhatsApp booking."
-        url="https://rentridecar.com/bikes"
-        canonical="https://rentridecar.com/bikes"
+        url="https://apnadrive.com/bikes"
+        canonical="https://apnadrive.com/bikes"
         keywords="bike rental bhubaneswar, self drive bike rental, bike hire bhubaneswar, bike rental service"
       />
 
@@ -29,7 +29,7 @@ const Bikes = () => {
             <span className="text-drive-gradient">Bhubaneswar</span>
           </h1>
           <p
-            className="text-gray-700 text-sm sm:text-base mt-3 max-w-xl font-medium"
+            className="text-black text-sm sm:text-base mt-3 max-w-xl font-medium"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Royal Enfield, Bajaj Pulsar, TVS Jupiter — all available on 12h &amp;

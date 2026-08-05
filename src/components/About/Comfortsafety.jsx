@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import brand from "../../assets/TrustedBrands/brand.avif";
-import two from "../../assets/About/two.png";
+
+
 
 
 const ComfortSafety = () => {
@@ -43,6 +43,8 @@ const ComfortSafety = () => {
           >
             <span className="section-eyebrow block mb-4">◈ About Us</span>
             <div className="w-6 h-6 rounded-full border-2 border-brand-gold/70 mb-4" />
+
+            
             <h2
               className="text-black leading-[1.05] font-bold mb-6"
               style={{
@@ -51,15 +53,11 @@ const ComfortSafety = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              Your Comfort and Safety{" "}
-              <span className="text-drive-gradient">Are Our Top Priorities</span>
+              MORE THAN A CAR RENTAL — {" "}
+              <span className="text-drive-gradient">WE'RE YOUR TRAVEL PARTNER</span>
             </h2>
-            <p className="text-gray-700 text-base leading-relaxed max-w-lg">
-              Every vehicle in our fleet is inspected, serviced, and sanitized
-              before it reaches you — because a good rental starts long before
-              you get behind the wheel. We combine well-maintained cars, transparent
-              pricing, and doorstep delivery to make self-drive rental across
-              KIIT and Bhubaneswar simple, safe, and stress-free.
+            <p className="text-black text-sm sm:text:xs lg:text:xl leading-relaxed max-w-lg">
+              At Apna Drive, we believe every journey should begin with confidence. From quick city errands to weekend escapes, we provide reliable self-drive cars that give you the freedom to travel on your own schedule. Our mission is to make renting simple, transparent, and stress-free.
             </p>
           </motion.div>
 
@@ -75,7 +73,7 @@ const ComfortSafety = () => {
               className="relative rounded-3xl overflow-hidden shadow-brand-card border border-slate-200 aspect-[3/4] lg:aspect-[4/5]"
             >
               <img
-                src={brand}
+                src="/brand.webp"
                 alt="Self-drive rental car available with Apna Drive"
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
@@ -113,7 +111,7 @@ const ComfortSafety = () => {
                 className="relative rounded-3xl overflow-hidden shadow-brand-card border border-slate-200 flex-1"
               >
                 <img
-                  src={two}
+                  src="/Aboutpage/two.webp"
                   alt="Apna Drive fleet vehicle on the road"
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"

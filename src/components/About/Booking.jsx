@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { MapPin, CalendarClock, CarFront, CalendarCheck, ArrowUp } from "lucide-react";
-import one from "../../assets/About/one.png";
+
 
 const STEPS = [
   { icon: MapPin, title: "Choose\nLocation" },
@@ -26,7 +26,7 @@ const BookingSteps = () => {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden py-10 mt-5 "
+      className="relative overflow-hidden py-20 mt-5 "
       style={{ backgroundColor: "#ffffff" }}
     >
       <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none" />
@@ -48,8 +48,8 @@ const BookingSteps = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              Booking Your Ride{" "}
-              <span className="text-drive-gradient">Takes Under 5 Minutes</span>
+              GET ON THE ROAD IN {" "}
+              <span className="text-drive-gradient">JUST A FEW SIMPLE STEPS</span>
             </motion.h2>
             <motion.p
               variants={fadeUp}
@@ -58,8 +58,7 @@ const BookingSteps = () => {
               custom={1}
               className="text-black text-sm sm:text-base leading-relaxed mb-14 max-w-md"
             >
-              No apps, no long forms. Tell us where and when, pick your vehicle,
-              and confirm — all over a single WhatsApp chat.
+              Renting a car shouldn't involve paperwork and long waiting times. Our streamlined booking process gets you behind the wheel quickly and effortlessly.
             </motion.p>
 
             {/* stepper */}
@@ -97,7 +96,7 @@ const BookingSteps = () => {
             className="relative rounded-3xl overflow-hidden border border-white/10 aspect-[4/3] lg:aspect-[5/4]"
           >
             <img
-              src={one}
+              src="/Aboutpage/one.webp"
               alt="Customer getting into a self-drive rental car booked with Apna Drive"
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"

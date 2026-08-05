@@ -1,13 +1,13 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 
-const defaultTitle = "Rent Ride Car | Self Drive Car Rentals in Bhubaneswar";
+const defaultTitle = "Apna Drive | Self Drive Car Rentals in Bhubaneswar";
 const defaultDescription =
-  "Rent Ride Car offers the best self-drive car rental service in Bhubaneswar. Choose from hatchbacks, sedans, SUVs and bikes with affordable pricing, easy online booking, and premium customer support.";
+  "Apna Drive offers the best self-drive car rental service in Bhubaneswar. Choose from hatchbacks, sedans, SUVs and bikes with affordable pricing, easy online booking, and premium customer support.";
 const defaultKeywords =
   "car rental bhubaneswar, self drive car rental, rent car bhubaneswar, luxury car rental, hatchback rental, sedan rental, suv rental, bike rental, online car booking, car hire near me";
-const defaultUrl = "https://rentridecar.com";
-const defaultImage = "https://rentridecar.com/og-image.jpg";
+const defaultUrl = "https://apnadrive.com";
+const defaultImage = "https://apnadrive.com/og-image.jpg";
 
 const SEO = ({
   title,
@@ -19,7 +19,7 @@ const SEO = ({
   children,
   schemaType = "homepage",
 }) => {
-  const seoTitle = title ? `${title} | Rent Ride Car` : defaultTitle;
+  const seoTitle = title ? `${title} | Apna Drive` : defaultTitle;
   const seoDescription = description || defaultDescription;
   const seoUrl = url || defaultUrl;
   const seoImage = image || defaultImage;
@@ -29,15 +29,15 @@ const SEO = ({
   const businessSchema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "AutoRental"],
-    "@id": "https://rentridecar.com/#business",
-    name: "Rent Ride Car",
-    url: "https://rentridecar.com",
-    logo: "https://rentridecar.com/brand.webp",
+    "@id": "https://apnadrive.com/#business",
+    name: "Apna Drive",
+    url: "https://apnadrive.com",
+    logo: "https://apnadrive.com/brand.webp",
     image: seoImage,
     description:
       "Professional self-drive car rentals in Bhubaneswar. Hatchbacks, sedans, SUVs and premium vehicles with transparent pricing and 24/7 support.",
     telephone: "+91-9827474611",
-    email: "info@rentridecar.com",
+    email: "info@apnadrive.com",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
@@ -75,20 +75,20 @@ const SEO = ({
       { "@type": "Place", name: "Patia" },
     ],
     sameAs: [
-      "https://www.facebook.com/rentridecar",
-      "https://www.instagram.com/rentridecar",
+      "https://www.facebook.com/apnadrive",
+      "https://www.instagram.com/apnadrive",
     ],
   };
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://rentridecar.com/#website",
-    url: "https://rentridecar.com",
-    name: "Rent Ride Car",
+    "@id": "https://apnadrive.com/#website",
+    url: "https://apnadrive.com",
+    name: "Apna Drive",
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://rentridecar.com/search?q={search_term_string}",
+      target: "https://apnadrive.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
@@ -107,7 +107,7 @@ const SEO = ({
       <meta name="description" content={seoDescription} />
       <meta name="keywords" content={seoKeywords} />
       <meta name="robots" content="index,follow" />
-      <meta name="author" content="Rent Ride Car" />
+      <meta name="author" content="Apna Drive" />
       <link rel="canonical" href={canonicalUrl} />
 
       <meta property="og:type" content="website" />
@@ -115,7 +115,7 @@ const SEO = ({
       <meta property="og:description" content={seoDescription} />
       <meta property="og:url" content={seoUrl} />
       <meta property="og:image" content={seoImage} />
-      <meta property="og:site_name" content="Rent Ride Car" />
+      <meta property="og:site_name" content="Apna Drive" />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={seoTitle} />

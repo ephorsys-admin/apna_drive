@@ -108,7 +108,7 @@ const BhubaneswarCarRental = () => {
               to="/cars"
               className="mt-6 w-full btn-primary py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2"
             >
-              <span>View Full Fleet Catalog</span>
+              <span>View Full Fleet </span>
               <span>→</span>
             </Link>
           </motion.div>
