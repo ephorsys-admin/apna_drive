@@ -41,16 +41,20 @@ const Features = () => {
   return (
     <section
       ref={ref}
-      className="bg-ink py-20 sm:py-28"
+      className="bg-[#0A1F1C] py-10 sm:py-10 relative overflow-hidden border-y border-slate-200 text-slate-900"
       aria-labelledby="features-heading"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      {/* Background subtle decoration */}
+      <div className="absolute top-1/2 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-bone/5 pb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-slate-200 pb-8 gap-4">
           <div>
-            <span className="section-eyebrow block mb-3">◈ Why Apna Drive</span>
+          
+            <span className="section-eyebrow block mb-3">Why Choose Apna Drive</span>
             <h2
-              className="text-bone leading-none"
+              className="text-white leading-none font-bold"
               id="features-heading"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
@@ -58,34 +62,32 @@ const Features = () => {
                 letterSpacing: "0.01em",
               }}
             >
-              What Sets Us Apart
+              What Sets <span className="text-drive-gradient">Us Apart</span>
             </h2>
           </div>
           <p
-            className="text-bone/40 text-sm max-w-xs leading-relaxed"
+            className="text-white text-sm max-w-xs leading-relaxed font-medium"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
-            Six reasons why hundreds of Bhubaneswar residents choose Apna Drive
-            for every trip.
+            Six key reasons why students, tourists, and locals across Bhubaneswar trust Apna Drive.
           </p>
         </div>
 
-        {/* Editorial numbered list */}
-        <div className="divide-y divide-bone/5">
+        {/* Feature list */}
+        <div className="divide-y divide-slate-200">
           {FEATURES.map((f, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
-              className="group flex items-start gap-6 sm:gap-10 py-7 hover:bg-ash/40 transition-colors duration-300 px-2"
+              transition={{ delay: i * 0.08, duration: 0.5, ease: "easeOut" }}
+              className="group flex items-start gap-6 sm:gap-10 py-7 rounded-2xl hover:bg-green-500 border border-transparent hover:border-slate-200 hover:shadow-lg transition-all duration-300 px-6"
             >
               {/* Number */}
               <span
-                className="text-5xl sm:text-6xl leading-none flex-shrink-0 transition-colors duration-300"
+                className="text-5xl sm:text-4 xl leading-none flex-shrink-0 transition-colors duration-300 font-extrabold text-drive-gradient group-hover:text-brand-navy "
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  color: "var(--gold-dim)",
                   letterSpacing: "0",
                 }}
               >
@@ -95,23 +97,20 @@ const Features = () => {
               {/* Content */}
               <div className="flex-1 pt-1">
                 <h3
-                  className="text-bone font-semibold text-lg mb-1.5 group-hover:text-gold transition-colors duration-200"
+                  className="text-white font-extrabold text-xl mb-1.5 group-hover:text-drive-gradient transition-colors duration-200"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {f.title}
                 </h3>
                 <p
-                  className="text-bone/40 text-sm leading-relaxed"
+                  className="text-white text-xs lg:text-sm leading-relaxed font-medium"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {f.desc}
                 </p>
               </div>
 
-              {/* Arrow (appears on hover) */}
-              <div className="flex-shrink-0 pt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-gold text-xl">→</span>
-              </div>
+            
             </motion.div>
           ))}
         </div>
@@ -121,3 +120,4 @@ const Features = () => {
 };
 
 export default Features;
+

@@ -1,8 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "react-router-dom";
+import React from "react";
 import VehicleCard from "../../ui/Car/VehicleCard";
-import { SlidersHorizontal } from "lucide-react";
 
 const SEDAN_CARS = [
   {
@@ -37,131 +34,33 @@ const SEDAN_CARS = [
   },
 ];
 
-const FUEL_FILTERS = ["All", "Petrol", "Diesel"];
-const SEAT_FILTERS = ["All", "5 Seater", "7 Seater"];
-
 const SedanCars = () => {
-  const location = useLocation();
-  const [fuelFilter, setFuelFilter] = useState("All");
-  const [seatFilter, setSeatFilter] = useState(
-    location.state?.seatingType === "7" ? "7 Seater" : "All"
-  );
-  const [showFilters, setShowFilters] = useState(false);
-
-  useEffect(() => {
-    if (location.state?.seatingType) {
-      setSeatFilter(location.state.seatingType === "7" ? "7 Seater" : "All");
-    }
-  }, [location.state]);
-
-  const filtered = SEDAN_CARS.filter((car) => {
-    const fuelOk = fuelFilter === "All" || car.fuel === fuelFilter;
-    const seatOk = seatFilter === "All" || car.seater.includes(seatFilter.replace(" Seater", ""));
-    return fuelOk && seatOk;
-  });
-
   return (
-    <div className="bg-ink min-h-screen">
+    <div className="bg-brand-dark min-h-screen">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
         {/* Section header */}
-        <div className="flex items-end justify-between mb-8 pb-5 border-b border-bone/5">
+        <div className="flex items-end justify-between mb-8 pb-5 border-b border-black/10">
           <div>
-            <span className="section-eyebrow block mb-2">Sedan Cars</span>
+            <span className="section-eyebrow block mb-2">Sedan Fleet</span>
             <h2
-              className="text-bone leading-none"
+              className="text-black leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
                 letterSpacing: "0.01em",
               }}
             >
-              {filtered.length} Sedans Available
+              {SEDAN_CARS.length} Sedans <span className="text-drive-gradient">Available</span>
             </h2>
           </div>
-
-          {/* Filter toggle */}
-          <button
-            onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-xs font-mono text-bone/40 hover:text-bone border border-bone/10 hover:border-bone/30 px-3 py-2 transition-all duration-200"
-          >
-            <SlidersHorizontal size={13} />
-            Filters
-          </button>
         </div>
 
-        {/* Filters */}
-        <AnimatePresence>
-          {showFilters && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden mb-8"
-            >
-              <div className="bg-ash border border-bone/5 p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Fuel */}
-                <div>
-                  <p className="text-[10px] font-mono text-bone/30 uppercase tracking-widest mb-3">
-                    Fuel Type
-                  </p>
-                  <div className="flex gap-2 flex-wrap">
-                    {FUEL_FILTERS.map((f) => (
-                      <button
-                        key={f}
-                        onClick={() => setFuelFilter(f)}
-                        className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
-                          fuelFilter === f
-                            ? "bg-gold text-ink border-gold"
-                            : "text-bone/50 border-bone/10 hover:border-bone/30 hover:text-bone"
-                        }`}
-                      >
-                        {f}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Seating */}
-                <div>
-                  <p className="text-[10px] font-mono text-bone/30 uppercase tracking-widest mb-3">
-                    Seating
-                  </p>
-                  <div className="flex gap-2 flex-wrap">
-                    {SEAT_FILTERS.map((s) => (
-                      <button
-                        key={s}
-                        onClick={() => setSeatFilter(s)}
-                        className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wide border transition-all duration-200 ${
-                          seatFilter === s
-                            ? "bg-gold text-ink border-gold"
-                            : "text-bone/50 border-bone/10 hover:border-bone/30 hover:text-bone"
-                        }`}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Bento Grid — first card featured (lg:col-span-2) */}
-        {filtered.length === 0 ? (
-          <div className="text-center py-20 text-bone/30 font-mono">
-            No vehicles match the selected filters.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {filtered.map((car, i) => (
-              <div key={car.id} className={i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}>
-                <VehicleCard vehicle={car} type="car" index={i} featured={i === 0} />
-              </div>
-            ))}
-          </div>
-        )}
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SEDAN_CARS.map((car, i) => (
+            <VehicleCard key={car.id} vehicle={car} type="car" index={i} featured={false} />
+          ))}
+        </div>
       </div>
     </div>
   );

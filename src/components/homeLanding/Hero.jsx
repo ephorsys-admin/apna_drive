@@ -25,9 +25,16 @@ const RevealWord = ({ word, delay = 0, color }) => (
 
 /* ─── Ticker tape items ─── */
 const TICKER = [
-  "SELF-DRIVE",  "BHUBANESWAR",  "KIIT",  "HATCHBACKS",
-  "SEDANS",  "SUVs",  "BIKES",  "12H · 24H PLANS",
-  "DOORSTEP PICKUP",  "CLEAN & INSURED",
+  "SELF-DRIVE", "BHUBANESWAR", "KIIT", "HATCHBACKS",
+  "SEDANS", "SUVs", "BIKES", "12H · 24H PLANS",
+  "DOORSTEP PICKUP", "CLEAN & INSURED",
+];
+
+const STATS = [
+  { value: "500+", label: "Happy Customers" },
+  { value: "20+", label: "Verified Vehicles" },
+  { value: "4.9★", label: "Avg. User Rating" },
+  { value: "24/7", label: "Local Support" },
 ];
 
 const Hero = () => {
@@ -37,7 +44,7 @@ const Hero = () => {
   const [videoReady, setVideoReady] = useState(false);
   const [startAnim, setStartAnim] = useState(false);
 
-  /* Parallax — driven by Lenis's virtual scroll position, not native scrollY */
+  /* Parallax — driven by Lenis's virtual scroll position */
   const rawY = useMotionValue(0);
   const smoothY = useSpring(rawY, { stiffness: 90, damping: 28, mass: 0.4 });
 
@@ -59,8 +66,7 @@ const Hero = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-ink"
-      style={{ height: "100svh", overflow: "hidden" }}
+      className="relative bg-white min-h-[100svh] lg:min-h-screen pt-24 pb-14 sm:pt-28 sm:pb-20 md:pt-32 lg:pt-36 lg:pb-10 flex flex-col justify-center overflow-hidden"
       aria-label="Hero — Apna Drive"
     >
       {/* ═══ VIDEO + PARALLAX ═══ */}
@@ -80,7 +86,7 @@ const Hero = () => {
           style={{
             opacity: videoReady ? 1 : 0,
             transition: "opacity 1.2s ease",
-            filter: "brightness(0.42) saturate(1.1)",
+            filter: "brightness(0.35) saturate(1.2)",
             transform: "scale(1.06)",
             transformOrigin: "center center",
           }}
@@ -90,67 +96,33 @@ const Hero = () => {
       </motion.div>
 
       {/* ═══ CINEMATIC VIGNETTE ═══ */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: [
-            "linear-gradient(to right,  rgba(10,10,10,0.97) 0%,  rgba(10,10,10,0.72) 52%, rgba(10,10,10,0.12) 100%)",
-            "linear-gradient(to top,    rgba(10,10,10,0.98) 0%,  transparent 32%)",
-            "linear-gradient(to bottom, rgba(10,10,10,0.65) 0%,  transparent 22%)",
-          ].join(", "),
-        }}
-      />
-
-      {/* ═══ THIN GOLD RULE — left edge ═══ */}
-      <div
-        className="absolute left-0 top-0 bottom-0 z-10 w-px pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, var(--gold), transparent)" }}
-      />
+      <div className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* ═══ MAIN CONTENT ═══ */}
-      <div className="relative z-10 h-full flex flex-col justify-center max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 lg:px-14 flex flex-col justify-center my-auto">
 
-        {/* ─── Top eyebrow ─── */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={startAnim ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="flex items-center gap-3 mb-7"
-        >
-          <span className="w-8 h-px bg-gold" />
-          <span
-            className="text-gold text-[11px] font-mono uppercase tracking-[0.3em]"
-          >
-            Apna Drive · Est. 2022 · Bhubaneswar
-          </span>
-        </motion.div>
-
-        {/* ─── Giant headline ─── */}
+        {/* ─── Responsive Headline ─── */}
         <div
-          className="overflow-hidden mb-2"
+          className="mb-3 sm:mb-5 md:mb-6 max-w-full sm:max-w-xl md:max-w-2xl lg:max-w-5xl mt-9"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            fontSize: "clamp(4rem, 11.5vw, 11rem)",
-            lineHeight: 0.88,
+            fontSize: "clamp(2.4rem, 11vw, 5rem)",
+            lineHeight: 0.95,
             letterSpacing: "0.01em",
           }}
         >
-          <div className="overflow-hidden">
-            <RevealWord word="Best" delay={0.2} />
-            {" "}
-            <RevealWord word="Self" delay={0.28} />
-            {" "}
-            <RevealWord word="Drive" delay={0.36} />
+          <div className="overflow-hidden flex flex-wrap gap-x-2 sm:gap-x-3 gap-y-1">
+            <RevealWord word="ODISHA'S" delay={0.2} color="#ffffff" />
+            <RevealWord word="BEST" delay={0.28} color="#ffffff" />
+            <RevealWord word="SELF" delay={0.36} color="#ffffff" />
           </div>
-          <div className="overflow-hidden">
-            <RevealWord word="Car" delay={0.44} color="var(--gold)" />
-            {" "}
-            <RevealWord word="&" delay={0.50} color="var(--gold-dim)" />
-            {" "}
-            <RevealWord word="Bike" delay={0.56} color="var(--gold)" />
+          <div className="overflow-hidden flex flex-wrap gap-x-2 sm:gap-x-3 gap-y-1 my-0.5 sm:my-1">
+            <RevealWord word="DRIVE" delay={0.44} color="var(--brand-gold)" />
+            <RevealWord word="&amp;" delay={0.50} color="var(--brand-lime)" />
+            <RevealWord word="CAR " delay={0.56} color="var(--brand-cyan)" />
           </div>
-          <div className="overflow-hidden">
-            <RevealWord word="Rental" delay={0.64} />
+          <div className="overflow-hidden flex flex-wrap gap-x-2 sm:gap-x-3 gap-y-1">
+            <RevealWord word="Rental" delay={0.64} color="#ffffff" />
           </div>
         </div>
 
@@ -159,16 +131,16 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={startAnim ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.85 }}
-          className="mb-10 pl-1"
+          className="mb-6 sm:mb-8"
         >
-          <span
-            className="text-bone/50 text-base sm:text-lg font-light leading-relaxed max-w-lg block"
+          <p
+            className="text-white text-sm sm:text-xs md:text-lg lg:text-md font-medium leading-relaxed max-w-full sm:max-w-md md:max-w-xl"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
-            Premium fleet near KIIT. 12h &amp; 24h plans.
+            Premium self-drive cars & bikes across Odisha.
             <br className="hidden sm:block" />
-            WhatsApp booking in under 5 minutes.
-          </span>
+            Flexible 12h, 24h & monthly rentals with instant WhatsApp booking and doorstep delivery.
+          </p>
         </motion.div>
 
         {/* ─── CTAs ─── */}
@@ -176,33 +148,31 @@ const Hero = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={startAnim ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 1.0 }}
-          className="flex flex-wrap items-center gap-4 mb-12"
+          className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-8 sm:mb-10 w-full"
         >
           {/* Primary */}
           <button
             onClick={() => navigate("/cars")}
-            className="group relative flex items-center gap-3 bg-bone text-ink font-bold text-sm uppercase tracking-widest px-8 py-4 overflow-hidden transition-all duration-300 hover:bg-gold"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+            className="btn-primary py-3.5 sm:py-4 px-6 sm:px-8 text-sm uppercase tracking-wider font-bold rounded-xl shadow-brand-gold-glow flex items-center justify-center gap-2 w-full sm:w-auto"
             id="hero-explore-cars"
           >
-            <span className="relative z-10">Explore Fleet</span>
+            <span>Explore Fleet</span>
             <ChevronRight
-              size={15}
-              className="relative z-10 group-hover:translate-x-1 transition-transform duration-200"
+              size={16}
+              className="group-hover:translate-x-1 transition-transform duration-200"
             />
           </button>
 
           {/* WhatsApp */}
           <a
-            href="https://wa.me/919658041110?text=Hi%2C%20I%27d%20like%20to%20rent%20a%20vehicle."
+            href="https://wa.me/9827474611?text=Hi%2C%20I%27d%20like%20to%20rent%20a%20vehicle."
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 border border-wa/50 text-wa font-bold text-sm uppercase tracking-widest px-8 py-4 hover:bg-wa hover:text-white transition-all duration-300"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+            className="btn-whatsapp py-3.5 sm:py-4 px-6 sm:px-8 text-sm uppercase tracking-wider font-bold rounded-xl shadow-lg inline-flex items-center justify-center gap-2 w-full sm:w-auto"
             id="hero-whatsapp-cta"
           >
             <WAIcon />
-            Book on WhatsApp
+            <span>Book on WhatsApp</span>
           </a>
         </motion.div>
 
@@ -211,22 +181,17 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={startAnim ? { opacity: 1 } : {}}
           transition={{ duration: 0.7, delay: 1.25 }}
-          className="flex flex-wrap gap-x-10 gap-y-4"
+          className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 sm:gap-x-10 gap-y-4 sm:gap-y-4 pt-4 sm:pt-2 border-t border-black/10 max-w-full sm:max-w-3xl"
         >
-          {[
-            { value: "500+", label: "Happy Customers" },
-            { value: "20+",  label: "Vehicles" },
-            { value: "4.9★", label: "Avg. Rating" },
-            { value: "24/7", label: "Support" },
-          ].map((s) => (
+          {STATS.map((s) => (
             <div key={s.label} className="flex flex-col">
               <span
-                className="text-gold leading-none text-3xl sm:text-4xl"
+                className="text-drive-gradient font-bold leading-none text-2xl sm:text-3xl md:text-4xl"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 {s.value}
               </span>
-              <span className="text-bone/30 text-[10px] font-mono uppercase tracking-widest mt-1">
+              <span className="text-white/70 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest mt-1 font-medium">
                 {s.label}
               </span>
             </div>
@@ -234,39 +199,22 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* ═══ SCROLL INDICATOR (bottom centre) ═══ */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={startAnim ? { opacity: 1 } : {}}
-        transition={{ delay: 1.6, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-        aria-hidden="true"
-      >
-        <span className="text-bone/20 text-[10px] font-mono uppercase tracking-[0.25em]">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-        >
-          <ArrowDown size={14} className="text-bone/20" />
-        </motion.div>
-      </motion.div>
-
       {/* ═══ TICKER TAPE ═══ */}
       <div
-        className="absolute bottom-0 left-0 right-0 z-10 border-t"
-        style={{ borderColor: "rgba(232,226,213,0.05)", height: 40, overflow: "hidden", background: "rgba(10,10,10,0.85)" }}
+        className="relative z-10 border-t border-black/10 mt-20 sm:mt-12"
+        style={{ height: 36, overflow: "hidden",}}
         aria-hidden="true"
       >
         <div
-          className="flex items-center h-full"
+          className="flex items-center h-full sm:h-[42px]"
           style={{ animation: "heroMarquee 32s linear infinite", whiteSpace: "nowrap" }}
         >
           {[...TICKER, ...TICKER, ...TICKER].map((item, i) => (
             <span key={i} className="inline-flex items-center">
-              <span className="text-[10px] font-mono text-bone/25 uppercase tracking-[0.25em] px-6">
+              <span className="text-[10px] sm:text-[11px] font-mono text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] px-4 sm:px-6">
                 {item}
               </span>
-              <span className="text-gold/20 text-[8px]">◆</span>
+              <span className="text-brand-gold text-[10px]">◆</span>
             </span>
           ))}
         </div>

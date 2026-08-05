@@ -34,9 +34,9 @@ const TESTIMONIALS = [
 ];
 
 const StarRating = ({ count = 5 }) => (
-  <div className="flex gap-0.5">
+  <div className="flex gap-1">
     {Array.from({ length: count }).map((_, i) => (
-      <Star key={i} size={12} fill="var(--gold)" className="text-gold" />
+      <Star key={i} size={14} fill="#F59E0B" className="text-brand-gold" />
     ))}
   </div>
 );
@@ -48,94 +48,95 @@ const Feedback = () => {
   return (
     <section
       ref={ref}
-      className="bg-ash py-20 sm:py-28 border-t border-bone/5"
+      className="bg-slate-50 py-20 sm:py-18 border-t border-slate-200 relative overflow-hidden text-slate-900"
       aria-labelledby="reviews-heading"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-bone/5 pb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between  border-b border-slate-200 gap-4">
           <div>
-            <span className="section-eyebrow block mb-3">◈ Customer Reviews</span>
+        
+             <span className="section-eyebrow block mb-3">Verified Customer Reviews</span>
             <h2
               id="reviews-heading"
-              className="text-bone leading-none"
+              className="text-black leading-none font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
                 letterSpacing: "0.01em",
               }}
             >
-              What Renters Say
+              What Renters <span className="text-drive-gradient">Say</span>
             </h2>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 bg-white border border-slate-200 px-5 py-3 rounded-2xl shadow-sm">
             <span
-              className="text-5xl sm:text-6xl text-gold leading-none"
+              className="text-5xl sm:text-6xl text-drive-gradient font-bold leading-none"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               4.9
             </span>
             <div>
               <StarRating />
-              <span className="text-[11px] text-bone/30 font-mono uppercase tracking-widest block mt-1">
-                128+ reviews
+              <span className="text-xs text-slate-500 font-mono uppercase tracking-widest block mt-1 font-bold">
+                128+ Verified Reviews
               </span>
             </div>
           </div>
         </div>
 
         {/* Asymmetric bento: 1 large + 3 stacked */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-5">
           {/* LARGE CARD */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="bg-carbon border border-bone/5 p-8 sm:p-10 flex flex-col justify-between min-h-[280px]"
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 flex flex-col justify-between min-h-[300px] shadow-md hover:border-brand-navy/30 transition-all duration-300"
           >
             <div>
               <StarRating count={TESTIMONIALS[0].rating} />
               <blockquote
-                className="mt-5 text-bone/80 text-xl sm:text-2xl leading-snug font-medium"
+                className="mt-6 text-slate-800 text-xl sm:text-2xl leading-relaxed font-semibold"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
                 "{TESTIMONIALS[0].text}"
               </blockquote>
             </div>
-            <div className="flex items-center justify-between mt-8">
+            <div className="flex items-center justify-between mt-8 pt-6 border-t border-slate-200">
               <div>
-                <p className="text-bone font-semibold text-sm">{TESTIMONIALS[0].name}</p>
-                <p className="text-bone/30 text-xs font-mono">{TESTIMONIALS[0].role}</p>
+                <p className="text-slate-900 font-extrabold text-base">{TESTIMONIALS[0].name}</p>
+                <p className="text-brand-navy text-xs font-mono font-bold">{TESTIMONIALS[0].role}</p>
               </div>
-              <span className="text-bone/20 font-mono text-xs">{TESTIMONIALS[0].date}</span>
+              <span className="text-slate-500 font-mono text-xs font-medium">{TESTIMONIALS[0].date}</span>
             </div>
           </motion.div>
 
           {/* RIGHT STACK */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {TESTIMONIALS.slice(1).map((t, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: 20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.15 + i * 0.1, duration: 0.6, ease: "easeOut" }}
-                className="bg-slate border border-bone/5 p-5 sm:p-6 flex flex-col justify-between"
+                transition={{ delay: 0.15 + i * 0.1, duration: 0.5, ease: "easeOut" }}
+                className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between hover:border-brand-navy/30 transition-all duration-300 shadow-sm"
               >
                 <div>
                   <StarRating count={t.rating} />
                   <p
-                    className="mt-3 text-bone/60 text-sm leading-relaxed"
+                    className="mt-3 text-slate-700 text-sm leading-relaxed font-medium"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
                     "{t.text}"
                   </p>
                 </div>
-                <div className="flex items-center justify-between mt-4">
+                <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-200">
                   <div>
-                    <p className="text-bone font-semibold text-xs">{t.name}</p>
-                    <p className="text-bone/30 text-[10px] font-mono">{t.role}</p>
+                    <p className="text-slate-900 font-bold text-xs">{t.name}</p>
+                    <p className="text-brand-navy text-[10px] font-mono font-bold">{t.role}</p>
                   </div>
-                  <span className="text-bone/20 font-mono text-[10px]">{t.date}</span>
+                  <span className="text-slate-500 font-mono text-[10px] font-medium">{t.date}</span>
                 </div>
               </motion.div>
             ))}
@@ -147,3 +148,5 @@ const Feedback = () => {
 };
 
 export default Feedback;
+
+

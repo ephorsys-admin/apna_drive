@@ -16,18 +16,18 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="Best Self-Drive Car & Bike Rental in KIIT Bhubaneswar — Apna Drive"
+        title=" Apna Drive Best Self-Drive Car & Bike Rental in KIIT Bhubaneswar"
         description="Book self-drive car & bike rentals near KIIT, Bhubaneswar with Apna Drive. Hatchbacks, sedans, SUVs & bikes — 12h/24h plans, WhatsApp booking, doorstep delivery."
-        url="https://rentridecar.com/"
-        canonical="https://rentridecar.com/"
+        url="https://apnadrive.com/"
+        canonical="https://apnadrive.com/"
         keywords="car rental bhubaneswar, self drive car rental, rent car bhubaneswar, bike rental bhubaneswar, KIIT car rental"
         schemaType="homepage"
       />
       {/* Hero renders its own entrance animations — no wrapper needed */}
       <Hero />
 
-      <HomeAbout />
       <BookingBar />
+      <HomeAbout />
       <CarSliding />
       <Features />
       <TrustedBrands />

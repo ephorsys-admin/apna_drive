@@ -30,7 +30,7 @@ function Layout() {
             <HelmetProvider>
                 <ScrollToTop />
                 <Navbar isOther={true} />
-                <main className='min-h-[100vh] overflow-x-hidden'>
+                <main className='min-h-screen bg-brand-dark text-slate-100 overflow-x-hidden'>
                     <Outlet />
                 </main>
                 <Footer />
@@ -43,4 +43,5 @@ function Layout() {
     return  <LenisProvider>{content}</LenisProvider>;
 }
 
-export default Layout
+export default Layout;
+

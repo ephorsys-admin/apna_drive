@@ -74,41 +74,86 @@ const FAQ_CATEGORIES = [
   },
 ];
 
-const AccordionItem = ({ q, a, isOpen, onToggle, index }) => {
+/* =========================================================
+   ACCORDION ITEM
+========================================================= */
+
+const AccordionItem = ({
+  q,
+  a,
+  isOpen,
+  onToggle,
+  index,
+}) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+
+  const inView = useInView(ref, {
+    once: true,
+    margin: "-40px",
+  });
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 12 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.05, duration: 0.4 }}
+      transition={{
+        delay: index * 0.05,
+        duration: 0.4,
+      }}
       className="accordion-item"
     >
       <button
-        className="accordion-trigger"
+        type="button"
+        className="accordion-trigger group text-left"
         onClick={onToggle}
         aria-expanded={isOpen}
       >
-        <span className="pr-6 text-left text-base">{q}</span>
         <span
-          className="flex-shrink-0 w-5 h-5 border border-bone/10 flex items-center justify-center"
-          style={{ color: isOpen ? "var(--gold)" : "var(--bone-dim)" }}
+          className={`pr-6 font-bold text-base transition-colors ${
+            isOpen
+              ? "text-brand-gold"
+              : "text-black group-hover:text-drive-gradient"
+          }`}
         >
-          {isOpen ? <Minus size={11} /> : <Plus size={11} />}
+          {q}
+        </span>
+
+        <span
+          className={`flex-shrink-0 w-7 h-7 rounded-lg border border-black/10 flex items-center justify-center transition-all duration-200 ${
+            isOpen
+              ? "bg-brand-gold/10 border-brand-gold text-brand-gold"
+              : "bg-brand-card text-slate-400 group-hover:border-drive-gradient group-hover:text-drive-gradient"
+          }`}
+        >
+          {isOpen ? <Minus size={13} /> : <Plus size={13} />}
         </span>
       </button>
+
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.32, ease: [0.04, 0.62, 0.23, 0.98] }}
-            style={{ overflow: "hidden" }}
+            initial={{
+              height: 0,
+              opacity: 0,
+            }}
+            animate={{
+              height: "auto",
+              opacity: 1,
+            }}
+            exit={{
+              height: 0,
+              opacity: 0,
+            }}
+            transition={{
+              duration: 0.3,
+              ease: [0.04, 0.62, 0.23, 0.98],
+            }}
+            style={{
+              overflow: "hidden",
+            }}
           >
-            <p className="pb-6 text-sm text-bone/50 leading-relaxed max-w-2xl">
+            <p className="pb-6 text-sm text-gray-700 leading-relaxed max-w-2xl font-normal">
               {a}
             </p>
           </motion.div>
@@ -118,28 +163,48 @@ const AccordionItem = ({ q, a, isOpen, onToggle, index }) => {
   );
 };
 
+/* =========================================================
+   FAQ PAGE
+========================================================= */
+
 const FAQPage = () => {
   const [openKey, setOpenKey] = useState(null);
 
-  const toggle = (key) => setOpenKey(openKey === key ? null : key);
+  const toggle = (key) => {
+    setOpenKey((currentKey) =>
+      currentKey === key ? null : key
+    );
+  };
 
   return (
     <>
+      {/* =====================================================
+          SEO
+      ===================================================== */}
+
       <SEO
         title="FAQ — Apna Drive Self-Drive Rentals Bhubaneswar"
         description="Frequently asked questions about Apna Drive car and bike rentals in Bhubaneswar. Documents required, pricing, booking process, and more."
-        url="https://rentridecar.com/faq"
-        canonical="https://rentridecar.com/faq"
+        url="https://apnadrive.com/faq"
+        canonical="https://apnadrive.com/faq"
         keywords="car rental faq bhubaneswar, self drive rental questions, apna drive help"
       />
 
-      <div className="bg-ink min-h-screen pt-[var(--nav-height,72px)]">
-        {/* ── HERO ── */}
-        <div className="border-b border-bone/5 py-16 sm:py-24">
+      <div className="bg-white min-h-screen pt-[var(--nav-height,72px)] text-slate-900">
+
+        {/* =====================================================
+            HERO
+        ===================================================== */}
+
+        <div className="border-b border-black/10 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-            <span className="section-eyebrow block mb-4">◈ Help Center</span>
+
+            <span className="section-eyebrow block mb-4">
+              ◈ Help Center
+            </span>
+
             <h1
-              className="text-bone leading-none mb-4"
+              className="text-black leading-none mb-4 font-bold"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(3rem, 7vw, 6rem)",
@@ -148,98 +213,134 @@ const FAQPage = () => {
             >
               Frequently Asked
               <br />
-              <span style={{ color: "var(--gold)" }}>Questions</span>
+
+              <span className="text-drive-gradient">
+                Questions
+              </span>
             </h1>
-            <p className="text-bone/40 text-base max-w-xl leading-relaxed">
+
+           <p className="text-black/80 text-sm sm:text-base max-w-lg font-medium">
               Everything you need to know before renting a car or bike with
               Apna Drive in Bhubaneswar.
             </p>
+
           </div>
         </div>
 
-        {/* ── MAIN — Two Column ── */}
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 lg:gap-16">
+        {/* =====================================================
+            MAIN — TWO COLUMN
+        ===================================================== */}
+{/* =====================================================
+    MAIN — TWO COLUMN
+===================================================== */}
 
-          {/* Left — Accordion categories */}
-          <div className="space-y-12">
-            {FAQ_CATEGORIES.map((cat, catIdx) => (
-              <div key={catIdx}>
-                <h2
-                  className="text-[11px] font-mono text-gold uppercase tracking-widest mb-6"
-                >
-                  {cat.category}
-                </h2>
-                <div>
-                  {cat.items.map((item, itemIdx) => {
-                    const key = `${catIdx}-${itemIdx}`;
-                    return (
-                      <AccordionItem
-                        key={key}
-                        q={item.q}
-                        a={item.a}
-                        isOpen={openKey === key}
-                        onToggle={() => toggle(key)}
-                        index={itemIdx}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
+<div
+  className="
+    max-w-[1400px]
+    mx-auto
+    px-5
+    sm:px-8
+    lg:px-12
+    py-16
 
-          {/* Right — Sticky contact card */}
-          <div className="lg:sticky lg:top-24 self-start space-y-4">
-            <div className="bg-ash border border-bone/5 p-6">
-              <h3
-                className="text-bone text-xl mb-1"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
-              >
-                Still Have Questions?
-              </h3>
-              <p className="text-bone/40 text-sm mb-6 leading-relaxed">
-                Our team responds on WhatsApp within minutes.
-              </p>
+    grid
+    grid-cols-1
+    lg:grid-cols-[1fr_340px]
 
-              <a
-                href="https://wa.me/919658041110"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp text-sm py-3.5 mb-3"
-                style={{ borderRadius: 0 }}
-              >
-                <MessageCircle size={15} />
-                Chat on WhatsApp
-              </a>
+    items-start
 
-              <a href="tel:+919658041110" className="w-full block">
-                <button className="w-full btn-outline text-sm py-3 flex items-center justify-center gap-2">
-                  <Phone size={13} />
-                  +91 9658 041110
-                </button>
-              </a>
-            </div>
+    gap-10
+    lg:gap-16
+  "
+>
 
-            {/* Quick facts */}
-            <div className="bg-ash border border-bone/5 p-5">
-              <p className="text-[10px] font-mono text-bone/25 uppercase tracking-widest mb-4">
-                Quick Facts
-              </p>
-              {[
-                ["Minimum rental", "12 hours"],
-                ["Fuel policy", "Not included"],
-                ["Deposit", "Refundable"],
-                ["Support", "24/7 WhatsApp"],
-                ["Age limit", "18+ years"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between py-2.5 border-b border-bone/5 last:border-0">
-                  <span className="text-xs text-bone/30 font-mono">{k}</span>
-                  <span className="text-xs text-bone/60 font-semibold">{v}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+  {/* LEFT — ACCORDION CATEGORIES */}
+  <div className="space-y-12">
+    {FAQ_CATEGORIES.map((cat, catIdx) => (
+      <div key={catIdx}>
+        <h2 className="text-xs font-mono text-drive-gradient uppercase tracking-widest mb-6 font-semibold">
+          {cat.category}
+        </h2>
+        <div>
+          {cat.items.map((item, itemIdx) => {
+            const key = `${catIdx}-${itemIdx}`;
+            return (
+              <AccordionItem
+                key={key}
+                q={item.q}
+                a={item.a}
+                isOpen={openKey === key}
+                onToggle={() => toggle(key)}
+                index={itemIdx}
+              />
+            );
+          })}
         </div>
+      </div>
+    ))}
+  </div>
+
+  {/* RIGHT — STICKY CONTACT CARD */}
+  <div
+    className="
+      lg:sticky
+      lg:top-24
+      space-y-5
+    "
+    style={{ alignSelf: "start" }}
+  >
+    {/* CONTACT CARD */}
+    <div className="bg-[#f8fafc] border border-slate-200 p-6 rounded-2xl shadow-brand-card">
+      <h3
+        className="text-black text-2xl mb-1 font-bold"
+        style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
+      >
+        Still Have Questions?
+      </h3>
+      <p className="text-gray-600 text-sm mb-6 leading-relaxed">
+        Our team responds on WhatsApp within minutes.
+      </p>
+      <a
+        href="https://wa.me/919827474611"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-whatsapp text-sm py-3.5 mb-3 rounded-xl font-bold shadow-md"
+      >
+        <MessageCircle size={16} />
+        Chat on WhatsApp
+      </a>
+      <a href="tel:+919827474611" className="w-full block group">
+        <button
+          type="button"
+          className="w-full text-black hover:border-drive-gradient border border-black transition-colors text-sm py-3 rounded-xl flex items-center justify-center gap-2 font-semibold group"
+        >
+          <Phone size={14} className="text-black hover:text-drive-gradient transition-colors" />
+          <span className="text-black group-hover:text-drive-gradient">+91 9827474611
+</span>
+        </button>
+      </a>
+    </div>
+
+    {/* QUICK FACTS */}
+    <div className="bg-[#f8fafc] border border-slate-200 p-5 rounded-2xl shadow-brand-card">
+      <p className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-4 font-semibold">
+        Quick Facts
+      </p>
+      {[
+        ["Minimum rental", "12 hours"],
+        ["Fuel policy", "Not included"],
+        ["Deposit", "Refundable"],
+        ["Support", "24/7 WhatsApp"],
+        ["Age limit", "18+ years"],
+      ].map(([k, v]) => (
+        <div key={k} className="flex justify-between py-2.5 border-b border-slate-200 last:border-0">
+          <span className="text-xs text-slate-500 font-mono font-medium">{k}</span>
+          <span className="text-xs text-black font-bold">{v}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
       </div>
     </>
   );

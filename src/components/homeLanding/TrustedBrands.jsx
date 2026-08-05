@@ -1,25 +1,44 @@
 import React from "react";
 
+
 const BRANDS = [
-  "Maruti Suzuki",
-  "Hyundai",
-  "Tata Motors",
-  "Mahindra",
-  "Kia",
-  "Royal Enfield",
-  "Bajaj",
-  "TVS",
-  "Honda",
-  "Toyota",
+  {
+    name: "Maruti Suzuki",
+    logo: "https://cdn.simpleicons.org/suzuki/0F766E",
+  },
+  {
+    name: "Hyundai",
+    logo: "https://cdn.simpleicons.org/hyundai/0F766E",
+  },
+  {
+    name: "Tata Motors",
+    logo: "https://cdn.simpleicons.org/tata/0F766E",
+  },
+  
+
+  {
+    name: "Kia",
+    logo: "https://cdn.simpleicons.org/kia/0F766E",
+  },
+
+
+
+  {
+    name: "Honda",
+    logo: "https://cdn.simpleicons.org/honda/0F766E",
+  },
+  {
+    name: "Toyota",
+    logo: "https://cdn.simpleicons.org/toyota/0F766E",
+  },
 ];
 
 const TrustedBrands = () => {
-  // Duplicate for seamless loop
   const items = [...BRANDS, ...BRANDS, ...BRANDS];
 
   return (
     <section
-      className="bg-ash border-y border-bone/5 py-6 overflow-hidden"
+      className="bg-slate-100 border-y border-slate-300 py-6 overflow-hidden relative"
       aria-label="Vehicle brands we offer"
     >
       <div className="relative flex overflow-hidden">
@@ -27,14 +46,14 @@ const TrustedBrands = () => {
         <div
           className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
           style={{
-            background: "linear-gradient(to right, #111111, transparent)",
+            background: "linear-gradient(to right, #F1F5F9, transparent)",
           }}
         />
         {/* Right fade */}
         <div
           className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
           style={{
-            background: "linear-gradient(to left, #111111, transparent)",
+            background: "linear-gradient(to left, #F1F5F9, transparent)",
           }}
         />
 
@@ -47,14 +66,16 @@ const TrustedBrands = () => {
           {items.map((brand, i) => (
             <div
               key={i}
-              className="flex items-center gap-4 flex-shrink-0 px-6"
+              className="flex items-center gap-5 flex-shrink-0 px-8"
             >
-              <span
-                className="text-[11px] font-mono text-bone/25 uppercase tracking-[0.2em] whitespace-nowrap"
-              >
-                {brand}
-              </span>
-              <span className="text-gold/20 text-xs">◈</span>
+             <img
+  src={brand.logo}
+  alt={brand.name}
+  title={brand.name}
+  className="h-8 sm:h-9 w-auto object-contain text-black opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+  loading="lazy"
+/>
+              <span className="text-brand-navy text-xs font-bold">◈</span>
             </div>
           ))}
         </div>

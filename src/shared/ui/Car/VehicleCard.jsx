@@ -35,7 +35,7 @@ const VehicleCard = ({
   const setMode = onPriceModeChange || setLocalMode;
 
   const price = mode === "12h" ? vehicle.price12h : vehicle.price24h;
-  const phoneNumber = "919658041110";
+  const phoneNumber = "919827474611";
 
   const handleWhatsApp = (e) => {
     e.stopPropagation();
@@ -74,8 +74,8 @@ Please confirm availability. Thank you!`;
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.07, ease: "easeOut" }}
-      className="vehicle-card flex flex-col group cursor-pointer"
+      transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
+      className="vehicle-card h-full flex flex-col group cursor-pointer bg-brand-card border border-black/10 rounded-2xl shadow-brand-card hover:border-brand-cyan/40 hover:shadow-brand-glow transition-all duration-300"
       onClick={handleCardClick}
       role={type === "car" ? "link" : undefined}
       tabIndex={type === "car" ? 0 : undefined}
@@ -84,7 +84,7 @@ Please confirm availability. Thank you!`;
     >
       {/* ── IMAGE ── */}
       <div
-        className="vehicle-card-image"
+        className="vehicle-card-image rounded-t-2xl relative overflow-hidden"
         style={{ height: featured ? "280px" : "200px" }}
       >
         {/* Skeleton */}
@@ -104,61 +104,63 @@ Please confirm availability. Thank you!`;
 
         {/* Seater badge */}
         {vehicle.seater && (
-          <span className="absolute top-3 left-3 bg-ink/80 backdrop-blur-sm text-bone/80 text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 border border-bone/10">
-            <Users size={9} className="inline mr-1 mb-px" />
+          <span className="absolute top-3 left-3 bg-white/85 backdrop-blur-md text-slate-700 text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-lg border border-black/10 shadow-sm z-10">
+            <Users size={11} className="inline mr-1 mb-px text-brand-cyan" />
             {vehicle.seater}
           </span>
         )}
 
-        {/* Price mode toggle — sits over image */}
-        <div className="absolute bottom-3 right-3 flex gap-1" onClick={(e) => e.stopPropagation()}>
-          <button
-            onClick={() => setMode("12h")}
-            className={`px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider transition-all duration-200 border ${
-              mode === "12h"
-                ? "bg-gold text-ink border-gold"
-                : "bg-ink/70 text-bone/60 border-bone/10 hover:border-bone/30 hover:text-bone"
-            }`}
-          >
-            12h
-          </button>
-          <button
-            onClick={() => setMode("24h")}
-            className={`px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider transition-all duration-200 border ${
-              mode === "24h"
-                ? "bg-gold text-ink border-gold"
-                : "bg-ink/70 text-bone/60 border-bone/10 hover:border-bone/30 hover:text-bone"
-            }`}
-          >
-            24h
-          </button>
-        </div>
-
         {/* Hover overlay */}
-        <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/30 transition-colors duration-500" />
+        <div className="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/20 transition-colors duration-500" />
       </div>
 
       {/* ── CONTENT ── */}
-      <div className="flex flex-col flex-1 p-4">
-        {/* Name */}
-        <h3
-          className="text-bone font-semibold text-base mb-2 leading-tight group-hover:text-gold transition-colors duration-200"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
-        >
-          {vehicle.name}
-        </h3>
+      <div className="flex flex-col flex-1 p-5">
+        {/* Name & Toggle Wrapper */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+          <h3
+            className="text-black font-bold text-lg leading-tight group-hover:text-brand-gold transition-colors duration-200 flex-1"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            {vehicle.name}
+          </h3>
+
+          {/* Price mode toggle */}
+          <div className="flex gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setMode("12h")}
+              className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
+                mode === "12h"
+                  ? "bg-drive-gradient text-white border-transparent shadow-brand-gold-glow"
+                  : "bg-white border border-slate-200 text-slate-700 hover:border-brand-cyan/40 hover:text-black"
+              }`}
+            >
+              12h
+            </button>
+            <button
+              onClick={() => setMode("24h")}
+              className={`px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 rounded-lg border ${
+                mode === "24h"
+                  ? "bg-drive-gradient text-white border-transparent shadow-brand-gold-glow"
+                  : "bg-white border border-slate-200 text-slate-700 hover:border-brand-cyan/40 hover:text-black"
+              }`}
+            >
+              24h
+            </button>
+          </div>
+        </div>
 
         {/* Specs row */}
         <div className="flex items-center gap-3 mb-3">
           {vehicle.transmission && (
-            <span className="flex items-center gap-1 text-[11px] text-bone/40 font-mono uppercase tracking-wide">
-              <Settings size={9} />
+            <span className="flex items-center gap-1 text-xs text-slate-400 font-mono font-medium">
+              <Settings size={12} className="text-brand-cyan" />
               {vehicle.transmission}
             </span>
           )}
           {vehicle.fuel && (
-            <span className="flex items-center gap-1 text-[11px] text-bone/40 font-mono uppercase tracking-wide">
-              <Fuel size={9} />
+            <span className="flex items-center gap-1 text-xs text-slate-400 font-mono font-medium">
+              <Fuel size={12} className="text-brand-lime" />
               {vehicle.fuel}
             </span>
           )}
@@ -166,17 +168,17 @@ Please confirm availability. Thank you!`;
 
         {/* Features (show first 3 only) */}
         {vehicle.features && vehicle.features.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-3">
+          <div className="flex flex-wrap gap-1.5 mb-4">
             {vehicle.features.slice(0, 3).map((f, i) => (
               <span
                 key={i}
-                className="text-[10px] text-bone/40 bg-bone/5 border border-bone/5 px-2 py-0.5 font-mono"
+                className="text-[10px] text-slate-300 bg-white/5 border border-black/10 px-2.5 py-0.5 rounded-md font-mono"
               >
                 {f}
               </span>
             ))}
             {vehicle.features.length > 3 && (
-              <span className="text-[10px] text-bone/30 px-1 font-mono">
+              <span className="text-[10px] text-slate-400 px-1 font-mono">
                 +{vehicle.features.length - 3}
               </span>
             )}
@@ -184,33 +186,33 @@ Please confirm availability. Thank you!`;
         )}
 
         {/* Price + CTA */}
-        <div className="mt-auto pt-3 border-t border-bone/5">
-          <div className="flex items-center justify-between mb-3">
+        <div className="mt-auto pt-4 border-t border-black/10">
+          <div className="flex items-center justify-between mb-3.5">
             <div>
-              <span className="text-[10px] text-bone/30 font-mono uppercase tracking-widest">
-                From
+              <span className="text-[10px] text-slate-400 font-mono uppercase tracking-widest block font-medium">
+                Rental Price
               </span>
               <div className="flex items-baseline gap-1">
                 <span
-                  className="text-2xl font-display text-bone"
+                  className="text-2xl font-bold font-display text-drive-gradient"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   ₹{price?.toLocaleString("en-IN")}
                 </span>
-                <span className="text-xs text-bone/40 font-mono">/{mode}</span>
+                <span className="text-xs text-slate-400 font-mono font-medium">/{mode}</span>
               </div>
             </div>
 
             {type === "car" && (
               <button
-                className="w-8 h-8 border border-bone/10 flex items-center justify-center group-hover:border-gold/40 group-hover:bg-gold/5 transition-all duration-200"
+                className="w-9 h-9 rounded-xl border border-black/10 bg-white/5 flex items-center justify-center group-hover:border-brand-cyan group-hover:bg-brand-cyan/10 transition-all duration-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleCardClick();
                 }}
                 aria-label="View details"
               >
-                <ArrowUpRight size={14} className="text-bone/40 group-hover:text-gold transition-colors" />
+                <ArrowUpRight size={15} className="text-slate-400 group-hover:text-brand-cyan transition-colors" />
               </button>
             )}
           </div>
@@ -219,12 +221,11 @@ Please confirm availability. Thank you!`;
           <motion.button
             onClick={handleWhatsApp}
             whileTap={{ scale: 0.98 }}
-            className="btn-whatsapp text-sm py-3"
-            style={{ borderRadius: 0 }}
+            className="btn-whatsapp text-sm py-3 rounded-xl shadow-md font-bold"
             aria-label={`Rent ${vehicle.name} on WhatsApp`}
           >
-            <WhatsAppIcon size={15} />
-            <span>Rent on WhatsApp</span>
+            <WhatsAppIcon size={16} />
+            <span>Rent via WhatsApp</span>
           </motion.button>
         </div>
       </div>
@@ -233,3 +234,4 @@ Please confirm availability. Thank you!`;
 };
 
 export default VehicleCard;
+

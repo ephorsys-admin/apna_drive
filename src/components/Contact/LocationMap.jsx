@@ -4,9 +4,9 @@ const MapCard = ({ title, src }) => {
   const [active, setActive] = useState(false);
 
   return (
-    <div className="bg-[#111] rounded-2xl overflow-hidden border border-white/10">
-      <div className="px-5 py-4 border-b border-white/10">
-        <h3 className="text-white font-semibold text-lg">{title}</h3>
+    <div className="bg-[#111] rounded-2xl overflow-hidden border border-black/10">
+      <div className="px-5 py-4 border-b border-black/10">
+        <h3 className="text-black font-semibold text-lg">{title}</h3>
       </div>
 
       <div
@@ -15,7 +15,7 @@ const MapCard = ({ title, src }) => {
       >
         {!active && (
           <div className="absolute inset-0 z-10 cursor-pointer bg-transparent flex items-center justify-center">
-            <div className="bg-black/70 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm">
+            <div className="bg-black/70 text-black text-sm px-4 py-2 rounded-full backdrop-blur-sm">
               Click to interact with map
             </div>
           </div>

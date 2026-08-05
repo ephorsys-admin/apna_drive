@@ -68,7 +68,7 @@ const OurService = () => {
         }, []);
     return (
         <div className="bg-[#000000] py-8 sm:py-12 md:py-16 px-4 sm:px-8 md:px-12 lg:px-20">
-            <div className="bg-gradient-to-br from-[#141414] via-[#1a1a1a] to-[#0f0f0f] text-white px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-8 sm:py-10 md:py-12 lg:py-16 rounded-2xl sm:rounded-3xl shadow-xl">
+            <div className="bg-gradient-to-br from-[#141414] via-[#1a1a1a] to-[#0f0f0f] text-black px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-8 sm:py-10 md:py-12 lg:py-16 rounded-2xl sm:rounded-3xl shadow-xl">
                 {/* Heading */}
                 <div className="flex flex-col items-center text-center">
                                       <motion.div
