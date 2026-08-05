@@ -302,7 +302,7 @@ const Footer = () => {
               className="border w-full text-sm py-3 flex items-center justify-center gap-2 rounded-xl"
             >
               <Phone size={14} className="text-[#F59E0B]" />
-              <span className="text-[#F59E0B]">Call 8551004444</span>
+              <span className="text-[#F59E0B]">Call 9827474611</span>
             </a>
           </div>
         </div>
