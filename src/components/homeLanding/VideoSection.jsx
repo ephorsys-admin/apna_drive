@@ -2,21 +2,15 @@ import React, { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Play, Pause } from "lucide-react";
 
+import carVideo from "../../assets/rent.mp4";
+
+
 const VideoSection = () => {
   const ref = useRef(null);
   const videoRef = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-    } else {
-      videoRef.current.play();
-    }
-    setIsPlaying(!isPlaying);
-  };
 
   return (
     <section
@@ -53,42 +47,26 @@ const VideoSection = () => {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="relative overflow-hidden bg-brand-card border border-black/10 rounded-2xl cursor-pointer group shadow-brand-card"
           style={{ aspectRatio: "16/7" }}
-          onClick={togglePlay}
+          
         >
           <video
-            ref={videoRef}
-            src="/car1.mp4"
+            
+            src={carVideo}
             className="w-full h-full object-cover"
             loop
             muted
             playsInline
+            autoPlay
             preload="metadata"
           />
 
           {/* Overlay */}
-          <div
-            className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
-              isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
-            }`}
-            style={{ background: "rgba(7, 15, 30, 0.55)" }}
-          >
-            <motion.div
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-16 h-16 rounded-full border border-brand-cyan/40 flex items-center justify-center bg-brand-dark/80 backdrop-blur-md shadow-brand-glow text-brand-cyan hover:border-brand-cyan"
-            >
-              {isPlaying ? (
-                <Pause size={20} className="text-brand-cyan" />
-              ) : (
-                <Play size={20} className="text-brand-cyan ml-1" />
-              )}
-            </motion.div>
-          </div>
+      
 
           {/* Bottom label */}
           {!isPlaying && (
             <div className="absolute bottom-6 left-6">
-              <span className="section-eyebrow">◈ Watch — Apna Drive Fleet</span>
+              <span className="section-eyebrow">Apna Drive </span>
             </div>
           )}
         </motion.div>
