@@ -136,12 +136,12 @@ const SOCIAL_LINKS = [
 
   {
     icon: Instagram,
-    href: "https://instagram.com/apnadrive",
+    href: "https://www.instagram.com/apnadriveodi?igsh=MXZmend4dWNwZ21kYw==",
     label: "Instagram",
   },
-  { icon: Twitter, href: "https://x.com/apnadrive", label: "X" },
-  { icon: Facebook, href: "https://facebook.com/apnadrive", label: "Facebook" },
-  { icon: Youtube, href: "https://youtube.com/@apnadrive", label: "YouTube" },
+  
+  { icon: Facebook, href: "#", label: "Facebook" },
+  { icon: Youtube, href: "#", label: "YouTube" },
 ];
 
 const SEO_ACCORDION = ({ title, items }) => {
