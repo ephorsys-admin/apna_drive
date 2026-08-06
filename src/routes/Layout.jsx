@@ -9,7 +9,7 @@ import LenisProvider from '../shared/providers/LenisProvider'
 import ScrollToTop from '../shared/core/ScrollToTop';
 import WhatsAppFloating from '../helpers/WhatsAppFloating';
 import ScrollToTopButton from '../shared/providers/ScrollToTopButton';
-import SocialMedia from '../helpers/Socialmedia';
+import SocialMedia from '../helpers/SocialMedia';
 
 
 function Layout() {
