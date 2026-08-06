@@ -1,87 +1,126 @@
 import React from "react";
 
+function BrandLogo({ imgAlt, heading, Home, service }) {
+  const indianCarBrands = [
+    {
+      name: "Tata Motors",
+      logo: "https://www.carlogos.org/car-logos/tata-logo.png",
+    },
+    {
+      name: "Mahindra",
+      logo: "https://www.carlogos.org/car-logos/mahindra-logo.png",
+    },
+    {
+      name: "Hyundai",
+      logo: "https://www.carlogos.org/car-logos/hyundai-logo.png",
+    },
+    { name: "Kia", logo: "https://www.carlogos.org/car-logos/kia-logo.png" },
+    {
+      name: "Honda",
+      logo: "https://www.carlogos.org/car-logos/honda-logo.png",
+    },
+    {
+      name: "Toyota",
+      logo: "https://www.carlogos.org/car-logos/toyota-logo.png",
+    },
+    {
+      name: "MG Motor",
+      logo: "https://www.carlogos.org/car-logos/mg-logo.png",
+    },
+    {
+      name: "Renault",
+      logo: "https://www.carlogos.org/car-logos/renault-logo.png",
+    },
+  ];
 
-const BRANDS = [
-  {
-    name: "Maruti Suzuki",
-    logo: "https://cdn.simpleicons.org/suzuki/0F766E",
-  },
-  {
-    name: "Hyundai",
-    logo: "https://cdn.simpleicons.org/hyundai/0F766E",
-  },
-  {
-    name: "Tata Motors",
-    logo: "https://cdn.simpleicons.org/tata/0F766E",
-  },
-  
-
-  {
-    name: "Kia",
-    logo: "https://cdn.simpleicons.org/kia/0F766E",
-  },
-
-
-
-  {
-    name: "Honda",
-    logo: "https://cdn.simpleicons.org/honda/0F766E",
-  },
-  {
-    name: "Toyota",
-    logo: "https://cdn.simpleicons.org/toyota/0F766E",
-  },
-];
-
-const TrustedBrands = () => {
-  const items = [...BRANDS, ...BRANDS, ...BRANDS];
+  const duplicatedBrands = [...indianCarBrands, ...indianCarBrands];
 
   return (
-    <section
-      className="bg-slate-100 border-y border-slate-300 py-6 overflow-hidden relative"
-      aria-label="Vehicle brands we offer"
-    >
-      <div className="relative flex overflow-hidden">
-        {/* Left fade */}
-        <div
-          className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{
-            background: "linear-gradient(to right, #F1F5F9, transparent)",
-          }}
-        />
-        {/* Right fade */}
-        <div
-          className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{
-            background: "linear-gradient(to left, #F1F5F9, transparent)",
-          }}
-        />
+    <section className="relative w-full overflow-hidden bg-white  ">
+      <div className="relative overflow-hidden bg-black">
+        {/* LOGO SLIDER */}
+        <div className="relative bg-white   ">
+          <div className="relative overflow-hidden max-w-8xl mx-auto">
+            <div className="flex gap-6 sm:gap-10 md:gap-14 animate-scroll  ">
+              {duplicatedBrands.map((brand, index) => (
+                <div
+                  key={`${brand.name}-${index}`}
+                  className="
+                    flex-shrink-0
+                    w-16 h-16
+                    sm:w-20 sm:h-20
+                    md:w-24 md:h-24
+                    lg:w-20 lg:h-20
 
-        {/* Track */}
-        <div
-          className="flex items-center"
-          style={{ animation: "marquee 30s linear infinite" }}
-          aria-hidden="true"
-        >
-          {items.map((brand, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-5 flex-shrink-0 px-8"
-            >
-             <img
-  src={brand.logo}
-  alt={brand.name}
-  title={brand.name}
-  className="h-8 sm:h-9 w-auto object-contain text-black opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-  loading="lazy"
-/>
-              <span className="text-brand-navy text-xs font-bold">◈</span>
+                    flex items-center justify-center
+                    rounded-xl
+               
+                    p-3
+                   
+                    
+                    transition-all duration-500
+                    
+                  "
+                >
+                  <img
+                    src={brand.logo}
+                    alt={brand.name}
+                    className="w-[50px] h-[50px] max-w-full max-h-full "
+                    style={{ objectFit: "contain" }}
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
+
+      {/* ANIMATIONS */}
+      <style>{`
+        @keyframes scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+
+        .animate-scroll {
+          animation: scroll 30s linear infinite;
+        }
+
+        .animate-scroll:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes hero {
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .animate-hero {
+          animation: hero 0.8s ease-out forwards;
+        }
+
+        .animate-hero-delay {
+          opacity: 0;
+          animation: hero 0.8s ease-out 0.3s forwards;
+        }
+
+        @media (max-width: 640px) {
+          .animate-scroll { animation-duration: 22s; }
+        }
+
+        @media (min-width: 1280px) {
+          .animate-scroll { animation-duration: 42s; }
+        }
+      `}</style>
     </section>
   );
-};
+}
 
-export default TrustedBrands;
+export default BrandLogo;

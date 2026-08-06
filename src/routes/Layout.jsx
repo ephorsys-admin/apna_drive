@@ -9,6 +9,7 @@ import LenisProvider from '../shared/providers/LenisProvider'
 import ScrollToTop from '../shared/core/ScrollToTop';
 import WhatsAppFloating from '../helpers/WhatsAppFloating';
 import ScrollToTopButton from '../shared/providers/ScrollToTopButton';
+import SocialMedia from '../helpers/Socialmedia';
 
 
 function Layout() {
@@ -30,6 +31,7 @@ function Layout() {
             <HelmetProvider>
                 <ScrollToTop />
                 <Navbar isOther={true} />
+                 <SocialMedia />
                 <main className='min-h-screen bg-brand-dark text-slate-100 overflow-x-hidden'>
                     <Outlet />
                 </main>
