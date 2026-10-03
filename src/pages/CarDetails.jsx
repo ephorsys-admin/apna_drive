@@ -399,7 +399,7 @@ Please confirm availability. Thank you!`;
                     "Fuel not included — return at same fuel level",
                     "Fully refundable security deposit required",
                     "Outstation trips supported — custom rates available",
-                    "24/7 Roadside Assistance &amp; Support",
+                    "24/7 Roadside Assistance & Support",
                   ].map((p, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-cyan flex-shrink-0 shadow-brand-glow" />
