@@ -9,6 +9,7 @@ import VideoSection from '../components/homeLanding/VideoSection'
 import HowItWorks from '../components/homeLanding/HowItWorks'
 import Feedback from '../components/homeLanding/Feedback'
 import FAQ from '../components/homeLanding/Faq'
+import ExploreLocations from '../components/homeLanding/ExploreLocations'
 import Hero from '../components/homeLanding/Hero'
 import SEO from "../components/SEO";
 
@@ -36,6 +37,7 @@ const Home = () => {
       <HowItWorks />
       <Feedback />
       <FAQ />
+      <ExploreLocations />
     </>
   )
 }
