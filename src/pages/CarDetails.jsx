@@ -120,6 +120,57 @@ const carDetailsBySlug = {
     price12h: 1799, price24h: 2399, category: "suv",
     features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
   },
+
+
+  "i20-Sports-Automatic-White": {
+    name: "Hyundai i20 Sports Automatic (White)", tabname: "i20-Sports-Automatic-White",
+    image: "/HatchbackCars/hyundai-i20-sportz.webp", seater: "5 Seater Car",
+    transmission: "Automatic", fuel: "Petrol",
+    price12h: 1500, price24h: 2000, category: "Hatchback",
+    features: ["Sunroof", "AC", "Touchscreen Infotainment", "Bluetooth", "Rear Camera", "Dual Airbags", "ABS"],
+  },
+  "KIA-Sonet-Sunroof-Blue": {
+    name: "KIA Sonet With Sunroof (Blue)", tabname: "KIA-Sonet-Sunroof-Blue",
+    image: "/SUVCars/sonet-blue.webp", seater: "5 Seater Car",
+    transmission: "Automatic", fuel: "Petrol",
+    price12h: 1800, price24h: 2400, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  "Maruti-Suzuki-Fronx-Automatic-Blue": {
+    name: "Maruti Suzuki Fronx (Blue)", tabname: "Maruti-Suzuki-Fronx-Automatic-Blue",
+    image: "/SUVCars/fronx-blue.webp", seater: "5 Seater Car",
+    transmission: "Automatic", fuel: "Petrol",
+    price12h: 1500, price24h: 2000, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  "Maruti-Suzuki-Fronx-Top-Manual-Silver": {
+    name: "Maruti Suzuki Fronx Top (Silver)", tabname: "Maruti-Suzuki-Fronx-Top-Manual-Silver",
+    image: "/SUVCars/fronx-silver.webp", seater: "5 Seater Car",
+    transmission: "Manual", fuel: "Petrol",
+    price12h: 1400, price24h: 1800, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  "Maruti-Suzuki-Brezza-Top-Manual-Sunroof-Red": {
+    name: "Maruti Suzuki Brezza Top (Red)", tabname: "Maruti-Suzuki-Brezza-Top-Manual-Sunroof-Red",
+    image: "/SUVCars/brezza-red.webp", seater: "5 Seater Car",
+    transmission: "Manual", fuel: "Petrol",
+    price12h: 1800, price24h: 2400, category: "suv",
+    features: ["Sunroof", "Touchscreen", "ABS", "Airbags", "Rear Camera", "Cruise Control"],
+  },
+  "KIA-Clavis-Manual-7-Seater-White": {
+    name: "KIA Clavis Manual 7 Seater (White)", tabname: "KIA-Clavis-Manual-7-Seater-White",
+    image: "/SedanCars/claviswhite.webp", seater: "7 Seater Car",
+    transmission: "Manual", fuel: "Petrol",
+    price12h: 2200, price24h: 2800, category: "sedan",
+    features: ["AC", "Touchscreen Infotainment", "Bluetooth", "Rear Camera", "Dual Airbags", "ABS"],
+  },
+  "KIA-Sonet-Sunroof-White": {
+    name: "KIA Sonet (White)", tabname: "KIA-Sonet-Sunroof-White",
+    image: "/SUVCars/sonet-white.webp", seater: "5 Seater Car",
+    transmission: "Automatic", fuel: "Petrol",
+    price12h: 1800, price24h: 2400, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
 };
 
 const findCarBySlug = (slug) => {
@@ -248,6 +299,7 @@ Please confirm availability. Thank you!`;
                   loading="eager"
                   fetchPriority="high"
                   onLoad={() => setHeroLoaded(true)}
+                  onError={() => setHeroLoaded(true)}
                   className="w-full h-full object-cover transition-opacity duration-500"
                   style={{ opacity: heroLoaded ? 1 : 0 }}
                 />
