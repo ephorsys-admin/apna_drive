@@ -32,6 +32,12 @@ const SEDAN_CARS = [
     fuel: "Petrol", price12h: 2499, price24h: 2999, category: "sedan",
     features: ["5 Star Safety", "Sunroof", "JBL Speakers", "360 Camera"],
   },
+  {
+    id: 6, name: "KIA Clavis (White)", tabname: "KIA-Clavis-Manual-7-Seater-White",
+    image: "/SedanCars/claviswhite.webp", seater: "7 Seater Car", transmission: "Manual",
+    fuel: "Petrol", price12h: 2200, price24h: 2800, category: "sedan",
+    features: ["AC", "Touchscreen Infotainment", "Bluetooth", "Rear Camera", "Dual Airbags", "ABS"],
+  },
 ];
 
 const SedanCars = () => {
