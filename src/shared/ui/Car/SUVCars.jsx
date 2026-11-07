@@ -38,6 +38,46 @@ const SUV_CARS = [
     fuel: "Petrol", price12h: 1799, price24h: 2399, category: "suv",
     features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
   },
+
+
+// neww add
+  {
+    id: 7, name: "Maruti Suzuki Fronx (Blue)", tabname: "Maruti-Suzuki-Fronx-Automatic-Blue",
+    image: "/SUVCars/fronx-blue.webp", seater: "5 Seater Car", transmission: "Automatic",
+    fuel: "Petrol", price12h: 1500, price24h: 2000, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  {
+    id: 8, name: "Maruti Suzuki Fronx Top (Silver)", tabname: "Maruti-Suzuki-Fronx-Top-Manual-Silver",
+    image: "/SUVCars/fronx-silver.webp", seater: "5 Seater Car", transmission: "Manual",
+    fuel: "Petrol", price12h: 1400, price24h: 1800, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  {
+    id: 9, name: "KIA Sonet (Blue)", tabname: "KIA-Sonet-Sunroof-Blue",
+    image: "/SUVCars/sonet-blue.webp", seater: "5 Seater Car", transmission: "Automatic",
+    fuel: "Petrol", price12h: 1800, price24h: 2400, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  {
+    id: 10, name: "KIA Sonet (White)", tabname: "KIA-Sonet-Sunroof-White",
+    image: "/SUVCars/sonet-white.webp", seater: "5 Seater Car", transmission: "Automatic",
+    fuel: "Petrol", price12h: 1800, price24h: 2400, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
+  },
+  {
+    id: 11, name: "Maruti Suzuki Brezza Top (Red)", tabname: "Maruti-Suzuki-Brezza-Top-Manual-Sunroof-Red",
+    image: "/SUVCars/brezza-red.webp", seater: "5 Seater Car", transmission: "Manual",
+    fuel: "Petrol", price12h: 1800, price24h: 2400, category: "suv",
+    features: ["Sunroof", "Touchscreen", "ABS", "Airbags", "Rear Camera", "Cruise Control"],
+  },
+  {
+    id: 12, name: "Hyundai Exter (White)", tabname: "Hyundai-Exter-White",
+    image: "/SUVCars/exter-white.webp", seater: "5 Seater Car", transmission: "Manual",
+    fuel: "Petrol", price12h: 1600, price24h: 2000, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Rear Camera", "ABS"],
+  },
+
 ];
 
 const SUVCars = () => {

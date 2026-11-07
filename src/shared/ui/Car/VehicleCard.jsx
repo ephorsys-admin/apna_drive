@@ -99,6 +99,7 @@ Please confirm availability. Thank you!`;
           fetchPriority={index < 2 ? "high" : "auto"}
           decoding="async"
           onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
           style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.4s ease" }}
         />
 

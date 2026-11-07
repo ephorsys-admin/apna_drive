@@ -32,6 +32,19 @@ const HATCHBACK_CARS = [
     fuel: "Petrol", price12h: 1499, price24h: 1899, category: "Hatchback",
     features: ["AC", "10.25-inch Touchscreen", "Bluetooth", "Wireless Charger", "Rear Camera", "Dual Airbags", "ABS"],
   },
+
+
+
+// add new 
+
+  {
+    id: 6, name: "Hyundai i20 Sports", tabname: "i20-Sports-Automatic-White",
+    image: "/HatchbackCars/hyundai-i20-sportz.webp", seater: "5 Seater Car", transmission: "Automatic",
+    fuel: "Petrol", price12h: 1500, price24h: 2000, category: "Hatchback",
+    features: ["Sunroof", "AC", "Touchscreen", "Bluetooth", "Wireless Charger", "Rear Camera", "Dual Airbags", "ABS"],
+  },
+
+
 ];
 
 const HatchbackCars = () => {
