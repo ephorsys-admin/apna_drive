@@ -171,6 +171,13 @@ const carDetailsBySlug = {
     price12h: 1800, price24h: 2400, category: "suv",
     features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
   },
+  "Hyundai-Exter-White": {
+    name: "Hyundai Exter (White)", tabname: "Hyundai-Exter-White",
+    image: "/SUVCars/exter-white.webp", seater: "5 Seater Car",
+    transmission: "Manual", fuel: "Petrol",
+    price12h: 1600, price24h: 2000, category: "suv",
+    features: ["Sunroof", "Wireless Android Auto", "Airbags", "Rear Camera", "ABS"],
+  },
 };
 
 const findCarBySlug = (slug) => {
