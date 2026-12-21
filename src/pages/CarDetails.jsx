@@ -133,7 +133,7 @@ const carDetailsBySlug = {
     name: "KIA Sonet With Sunroof (Blue)", tabname: "KIA-Sonet-Sunroof-Blue",
     image: "/SUVCars/sonet-blue.webp", seater: "5 Seater Car",
     transmission: "Automatic", fuel: "Petrol",
-    price12h: 1800, price24h: 2400, category: "suv",
+    price12h: 2000, price24h: 2500, category: "suv",
     features: ["Sunroof", "Wireless Android Auto", "Airbags", "Parking Sensors"],
   },
   "Maruti-Suzuki-Fronx-Automatic-Blue": {

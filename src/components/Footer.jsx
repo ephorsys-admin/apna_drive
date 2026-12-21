@@ -104,15 +104,15 @@ const kiitRentalCars = [
 ];
 
 const exploreMoreText = [
-  "Best Self Drive Car Rental In KIIT",
-  "Best Self Drive Car Rental In KIIT Square",
-  "Best Self Drive Car Rental In KIIT Road",
-  "Best Self Drive Car Rental In KIIT University",
-  "Best Self Drive Car Rental In Patia",
-  "Best Self Drive Car Rental In Chandrasekharpur",
-  "Best Self Drive Car Rental In Bhubaneswar",
-  "Best Self Drive Car Rental In Infocity",
-  "Best Self Drive Car Rental In Infocity Road",
+  "Self Drive Car Rental In KIIT",
+  "Self Drive Car Rental In KIIT Square",
+  "Self Drive Car Rental In KIIT Road",
+  "Self Drive Car Rental In KIIT University",
+  "Self Drive Car Rental In Patia",
+  "Self Drive Car Rental In Chandrasekharpur",
+  "Self Drive Car Rental In Bhubaneswar",
+  "Self Drive Car Rental In Infocity",
+  "Self Drive Car Rental In Infocity Road",
 ];
 
 const NAV_LINKS = [
