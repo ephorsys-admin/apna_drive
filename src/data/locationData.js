@@ -2,7 +2,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "airport",
     name: "Airport",
-    title: "Best Self Drive Car Rental In Airport",
+    title: "Self Drive Car Rental In Airport",
     heading: "Self Drive Car Rental at Biju Patnaik International Airport (BBI)",
     subtitle: "Step off your flight and drive away! Instant 24/7 terminal pickup and doorstep delivery for all flights arriving in Bhubaneswar.",
     metaDescription: "Rent self-drive cars at Biju Patnaik International Airport, Bhubaneswar with Apna Drive. Hatchbacks, sedans, SUVs with 24/7 pickup, transparent pricing & zero hassle.",
@@ -36,7 +36,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "barmunda",
     name: "Baramunda",
-    title: "Best Self Drive Car Rental In Barmunda",
+    title: "Self Drive Car Rental In Barmunda",
     heading: "Self Drive Car Rental at Baramunda ISBT Bus Stand, Bhubaneswar",
     subtitle: "Convenient self-drive car rentals right next to Baramunda ISBT bus terminal. Instant pickup for intercity commuters.",
     metaDescription: "Book self-drive cars near Baramunda ISBT bus terminal, Bhubaneswar. Affordable 12h/24h rentals, fast delivery, hatchbacks & SUVs at Apna Drive.",
@@ -69,7 +69,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "rasulgarh",
     name: "Rasulgarh",
-    title: "Best Self Drive Car Rental In Rasulgarh",
+    title: "Self Drive Car Rental In Rasulgarh",
     heading: "Self Drive Car Rental at Rasulgarh Square & NH-16 Junction",
     subtitle: "Fast doorstep pickup at Rasulgarh junction. Easy highway access to Cuttack, Puri, Mancheswar & Saheed Nagar.",
     metaDescription: "Rent self-drive cars in Rasulgarh, Bhubaneswar. Convenient pickup near Rasulgarh Square, Mancheswar & NH-16. Best rates & doorstep handover.",
@@ -102,7 +102,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "jayadev-vihar",
     name: "Jayadev Vihar",
-    title: "Best Self Drive Car Rental In Jayadev Vihar",
+    title: "Self Drive Car Rental In Jayadev Vihar",
     heading: "Self Drive Car Rental at Jayadev Vihar & Fortune Towers",
     subtitle: "Central Bhubaneswar car rental hub. Fast pickup near Jayadev Vihar flyover, Fortune Towers & IRC Village.",
     metaDescription: "Rent self-drive cars in Jayadev Vihar, Bhubaneswar. Best rates near Fortune Towers, Biju Patnaik Park & IRC Village with 24/7 delivery.",
@@ -135,7 +135,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "railway-station",
     name: "Railway Station",
-    title: "Best Self Drive Car Rental In Railway Station",
+    title: "Self Drive Car Rental In Railway Station",
     heading: "Self Drive Car Rental at Bhubaneswar Railway Station (Master Canteen)",
     subtitle: "Arriving by train? Pickup your self-drive car right outside Master Canteen Square & Railway Station Exit Platform 1 & 6.",
     metaDescription: "Self-drive car rental at Bhubaneswar Railway Station (Master Canteen). Instant station pickup, top hatchback & SUV models, zero hassle booking.",
@@ -168,7 +168,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "kalpana",
     name: "Kalpana",
-    title: "Best Self Drive Car Rental In Kalpana",
+    title: "Self Drive Car Rental In Kalpana",
     heading: "Self Drive Car Rental at Kalpana Square & Old Town, Bhubaneswar",
     subtitle: "Explore Bhubaneswar's heritage temples and South city locations with self-drive car delivery at Kalpana Square.",
     metaDescription: "Rent self-drive cars in Kalpana Square, Bhubaneswar. Gateway to Old Town, Lingaraj Temple & Puri Road. Fast delivery & cheap daily rates.",
@@ -200,7 +200,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "rupali",
     name: "Rupali",
-    title: "Best Self Drive Car Rental In Rupali",
+    title: "Self Drive Car Rental In Rupali",
     heading: "Self Drive Car Rental at Rupali Square & Saheed Nagar",
     subtitle: "Prime city hub self-drive car rental near Rupali Square, Utkal University & Saheed Nagar retail zone.",
     metaDescription: "Book self-drive car rentals near Rupali Square, Saheed Nagar & Vani Vihar, Bhubaneswar. 24/7 delivery, clean cars & best rates.",
@@ -232,7 +232,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "raghunathpur",
     name: "Raghunathpur",
-    title: "Best Self Drive Car Rental In Raghunathpur",
+    title: "Self Drive Car Rental In Raghunathpur",
     heading: "Self Drive Car Rental at Raghunathpur & Nandankanan Road",
     subtitle: "Rent self-drive cars in North Bhubaneswar near Raghunathpur, Patia, & Nandankanan Zoological Park.",
     metaDescription: "Self drive car rental in Raghunathpur, Bhubaneswar. Doorstep delivery along Nandankanan Road, Patia & Barang. Best hatchbacks & SUVs.",
@@ -264,7 +264,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "pahal",
     name: "Pahal",
-    title: "Best Self Drive Car Rental In Pahal",
+    title: "Self Drive Car Rental In Pahal",
     heading: "Self Drive Car Rental at Pahal & Cuttack-Bhubaneswar Highway",
     subtitle: "Fast highway self-drive car rentals at Pahal, famous Pahala Rasgulla market & Twin City Highway.",
     metaDescription: "Rent self-drive cars in Pahal, Bhubaneswar along Cuttack Highway. Instant delivery, outstation permits, hatchbacks, sedans & SUVs.",
@@ -296,7 +296,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "rama-mandir",
     name: "Rama Mandir",
-    title: "Best Self Drive Car Rental In Rama Mandir",
+    title: "Self Drive Car Rental In Rama Mandir",
     heading: "Self Drive Car Rental at Rama Mandir & Kharvela Nagar",
     subtitle: "Downtown Bhubaneswar self-drive rentals near Rama Mandir, Janpath, Kharvela Nagar & Master Canteen.",
     metaDescription: "Rent self-drive cars near Rama Mandir, Janpath, Bhubaneswar. Downtown convenience, fast delivery, affordable 12h & 24h rates.",
@@ -328,7 +328,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "press-chhaka",
     name: "Press Chhaka",
-    title: "Best Self Drive Car Rental In Press Chhaka",
+    title: "Self Drive Car Rental In Press Chhaka",
     heading: "Self Drive Car Rental at Press Chhaka & Mancheswar",
     subtitle: "Self-drive rentals near Press Chhaka, Mancheswar Industrial Estate & Rasulgarh ring road.",
     metaDescription: "Book self-drive car rentals in Press Chhaka, Mancheswar, Bhubaneswar. Reliable 24/7 delivery, clean vehicles & best prices.",
@@ -360,7 +360,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "sum-hospital",
     name: "Sum Hospital",
-    title: "Best Self Drive Car Rental In Sum Hospital",
+    title: "Self Drive Car Rental In Sum Hospital",
     heading: "Self Drive Car Rental at SUM Hospital & Ghatikia",
     subtitle: "Reliable 24/7 self-drive car rentals near IMS & SUM Hospital, Ghatikia, & Kalinga Nagar.",
     metaDescription: "Rent self-drive cars near SUM Hospital, Ghatikia & Kalinga Nagar, Bhubaneswar. 24/7 medical & emergency pickup, affordable daily rates.",
@@ -392,7 +392,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "patia",
     name: "Patia",
-    title: "Best Self Drive Car Rental In Patia",
+    title: "Self Drive Car Rental In Patia",
     heading: "Self Drive Car Rental at Patia, KIIT Square & KIIT Road",
     subtitle: "The #1 student & techie car rental hub! Instant delivery near KIIT University, Patia Station & Infocity.",
     metaDescription: "Rent self-drive cars in Patia, Bhubaneswar with Apna Drive. Special student & IT corporate rates, hatchback to Thar & Scorpio-N, 12h & 24h slots.",
@@ -425,7 +425,7 @@ export const LOCATIONS_DATA = [
   {
     slug: "infocity",
     name: "Infocity",
-    title: "Best Self Drive Car Rental In Infocity",
+    title: "Self Drive Car Rental In Infocity",
     heading: "Self Drive Car Rental at Infocity & DLF Cybercity",
     subtitle: "Premium self-drive rentals for IT professionals, corporate executives, and techies at Infocity, Bhubaneswar.",
     metaDescription: "Book self-drive car rentals at Infocity & DLF Cybercity, Bhubaneswar. Instant corporate delivery, automatic & manual SUVs, hatchbacks & sedans.",
