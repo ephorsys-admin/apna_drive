@@ -4,20 +4,20 @@ import { Link } from "react-router-dom";
 import { ChevronUp, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 
 const LOCATION_LINKS = [
-  { text: "Best Self Drive Car Rental In Airport", slug: "airport" },
-  { text: "Best Self Drive Car Rental In Barmunda", slug: "barmunda" },
-  { text: "Best Self Drive Car Rental In Rasulgarh", slug: "rasulgarh" },
-  { text: "Best Self Drive Car Rental In Jayadev Vihar", slug: "jayadev-vihar" },
-  { text: "Best Self Drive Car Rental In Railway Station", slug: "railway-station" },
-  { text: "Best Self Drive Car Rental In Kalpana", slug: "kalpana" },
-  { text: "Best Self Drive Car Rental In Rupali", slug: "rupali" },
-  { text: "Best Self Drive Car Rental In Raghunathpur", slug: "raghunathpur" },
-  { text: "Best Self Drive Car Rental In Pahal", slug: "pahal" },
-  { text: "Best Self Drive Car Rental In Rama Mandir", slug: "rama-mandir" },
-  { text: "Best Self Drive Car Rental In Press Chhaka", slug: "press-chhaka" },
-  { text: "Best Self Drive Car Rental In Sum Hospital", slug: "sum-hospital" },
-  { text: "Best Self Drive Car Rental In Patia", slug: "patia" },
-  { text: "Best Self Drive Car Rental In Infocity", slug: "infocity" },
+  { text: "Self Drive Car Rental In Airport", slug: "airport" },
+  { text: "Self Drive Car Rental In Barmunda", slug: "barmunda" },
+  { text: "Self Drive Car Rental In Rasulgarh", slug: "rasulgarh" },
+  { text: "Self Drive Car Rental In Jayadev Vihar", slug: "jayadev-vihar" },
+  { text: "Self Drive Car Rental In Railway Station", slug: "railway-station" },
+  { text: "Self Drive Car Rental In Kalpana", slug: "kalpana" },
+  { text: "Self Drive Car Rental In Rupali", slug: "rupali" },
+  { text: "Self Drive Car Rental In Raghunathpur", slug: "raghunathpur" },
+  { text: "Self Drive Car Rental In Pahal", slug: "pahal" },
+  { text: "Self Drive Car Rental In Rama Mandir", slug: "rama-mandir" },
+  { text: "Self Drive Car Rental In Press Chhaka", slug: "press-chhaka" },
+  { text: "Self Drive Car Rental In Sum Hospital", slug: "sum-hospital" },
+  { text: "Self Drive Car Rental In Patia", slug: "patia" },
+  { text: "Self Drive Car Rental In Infocity", slug: "infocity" },
 ];
 
 const ExploreLocations = () => {
