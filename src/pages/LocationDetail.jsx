@@ -16,7 +16,7 @@ import {
 import { getLocationBySlug, LOCATIONS_DATA } from "../data/locationData";
 import SEO from "../components/SEO";
 
-const LocationDetail = () => {
+const LocationDetail = ({ isBest = false }) => {
   const { slug } = useParams();
   const location = getLocationBySlug(slug);
   const [openFaq, setOpenFaq] = useState(null);
@@ -33,18 +33,25 @@ const LocationDetail = () => {
     );
   }
 
+  const pagePrefix = isBest ? "Best " : "";
+  const routePrefix = isBest ? "/best-car-rental" : "/car-rental";
+
   const whatsappMessage = encodeURIComponent(
-    `Hi Apna Drive! I am looking for a self-drive car rental near ${location.name}, Bhubaneswar.`
+    `Hi Apna Drive! I am looking for ${isBest ? "the best " : "a "}self-drive car rental near ${location.name}, Bhubaneswar.`
   );
 
   return (
     <>
       <SEO
-        title={`${location.title} | Apna Drive Bhubaneswar`}
-        description={location.metaDescription}
-        url={`https://apnadrive.com/car-rental/${location.slug}`}
-        canonical={`https://apnadrive.com/car-rental/${location.slug}`}
-        keywords={`car rental ${location.name.toLowerCase()}, self drive car rental ${location.name.toLowerCase()}, rent car in ${location.name.toLowerCase()} bhubaneswar`}
+        title={`${pagePrefix}${location.title} | Apna Drive Bhubaneswar`}
+        description={
+          isBest
+            ? `Looking for the best self-drive car rental in ${location.name}? ${location.metaDescription}`
+            : location.metaDescription
+        }
+        url={`https://apnadrive.com${routePrefix}/${location.slug}`}
+        canonical={`https://apnadrive.com${routePrefix}/${location.slug}`}
+        keywords={`${isBest ? `best self drive car rental ${location.name.toLowerCase()}, best car rental ${location.name.toLowerCase()} bhubaneswar, ` : ""}car rental ${location.name.toLowerCase()}, self drive car rental ${location.name.toLowerCase()}, rent car in ${location.name.toLowerCase()} bhubaneswar`}
       />
 
       <div className="bg-brand-dark min-h-screen text-slate-900 pt-[var(--nav-height,72px)]">
@@ -67,7 +74,7 @@ const LocationDetail = () => {
                   letterSpacing: "0.01em",
                 }}
               >
-                Self Drive Car Rental In <span className="text-drive-gradient">{location.name}</span>
+                {pagePrefix}Self Drive Car Rental In <span className="text-drive-gradient">{location.name}</span>
               </h1>
 
               <p
@@ -197,7 +204,7 @@ const LocationDetail = () => {
                   fontSize: "clamp(2.4rem, 4.5vw, 3.8rem)",
                 }}
               >
-                Top Self Drive Cars in <span className="text-drive-gradient">{location.name}</span>
+                {isBest ? "Best" : "Top"} Self Drive Cars in <span className="text-drive-gradient">{location.name}</span>
               </h2>
               <p className="text-slate-600 text-xs sm:text-sm mt-2 font-medium">
                 Sanitized, fuel-ready cars available with instant doorstep delivery in {location.name}.
@@ -329,7 +336,7 @@ const LocationDetail = () => {
               {LOCATIONS_DATA.filter((loc) => loc.slug !== location.slug).map((loc) => (
                 <Link
                   key={loc.slug}
-                  to={`/car-rental/${loc.slug}`}
+                  to={`${routePrefix}/${loc.slug}`}
                   className="p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-center text-xs font-bold hover:bg-slate-900 hover:text-brand-gold hover:border-slate-900 transition-all duration-200 shadow-sm"
                 >
                   {loc.name}

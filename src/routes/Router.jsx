@@ -23,6 +23,7 @@ const Router = createBrowserRouter([
             { path: '/cars', element: <Cars /> },
             { path: '/cars/:id', element: <CarDetails /> },
             { path: '/car-rental/:slug', element: <LocationDetail /> },
+            { path: '/best-car-rental/:slug', element: <LocationDetail isBest /> },
             { path: '/location/:slug', element: <LocationDetail /> },
             { path: '/bike', element: <Bikes /> },
             { path: '/faq', element: <FAQ /> },
