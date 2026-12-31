@@ -60,9 +60,25 @@ const ExploreLocations = () => {
                 className="overflow-hidden"
               >
                 <div className="pt-6 border-t border-slate-200/80 mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                  {LOCATION_LINKS.map((link, index) => {
+                    const bestText = `Best ${link.text}`;
+                    return (
+                      <Link
+                        key={`best-${index}`}
+                        to={`/best-car-rental/${link.slug}`}
+                        className="group flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-slate-900 hover:border-slate-900 transition-all duration-200 shadow-sm"
+                        title={bestText}
+                      >
+                        <span className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-gold transition-colors duration-200 truncate pr-2">
+                          {bestText}
+                        </span>
+                        <ArrowRight size={14} className="text-slate-400 group-hover:text-brand-gold transition-colors duration-200 flex-shrink-0 group-hover:translate-x-0.5" />
+                      </Link>
+                    );
+                  })}
                   {LOCATION_LINKS.map((link, index) => (
                     <Link
-                      key={index}
+                      key={`self-${index}`}
                       to={`/car-rental/${link.slug}`}
                       className="group flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-slate-900 hover:border-slate-900 transition-all duration-200 shadow-sm"
                       title={link.text}
